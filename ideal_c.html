@@ -189,7 +189,7 @@ notes:[
   [2,420,135,'浴室曬衣桿','搭配乾燥機使用；在洗身體區南側，不在淋浴組上方'],
   [2,150,77,'家用三溫暖','1.5 × 1.4 m 杉木房，從洗面室進出，附 60 cm 深的長椅（可躺）和斜靠背；石頭爐外圍有木頭護欄'],
   [2,150,60,'三溫暖 12 分計時鐘','掛在石頭爐那面牆，紅色指針 12 分鐘轉一圈'],[2,150,74,'三溫暖圓形溫度計','黃銅外框，0–120°C，80°C 以上是紅色區段'],
-  [2,230,34,'洗面化粧台（系統家具）','洗臉台＋鏡櫃＋高櫃一體、做到地的系統櫃（沒有細腳）：洗臉台下櫃是淺橡木（兩個深抽屜的門片和看得到的側板・底板，木紋橫向、上下連續，上層繞開排水管的 U 形缺口），白色人造石檯面一體成形洗臉盆（檯面 85 cm）；和三溫暖杉木外牆之間約 18 cm 的縫做成橡木正面的細拉籃（吹風機・清潔劑・備品），檯面一路延伸到三溫暖牆、靠牆一道小擋水；上方是 60 × 80 cm 的拱形鏡櫃（細黑框、整片拱形鏡門往西開約 100°、深 13 cm、兩層玻璃層板、內有 LED 和插座，傍晚牆上有一圈間接光）；右側高櫃維持白色（下門洗衣籃、上門毛巾備品），和下櫃同一條 10 cm 內縮踢腳；北牆的窗是櫃子上方 205–235 cm 的橫長霧面高窗'],[2,410,420,'吊衣桿（洗衣更衣間）','上下兩層，烘好的衣服直接掛上去'],
+  [2,230,34,'洗面化粧台（系統家具）','洗臉台＋鏡櫃＋高櫃一體、做到地的系統櫃（沒有細腳）：洗臉台下櫃是淺橡木、兩個深抽屜的門片和看得到的側板・底板，木紋橫向、上下連續。上層抽屜的底板繞開排水管開 U 形缺口，缺口外圍有橡木框，兩側是白色高收納盒，中間是橡木淺托盤：左側高盒放化妝水・乳液・洗面乳・防曬・面膜，右側高盒後半放刮鬍泡・鬍後水・刮鬍刀頭，前半放隱形眼鏡藥水・眼藥水・鏡片盒；托盤左格放三支牙刷和牙膏・牙線，右格放尾梳與木梳・髮圈・鯊魚夾，前排放棉花棒罐・化妝棉罐・保養小罐與滴管瓶。下層抽屜用橡木隔板分四欄，重的在下：第一欄直立捲起的浴巾六條和擦手巾十二條，第二欄衛生紙八捲和衛生棉兩包，第三欄洗衣精・柔軟精・浴室・廚房的補充包和備用牙膏・洗髮精・潤髮乳，第四欄第二支吹風機和電捲棒；白色人造石檯面一體成形洗臉盆（檯面 85 cm）；和三溫暖杉木外牆之間約 18 cm 的縫做成橡木正面的細拉籃，下層兩支清潔噴瓶和一包補充包，中層日常用的吹風機，上層衛生紙補充盒和濕紙巾，檯面一路延伸到三溫暖牆、靠牆一道小擋水；上方是 60 × 80 cm 的拱形鏡櫃（細黑框、整片拱形鏡門往西開約 100°、深 13 cm、兩層玻璃層板、內有 LED 和插座，傍晚牆上有一圈間接光）；右側高櫃維持白色（下門洗衣籃、上門毛巾備品），和下櫃同一條 10 cm 內縮踢腳；北牆的窗是櫃子上方 205–235 cm 的橫長霧面高窗'],[2,410,420,'吊衣桿（洗衣更衣間）','上下兩層，烘好的衣服直接掛上去'],
   [1,57,345,'貓用柵欄','裝在 2F 往 1F 的樓梯口，貓咪不下 1F'],
   [1,125,630,'冷氣（客廳）','18 畳用（約 5.6 kW・200V），西牆（沙發後方上方），看電視時不在視線內、風從頭上吹過；旁邊有 200V 專用插座和遙控器架；配管走 2F 天花板內往北到北外牆，沿配管蓋下到北側通路的室外機，約 11 m'],
   [2,300,470,'冷氣（主臥）','壁掛式，北牆西段、往南沿著床尾那側吹，不會吹到枕頭；遙控器掛在同一面牆；配管走天花板內往東約 3 m 到東外牆，沿外牆的配管蓋往南接到陽台東端的室外機（約 7 m）'],[1,250,110,'冷氣（書房）','壁掛式，旁邊牆上掛遙控器'],[0,305,150,'冷氣（鏡子房）','壁掛式，旁邊牆上掛遙控器'],
@@ -1166,6 +1166,75 @@ fixtures:function(E){
       furnThings.push({pt:[sx-0.4,zw+0.3],l:2,on:function(){ return true; },label:function(){ return ft?'展開外氣浴躺椅':'折起來（外氣浴躺椅）'; },act:function(){ ft=ft?0:1; if(ft) rt=0; }}); })();
   })();
    // laundry basket with mesh bags on top of the washer-dryer
+  /* washroom vanity drawer contents: small props from plain shared geometry (towel rolls, tubes, brushes, jars, sprays, a hair dryer ...), nothing printed with readable text */
+  const WD=(function(){
+    const gc={}, mc={}, hx=function(v){ return '#'+('000000'+v.toString(16)).slice(-6); };
+    const sg=function(k,f){ return gc[k]||(gc[k]=f()); };
+    const mt=function(c,o){ const k=c+':'+JSON.stringify(o||{}); return mc[k]||(mc[k]=lam(c,Object.assign({roughness:0.5},o||{}))); };
+    const cy=function(r0,r1,h,s){ return sg('c'+r0+'_'+r1+'_'+h+'_'+(s||16),function(){ return new THREE.CylinderGeometry(r0,r1,h,s||16); }); };
+    const bg=function(w,h,d){ return sg('b'+w+'_'+h+'_'+d,function(){ return new THREE.BoxGeometry(w,h,d); }); };
+    const pt=function(P,g,m,x,y,z,rx,ry,rz,sx,sy,sz){ const o=new THREE.Mesh(g,m); o.position.set(x||0,y||0,z||0); o.rotation.set(rx||0,ry||0,rz||0); if(sx) o.scale.set(sx,sy,sz); o.receiveShadow=true; P.add(o); return o; };
+    const rng=function(s){ return function(){ s=(s*16807)%2147483647; return s/2147483647; }; };
+    const pk=function(kind,o){ return Catalog.pack(kind,o); };
+    const put=function(G,g,x,y,z,ry,rx,rz){ g.position.set(x,y,z); g.rotation.set(rx||0,ry||0,rz||0); G.add(g); return g; };
+    const dirty=function(g){ g.traverse(function(o){ if(o.isMesh){ o.castShadow=false; } }); return g; };
+    const gloss=mt(0xf6f5f1,{roughness:0.3}), rubber=mt(0x2b2b2d,{roughness:0.8}), chrome=mt(0xd6d9dc,{metalness:0.85,roughness:0.28}), glass=mt(0xeef4f5,{transparent:true,opacity:0.32,roughness:0.05,depthWrite:false});
+    /* towel rolls stand on end: woven border stripes and hem stitching on the side, the spiral of the layers on top */
+    const towelMats=function(c,a){ const k='tw'+c+'_'+a; if(mc[k]) return mc[k]; const R=rng(c%9973+7);
+      const cv=document.createElement('canvas'); cv.width=64; cv.height=128; let g=cv.getContext('2d'); g.fillStyle=hx(c); g.fillRect(0,0,64,128);
+      for(let i=0;i<320;i++){ g.fillStyle=i%2?'rgba(255,255,255,0.14)':'rgba(0,0,0,0.07)'; g.fillRect(R()*64,R()*128,1.5,1.5); }
+      g.fillStyle=hx(a); [[16,4],[24,2],[104,2],[110,4]].forEach(function(q){ g.fillRect(0,q[0],64,q[1]); }); g.fillStyle='rgba(0,0,0,0.2)'; g.fillRect(0,5,64,1); g.fillRect(0,122,64,1);
+      const ts=new THREE.CanvasTexture(cv); ts.colorSpace=THREE.SRGBColorSpace; ts.wrapS=THREE.RepeatWrapping; ts.repeat.set(2,1);
+      const c2=document.createElement('canvas'); c2.width=c2.height=96; g=c2.getContext('2d'); g.fillStyle=hx(c); g.fillRect(0,0,96,96); g.strokeStyle='rgba(0,0,0,0.26)'; g.lineWidth=2; g.beginPath();
+      for(let th=0;th<22;th+=0.12){ const r=1.5+th*2; g.lineTo(48+Math.cos(th)*r,48+Math.sin(th)*r); } g.stroke(); g.strokeStyle=hx(a); g.lineWidth=2; g.beginPath(); g.arc(48,48,46,0,Math.PI*2); g.stroke();
+      const tt=new THREE.CanvasTexture(c2); tt.colorSpace=THREE.SRGBColorSpace;
+      return mc[k]=[lam(0xffffff,{map:ts,roughness:1}),lam(0xffffff,{map:tt,roughness:1}),mt(c,{roughness:1})]; };
+    const towelRoll=function(r,h,c,a){ const m=new THREE.Mesh(sg('tr'+r+'_'+h,function(){ return new THREE.CylinderGeometry(r,r,h,22); }),towelMats(c,a)); m.position.y=h/2; m.receiveShadow=true; return m; };
+    /* a stack of toilet rolls, each 10 cm, the top one showing its hollow core */
+    const rollMats=sg('rm',function(){ const c2=document.createElement('canvas'); c2.width=c2.height=96; const g=c2.getContext('2d'); g.fillStyle='#f7f6f2'; g.fillRect(0,0,96,96); g.strokeStyle='rgba(0,0,0,0.08)'; g.lineWidth=1.5; for(let r=20;r<46;r+=4){ g.beginPath(); g.arc(48,48,r,0,Math.PI*2); g.stroke(); }
+      g.fillStyle='#d9c7a4'; g.beginPath(); g.arc(48,48,19,0,Math.PI*2); g.fill(); g.fillStyle='#4a4238'; g.beginPath(); g.arc(48,48,15,0,Math.PI*2); g.fill(); const t=new THREE.CanvasTexture(c2); t.colorSpace=THREE.SRGBColorSpace;
+      return [mt(0xf7f6f2,{roughness:0.95}),lam(0xffffff,{map:t,roughness:0.95}),mt(0xf7f6f2,{roughness:0.95})]; });
+    const paperRoll=function(){ const m=new THREE.Mesh(cy(0.052,0.052,0.1,20),rollMats); m.position.y=0.05; m.receiveShadow=true; return m; };
+    /* toothpaste or cream tube standing on its cap: flattened body, colour band, crimped end */
+    const tube=function(c,a,L){ const P=new THREE.Group(), wh=mt(0xf4f3ef,{roughness:0.35}), cl=mt(c,{roughness:0.35}), cp=mt(a,{roughness:0.3}), bh=L-0.034;
+      pt(P,cy(0.0085,0.0095,0.026,12),cp,0,0.013,0); pt(P,cy(0.0125,0.0085,0.012,14),wh,0,0.032,0,0,0,0,1,1,0.62); pt(P,cy(0.0125,0.0125,bh,14),wh,0,0.038+bh/2,0,0,0,0,1,1,0.62);
+      pt(P,cy(0.0128,0.0128,bh*0.34,14),cl,0,0.038+bh*0.3,0,0,0,0,1,1,0.62); pt(P,bg(0.0255,0.012,0.004),wh,0,L-0.004,0); pt(P,bg(0.0255,0.002,0.0042),cl,0,L-0.008,0); return dirty(P); };
+    /* toothbrush lying along z: grip, thin neck, head with bristles */
+    const brush=function(c,a,bc){ const P=new THREE.Group(), h=mt(c,{roughness:0.4}), g=mt(a,{roughness:0.8}), b=mt(bc,{roughness:0.9});
+      pt(P,bg(0.011,0.007,0.1),h,0,0.0035,-0.04); pt(P,bg(0.0115,0.0072,0.042),g,0,0.0036,-0.03); pt(P,bg(0.0065,0.0055,0.05),h,0,0.0045,0.035); pt(P,bg(0.0135,0.0065,0.03),h,0,0.0047,0.075); pt(P,bg(0.011,0.009,0.024),b,0,0.0105,0.075);
+      pt(P,bg(0.0095,0.003,0.01),b,0,0.0085,0.095); return dirty(P); };
+    const comb=function(c,L,tail){ const n=Math.round(L/0.0065), s=new THREE.Shape(), sp=0.016, tl=0.028, tw=L/n*0.52; s.moveTo(-L/2,0); s.lineTo(-L/2,sp); if(tail){ s.lineTo(-L/2-0.05,sp*0.65); s.lineTo(-L/2-0.05,sp*0.35); s.lineTo(-L/2,0.0); }
+      s.lineTo(-L/2,sp); s.lineTo(L/2,sp); s.lineTo(L/2,0); for(let i=n-1;i>=0;i--){ const x=-L/2+(i+0.5)*L/n; s.lineTo(x+tw/2,0); s.lineTo(x+tw/2,-tl); s.lineTo(x-tw/2,-tl); s.lineTo(x-tw/2,0); } s.lineTo(-L/2,0);
+      const g=new THREE.ExtrudeGeometry(s,{depth:0.0035,bevelEnabled:false}); g.rotateX(-Math.PI/2); const m=new THREE.Mesh(g,mt(c,{roughness:0.35})); m.receiveShadow=true; return m; };
+    const jar=function(r,h,fill,lid,seed){ const P=new THREE.Group(), R=rng(seed||5);
+      pt(P,cy(r,r,h-0.012,22),glass,0,(h-0.012)/2,0).renderOrder=2; pt(P,cy(r-0.003,r-0.003,(h-0.02)*0.92,20),mt(fill,{roughness:1}),0,0.004+(h-0.02)*0.46,0);
+      pt(P,cy(r+0.002,r+0.002,0.014,22),mt(lid,{roughness:0.5}),0,h-0.007,0); return dirty(P); };
+    const swabs=function(r,h){ const P=jar(r,h,0xf6f4ee,0xcfae84,3); pt(P,cy(r-0.006,r-0.006,0.004,18),mt(0xe3e1da,{roughness:1}),0,h-0.0145,0); return P; };
+    const hairTie=function(c,R2){ const m=new THREE.Mesh(sg('ht'+R2,function(){ return new THREE.TorusGeometry(R2,R2*0.2,6,18); }),mt(c,{roughness:0.9})); m.rotation.x=Math.PI/2; m.position.y=R2*0.2; m.receiveShadow=true; return m; };
+    const clawClip=function(c){ const P=new THREE.Group(), m=mt(c,{roughness:0.35});
+      [-1,1].forEach(function(sd){ pt(P,sg('cc',function(){ return new THREE.TorusGeometry(0.026,0.0045,6,14,Math.PI); }),m,sd*0.005,0.0045,0,Math.PI/2,0,sd>0?0:Math.PI); }); pt(P,bg(0.012,0.009,0.052),m,0,0.0045,0); return dirty(P); };
+    const razor=function(c){ const P=new THREE.Group(); pt(P,cy(0.0062,0.0085,0.105,10),mt(c,{roughness:0.4}),0,0.0085,-0.03,Math.PI/2); pt(P,bg(0.036,0.011,0.016),mt(0xf2f1ec,{roughness:0.4}),0,0.0095,0.045); pt(P,bg(0.034,0.003,0.012),chrome,0,0.0165,0.045); pt(P,bg(0.036,0.002,0.003),rubber,0,0.0115,0.054); return dirty(P); };
+    const dropper=function(){ const P=new THREE.Group(); pt(P,cy(0.0145,0.0145,0.05,16),mt(0x9b5d27,{transparent:true,opacity:0.85,roughness:0.15}),0,0.025,0); pt(P,cy(0.0095,0.0095,0.012,12),rubber,0,0.056,0); pt(P,cy(0.0062,0.0062,0.026,10),mt(0x35302d,{roughness:0.7}),0,0.075,0); pt(P,sg('sp',function(){ return new THREE.SphereGeometry(0.0062,10,8); }),mt(0x35302d,{roughness:0.7}),0,0.088,0); return dirty(P); };
+    const pump=function(o){ const P=new THREE.Group(); P.add(pk('bottle',Object.assign({ch:0.012,sq:1},o))); const y=o.h*0.94+0.012;
+      pt(P,cy(0.0035,0.0035,0.022,8),gloss,0,y+0.011,0); pt(P,bg(0.014,0.012,0.046),gloss,0,y+0.026,0.014); pt(P,cy(0.0042,0.0042,0.012,8),gloss,0,y+0.021,0.04,Math.PI/2); return dirty(P); };
+    const sprayBottle=function(c,a,m,seed){ const P=new THREE.Group(), h=0.17; P.add(pk('bottle',{r:0.034,h:h,c:c,a:a,m:m,sq:1,seed:seed,ch:0.008,cap:a})); const y=h*0.94+0.008;
+      pt(P,cy(0.011,0.011,0.03,12),mt(a,{roughness:0.35}),0,y+0.012,0); pt(P,bg(0.026,0.026,0.062),mt(0xf4f3ee,{roughness:0.35}),0,y+0.036,0.014); pt(P,cy(0.005,0.006,0.02,8),mt(0xf4f3ee,{roughness:0.35}),0,y+0.036,0.052,Math.PI/2);
+      pt(P,bg(0.012,0.05,0.012),mt(0xf4f3ee,{roughness:0.35}),0,y-0.002,0.03,0.35); pt(P,cy(0.0045,0.0045,0.04,8),mt(0xe0e4e8,{transparent:true,opacity:0.7,roughness:0.2}),0.011,0.1,-0.01); return dirty(P); };
+    /* hair dryer lying on its side: tapered body, flat concentrator nozzle, angled handle, air intake ring, a loose cord */
+    const dryer=function(c,a){ const P=new THREE.Group(), bm=mt(c,{roughness:0.3}), ac=mt(a,{metalness:0.6,roughness:0.35}), yb=0.128;
+      pt(P,cy(0.034,0.038,0.1,22),bm,0,yb,0,Math.PI/2); pt(P,cy(0.017,0.034,0.046,18),bm,0,yb,0.073,Math.PI/2,0,0,1.55,1,0.52); pt(P,cy(0.0345,0.0345,0.014,22),mt(0x4d4d50,{roughness:0.6}),0,yb,-0.054,Math.PI/2); pt(P,sg('dt',function(){ return new THREE.TorusGeometry(0.036,0.0032,6,24); }),ac,0,yb,0.004);
+      pt(P,sg('dt2',function(){ return new THREE.TorusGeometry(0.0345,0.0028,6,24); }),ac,0,yb,-0.045); const hd=pt(P,cy(0.0165,0.0145,0.115,14),bm,0,yb-0.063,-0.02,0.22); pt(P,bg(0.014,0.012,0.03),ac,0,yb-0.037,0.004);
+      pt(P,bg(0.01,0.005,0.014),rubber,0,yb+0.002+0.036,0.0,0); pt(P,cy(0.0105,0.0105,0.01,10),rubber,0.0,yb-0.126,-0.0345,0.22);
+      const cord=sg('dcord',function(){ return new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0,0.0035,-0.034],[0.02,0.0035,-0.07],[0.045,0.0035,-0.062],[0.05,0.0035,-0.1],[0.035,0.0035,-0.13],[0.01,0.0035,-0.12]].map(function(q){ return new THREE.Vector3(q[0],q[1],q[2]); })),24,0.0034,6,false); });
+      pt(P,cord,rubber,0,0,0); return dirty(P); };
+    /* curling iron lying along z: barrel with a clamp, cool tip, rubber grip */
+    const curler=function(c){ const P=new THREE.Group(), bm=mt(c,{roughness:0.3,metalness:0.4}), y=0.0185;
+      pt(P,cy(0.0185,0.0185,0.13,14),rubber,0,y,-0.085,Math.PI/2); pt(P,cy(0.0145,0.0145,0.17,14),bm,0,y,0.065,Math.PI/2); pt(P,cy(0.0055,0.0145,0.02,12),rubber,0,y,0.16,Math.PI/2); pt(P,bg(0.011,0.006,0.1),chrome,0,y+0.0185,0.03); pt(P,bg(0.012,0.016,0.012),rubber,0,y+0.011,-0.01);
+      pt(P,cy(0.0045,0.0045,0.03,8),rubber,0,y,-0.165,Math.PI/2); return dirty(P); };
+    const bin=function(G,x0,x1,z0,z1,y0,h,m,w){ w=w||0.004; bx(G,x0,x1,z0,z1,y0,y0+0.003,m,{cast:false}); bx(G,x0,x1,z0,z0+w,y0,y0+h,m,{cast:false}); bx(G,x0,x1,z1-w,z1,y0,y0+h,m,{cast:false}); bx(G,x0,x0+w,z0,z1,y0,y0+h,m,{cast:false}); bx(G,x1-w,x1,z0,z1,y0,y0+h,m,{cast:false}); };
+    const flat=function(w,h,d,c,seed){ return pk('box',{w:w,h:h,d:d,c:c,a:0x8fb3c4,m:'plain',seed:seed}); };
+    return {mt:mt,pt:pt,put:put,dirty:dirty,towelRoll:towelRoll,paperRoll:paperRoll,tube:tube,brush:brush,comb:comb,jar:jar,swabs:swabs,hairTie:hairTie,clawClip:clawClip,razor:razor,dropper:dropper,pump:pump,sprayBottle:sprayBottle,dryer:dryer,curler:curler,bin:bin,flat:flat,pk:pk,gloss:gloss,rubber:rubber,glass:glass};
+  })();
   (function(){ const b=E.base(2), W=M.cabF, t=0.018, rv=0.003, oc={cast:false}, z0=WZ(2,0)+TE/2, D=0.5, zf=z0+D, xe=WX(2,330)-TI/2, xm=xe-0.45, xa=xm-1.0, K=0.1, CT=0.85, TOP=2.0, xs=WX(2,162);   // washroom: one built-in unit - oak basin cabinet, white tall cabinet, an oak pull-out filling the gap to the sauna, an arch mirror cabinet
     const ss=lam(0xf4f3ef,{roughness:0.25}), inn=lam(0xeae6de,{roughness:0.6}), oakF=lam(0xe9d6b4,{roughness:0.5,map:M.oak.map||null}), kick=lam(0x8f887d,{roughness:0.8});
     bx(LG[2],xs+0.004,xe-0.01,z0,zf-0.04,b,b+K,kick,oc);   // one recessed kick under the whole run
@@ -1182,20 +1251,73 @@ fixtures:function(E){
     const mk=function(label,G,parts,open,pt){ let cur=0, tg=0, last=null; furnThings.push({pt:pt,l:2,part:parts,on:function(){ return true; },label:function(){ return (tg?'關上':(/抽屜|拉籃/.test(label)?'拉開':'打開'))+label; },act:function(){ tg=tg?0:1; last=null; }});
       furnAnims.push({live:function(){ return cur!==tg; },f:function(t2){ if(last===null) last=t2; const dt=Math.min(0.05,t2-last); last=t2; cur=Math.abs(tg-cur)<dt*2?tg:cur+Math.sign(tg-cur)*dt*2; open(cur*cur*(3-2*cur)); E.renderer.shadowMap.needsUpdate=true; return true; }}); };
     const notch=function(G,x,y,z,ry,rz,c){ const n=E.notchPull(c||W.color.getHex(),0.16); n.position.set(x,y,z); n.rotation.set(0,ry||0,rz||0); G.add(n); };
-    /* basin drawers in oak, flush with the carcass front; the top one has a U-cut round the trap */
-    [[K+t+rv,0.46-rv],[0.46+t+rv,CT-rv]].forEach(function(r,k){ const G=new THREE.Group(); G.userData.keep=true; LG[2].add(G); const x0=xa+t+rv, x1=xm-t/2-rv;
+    /* basin drawers in oak, flush with the carcass front. Upper: tall white bins beside the bowl, a shallow oak tray round the trap's U-cut, nothing above 17 cm under the bowl. Lower: towel rolls, paper, refills, hair tools */
+    const cxd=(ba+bb)/2, zd=(bz0+bz1)/2, hwN=0.055, uw=0.012, pipeY=b+0.5, wp=lam(0xc9ccd0,{roughness:0.5}), wh=lam(0xf3f2ee,{roughness:0.55});
+    E.cylm(LG[2],cxd,zd,0.016,0.016,pipeY,ct-0.14,wp); { const hp=new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.016,zd-z0,14),wp); hp.rotation.x=Math.PI/2; hp.position.set(cxd,pipeY,(z0+zd)/2); LG[2].add(hp); const el=new THREE.Mesh(new THREE.SphereGeometry(0.016,12,10),wp); el.position.set(cxd,pipeY,zd); LG[2].add(el); }   // drain pipe: straight down from the bowl, then back to the wall through the U-cut
+    bx(LG[2],xa+t,xm-t/2,zf-t-0.004,zf-t,b+0.444,b+0.46,oakF,oc);   // lip behind the reveal between the two fronts
+    [[K+t+rv,0.46-rv],[0.46+t+rv,CT-rv]].forEach(function(r,k){ const G=new THREE.Group(), PK=WD.pk, P=WD.put; G.userData.keep=true; LG[2].add(G); const x0=xa+t+rv, x1=xm-t/2-rv;
       const fr=bx(G,x0,x1,zf-t,zf,b+r[0],b+r[1],oakF); notch(G,(x0+x1)/2,b+r[1]-0.003,zf,0,0,oakF.color.getHex());
-      bx(G,x0+0.02,x1-0.02,z0+0.04,zf-t,b+r[0]+0.01,b+r[0]+0.022,inn); [x0+0.02,x1-0.032].forEach(function(x){ bx(G,x,x+0.012,z0+0.04,zf-t,b+r[0]+0.01,b+r[1]-0.03,inn); });
-      if(k){ bx(G,(x0+x1)/2-0.08,(x0+x1)/2+0.08,z0+0.04,z0+0.2,b+r[0]+0.022,b+r[0]+0.03,lam(0x8f887d),oc); [[0.08,0xf2efe8],[0.16,0x8fb3c4],[0.62,0xe9d7b0],[0.7,0xf4f1ea]].forEach(function(q,i){ const g=Catalog.pack('bottle',{r:0.022,h:0.14,c:q[1],a:0xc9b28f,m:'plain',sq:i%2,seed:70+i}); g.position.set(x0+q[0]+0.025,b+r[0]+0.022,z0+0.26); G.add(g); }); }   // U-cut, toiletries
-      else { [0.15,0.42,0.69].forEach(function(dx,i){ const m=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.3,16),lam([0xf4f1ea,0xd9cbb3,0xe2d6c2][i],{roughness:1})); m.rotation.x=Math.PI/2; m.position.set(x0+dx,b+r[0]+0.07,(z0+zf)/2); G.add(m); }); }   // rolled towels
-      mk(k?'洗臉台上層抽屜（盥洗用品）':'洗臉台下層抽屜（毛巾）',G,[fr],function(e){ G.position.z=0.38*e; },[(x0+x1)/2,zf+0.5]); });
+      const X0=x0+0.02, X1=x1-0.02, zb=z0+0.04, zi=zf-t, yf=b+r[0]+0.022, yt=b+r[1]-0.03, ix0=x0+0.032, ix1=x1-0.032, yb=yf+0.003;
+      [x0+0.02,x1-0.032].forEach(function(x){ bx(G,x,x+0.012,zb,zi,b+r[0]+0.01,yt,inn); });
+      if(!k){   // lower drawer
+        bx(G,X0,X1,zb,zi,b+r[0]+0.01,yf,inn); bx(G,X0,X1,zb-0.012,zb,b+r[0]+0.01,yt,inn);
+        const cw=[0.27,0.205,0.205,0.19], cx0=[ix0]; cw.forEach(function(w,i){ cx0.push(cx0[i]+w+0.008); });   // four columns separated by oak dividers
+        [1,2,3].forEach(function(i){ bx(G,cx0[i]-0.008,cx0[i],zb,zi,yf,yf+0.22,oakF,{cast:false}); });
+        const A=cx0[0], B=cx0[1], C=cx0[2], D=cx0[3];
+        const bath=[[0xe6dcc9,0xb59a73],[0xcfd8de,0x7f98a8]]; [0,1].forEach(function(j){ [0,1,2].forEach(function(i){ P(G,WD.towelRoll(0.043,0.26,bath[j][0],bath[j][1]),A+0.045+i*0.09,yf,zb+0.047+j*0.092); }); });   // bath towels in two colours, one per person
+        const face=[[0xf1eee6,0xcbbfa5],[0xdbe3e6,0x8fa6b3],[0xe9dcd6,0xc4a89b]]; [0,1,2].forEach(function(j){ [0,1,2,3].forEach(function(i){ const c=face[(i+j)%3]; P(G,WD.towelRoll(0.0335,0.21,c[0],c[1]),A+0.034+i*0.067,yf,zb+0.225+j*0.07); }); });   // hand and face towels
+        bx(G,B,B+cw[1],zb,zb+0.21,yf,yf+0.003,wh,{cast:false});
+        [0,1].forEach(function(j){ [0,1].forEach(function(i){ [0,1].forEach(function(l){ P(G,WD.paperRoll(),B+0.056+i*0.104,yf+0.003+l*0.1,zb+0.056+j*0.104); }); }); });   // eight toilet rolls, two stacks deep
+        WD.bin(G,B,B+cw[1],zb+0.215,zi,yf,0.05,wh); [[0xf4d3dc,0xe58aa0,51],[0xdcd3ee,0x9a86c9,52]].forEach(function(q,i){ P(G,PK('bag',{w:0.095,h:0.19,d:0.05,c:q[0],a:q[1],m:'plain',seed:q[2]}),B+0.055+i*0.1,yf+0.003,zb+0.31,0.1*(i?-1:1)); });   // sanitary pads, two packs
+        P(G,PK('box',{w:0.08,h:0.055,d:0.1,c:0xf2efe8,a:0xe58aa0,m:'plain',seed:53}),B+0.1,yf+0.003,zb+0.388,0);
+        WD.bin(G,C,C+cw[2],zb,zb+0.2,yf,0.04,wh); [[0x7fb3e0,0x2f6fb5,61],[0xc9b3e6,0x8a63c0,62]].forEach(function(q,i){ P(G,PK('pouch',{w:0.1,h:0.19,d:0.05,c:q[0],a:q[1],m:'drop',seed:q[2]}),C+0.055+i*0.1,yf+0.003,zb+0.1); });   // laundry and softener refill pouches
+        WD.bin(G,C,C+cw[2],zb+0.205,zi,yf,0.04,wh);
+        P(G,PK('pouch',{w:0.1,h:0.17,d:0.045,c:0xa8d4b0,a:0x3f8f55,m:'drop',seed:63}),C+0.055,yf+0.003,zb+0.26); P(G,PK('pouch',{w:0.09,h:0.15,d:0.04,c:0xf3d98a,a:0xd08a1f,m:'drop',seed:64}),C+0.155,yf+0.003,zb+0.26);   // bath and kitchen refills
+        [[0xf2efe8,0x5e9e82],[0xf2efe8,0x2f6fb5]].forEach(function(q,i){ P(G,PK('box',{w:0.034,h:0.17,d:0.04,c:q[0],a:q[1],m:'leaf',seed:65+i}),C+0.03+i*0.04,yf+0.003,zb+0.37); });   // spare toothpaste boxes
+        P(G,PK('bottle',{r:0.03,h:0.2,c:0xeaf1f3,a:0x8fb3c4,m:'drop',sq:1,seed:67,ch:0.02,cap:0xf4f1ea}),C+0.13,yf+0.003,zb+0.37); P(G,PK('bottle',{r:0.03,h:0.2,c:0xf4e6d7,a:0xd9a56a,m:'milk',sq:1,seed:68,ch:0.02,cap:0xf4f1ea}),C+0.178,yf+0.003,zb+0.37);   // spare shampoo and conditioner
+        WD.bin(G,D,D+cw[3],zb,zi,yf,0.045,wh); bx(G,D+0.093,D+0.097,zb,zi,yf,yf+0.045,oakF,{cast:false});
+        P(G,WD.dryer(0xf3f1ec,0xc9a27a),D+0.047,yf+0.003,zb+0.19); P(G,WD.curler(0x3a3a3d),D+0.14,yf+0.003,zb+0.2);   // second hair dryer and a curling iron
+      } else {   // upper drawer: floor with a U-cut round the drain
+        const fs=new THREE.Shape(); fs.moveTo(X0,-zi); fs.lineTo(X1,-zi); fs.lineTo(X1,-zb); fs.lineTo(cxd+hwN,-zb); fs.lineTo(cxd+hwN,-zd); fs.absarc(cxd,-zd,hwN,0,Math.PI,true); fs.lineTo(cxd-hwN,-zb); fs.lineTo(X0,-zb); fs.lineTo(X0,-zi);
+        const fg=new THREE.ExtrudeGeometry(fs,{depth:0.012,bevelEnabled:false,curveSegments:14}); fg.rotateX(-Math.PI/2); const fm=new THREE.Mesh(fg,inn); fm.position.y=b+r[0]+0.01; fm.receiveShadow=true; G.add(fm);
+        bx(G,X0,cxd-hwN,zb-0.012,zb,b+r[0]+0.01,yt,inn); bx(G,cxd+hwN,X1,zb-0.012,zb,b+r[0]+0.01,yt,inn);
+        const rs=new THREE.Shape(), ho=hwN+uw; rs.moveTo(cxd+ho,-zb); rs.lineTo(cxd+ho,-zd); rs.absarc(cxd,-zd,ho,0,Math.PI,true); rs.lineTo(cxd-ho,-zb); rs.lineTo(cxd-hwN,-zb); rs.lineTo(cxd-hwN,-zd); rs.absarc(cxd,-zd,hwN,Math.PI,0,false); rs.lineTo(cxd+hwN,-zb); rs.lineTo(cxd+ho,-zb);
+        const rg=new THREE.ExtrudeGeometry(rs,{depth:0.15,bevelEnabled:false,curveSegments:14}); rg.rotateX(-Math.PI/2); const rm=new THREE.Mesh(rg,oakF); rm.position.y=yf; rm.receiveShadow=true; G.add(rm);   // oak collar round the U-cut keeps things out of the pipe
+        const bl=ix0, br=ba-0.008, rl=bb+0.008, rr=ix1; bx(G,br,br+0.008,zb,zi,yf,yf+0.18,oakF,{cast:false}); bx(G,bb,bb+0.008,zb,zi,yf,yf+0.18,oakF,{cast:false});   // dividers either side of the shallow middle
+        /* left tall bin: skincare */
+        WD.bin(G,bl,br,zb,zi,yf,0.04,wh);
+        P(G,PK('bottle',{r:0.03,h:0.16,c:0xdfe8ea,a:0x6c9bb0,m:'leaf',sq:1,seed:31,ch:0.02,cap:0xf4f1ea}),bl+0.045,yb,zb+0.05); P(G,WD.pump({r:0.028,h:0.14,c:0xf6f3ec,a:0xe8c9b5,m:'milk',seed:32}),bl+0.11,yb,zb+0.055); P(G,WD.pump({r:0.02,h:0.1,c:0xe9dfc8,a:0xb98a3c,m:'bean',seed:33}),bl+0.16,yb,zb+0.045);
+        [[0xf3f0e8,0x5e9e82,0.14,0.045],[0xf3f0e8,0x5e9e82,0.14,0.1],[0xf6e2d2,0xe08a4a,0.12,0.15]].forEach(function(q){ P(G,WD.tube(q[0],q[1],q[2]),bl+q[3],yb,zb+0.14); });   // cleanser and sunscreen tubes
+        P(G,PK('box',{w:0.1,h:0.15,d:0.032,c:0xeef5ee,a:0x7fb08a,m:'leaf',seed:34}),bl+0.075,yb,zb+0.22,0); P(G,PK('box',{w:0.1,h:0.15,d:0.032,c:0xf6eaf0,a:0xd88aa6,m:'berry',seed:35}),bl+0.075,yb,zb+0.262,0);   // sheet masks
+        P(G,PK('bottle',{r:0.031,h:0.17,c:0xf1ead8,a:0xc9a24a,m:'plain',sq:1,seed:36,ch:0.02,cap:0xf4f1ea}),bl+0.05,yb,zb+0.34); P(G,PK('bottle',{r:0.023,h:0.12,c:0xe4eef3,a:0x6c9bb0,m:'drop',sq:1,seed:37,ch:0.016,cap:0x2b2b2d}),bl+0.12,yb,zb+0.345); P(G,PK('bottle',{r:0.023,h:0.12,c:0xf3e4e8,a:0xc9808f,m:'berry',sq:1,seed:38,ch:0.016,cap:0x2b2b2d}),bl+0.165,yb,zb+0.345);
+        /* right tall bin: shaving at the back, contact lens care at the front */
+        WD.bin(G,rl,rr,zb,zi,yf,0.04,wh); bx(G,rl,rr,zb+0.19,zb+0.198,yf,yf+0.06,oakF,{cast:false});
+        P(G,PK('can',{r:0.03,h:0.15,c:0x2f6fb5,a:0xf2efe8,m:'drop',tab:false,seed:41}),rl+0.04,yb,zb+0.05); P(G,PK('bottle',{r:0.025,h:0.13,c:0xc9d6df,a:0x2f4f6f,m:'plain',sq:1,seed:42,ch:0.016,cap:0x2b2b2d}),rl+0.1,yb,zb+0.05);
+        [0,1].forEach(function(i){ P(G,PK('box',{w:0.05,h:0.085,d:0.02,c:0xeceff1,a:0x2f6fb5,m:'plain',seed:44+i}),rl+0.165,yb,zb+0.05+i*0.05,0); }); P(G,WD.razor(0x2b2b2d),rl+0.06,yb,zb+0.14,Math.PI/2);   // foam, aftershave, spare razor heads, a razor lying across
+        [0,1].forEach(function(i){ P(G,PK('bottle',{r:0.024,h:0.12,c:0xcfe3f2,a:0x2f6fb5,m:'drop',sq:1,seed:43,ch:0.014,cap:0xf4f1ea}),rl+0.04+i*0.058,yb,zb+0.26); }); [0,1].forEach(function(i){ P(G,PK('bottle',{r:0.011,h:0.06,c:0xe6f0f6,a:0x4f8fc0,m:'plain',sq:1,seed:46,ch:0.01,cap:0x4f8fc0}),rl+0.15+i*0.03,yb,zb+0.26); });
+        { const lc=new THREE.Group(); WD.pt(lc,new THREE.BoxGeometry(0.046,0.012,0.022),WD.mt(0xf4f3ee,{roughness:0.35}),0,0.006,0); [-1,1].forEach(function(sd){ WD.pt(lc,new THREE.CylinderGeometry(0.0095,0.0095,0.012,14),WD.mt(sd<0?0x4f8fc0:0xd9728a,{roughness:0.4}),sd*0.012,0.018,0); }); P(G,WD.dirty(lc),rl+0.07,yb,zb+0.34,0.2); }   // lens case
+        P(G,PK('box',{w:0.07,h:0.04,d:0.05,c:0xeef5f8,a:0x4f8fc0,m:'plain',seed:47}),rl+0.14,yb,zb+0.36,0);
+        /* shallow oak tray round the U-cut: brushes and paste, combs and hair things, then jars across the front */
+        const yo=yf, yi=yf+0.003, xl0=ba+0.004, xl1=cxd-ho-0.004, xr0=cxd+ho+0.004, xr1=bb-0.004, zs=zd+ho+0.004;
+        WD.bin(G,xl0,xl1,zb,zs,yo,0.04,oakF,0.003); WD.bin(G,xr0,xr1,zb,zs,yo,0.04,oakF,0.003); WD.bin(G,xl0,xr1,zs,zi,yo,0.04,oakF,0.003);
+        bx(G,xl0+0.072,xl0+0.075,zb,zs,yo,yo+0.04,oakF,{cast:false}); bx(G,xr0+0.082,xr0+0.085,zb,zs,yo,yo+0.04,oakF,{cast:false}); [xl0+0.16,xl0+0.32].forEach(function(x){ bx(G,x,x+0.003,zs,zi,yo,yo+0.04,oakF,{cast:false}); });
+        [[0x2f6fb5,0xf2efe8,0x7fb3e0],[0xd9728a,0xf2efe8,0xf4d3dc],[0x5e9e82,0xf2efe8,0xa8d4b0]].forEach(function(q,i){ P(G,WD.brush(q[0],q[2],0xf6f4ee),xl0+0.014+i*0.021,yi,zb+0.12); });   // toothbrushes lying in a slot
+        P(G,WD.tube(0xf4f3ef,0x2f6fb5,0.12),xl0+0.095,yi+0.009,zb+0.03,0,Math.PI/2); P(G,WD.tube(0xf4f3ef,0xd9728a,0.12),xl0+0.125,yi+0.009,zb+0.03,0,Math.PI/2); P(G,PK('box',{w:0.04,h:0.02,d:0.06,c:0xf2efe8,a:0x7fb3e0,m:'plain',seed:71}),xl0+0.14,yi,zb+0.22,0);
+        P(G,WD.comb(0x2a2a2c,0.17,true),xr0+0.03,yi,zb+0.12,Math.PI/2); P(G,WD.comb(0xb98a58,0.15,false),xr0+0.062,yi,zb+0.12,Math.PI/2);   // a tail comb and a wooden comb
+        P(G,WD.clawClip(0xd9c3a0),xr0+0.125,yi,zb+0.06,0.4); P(G,WD.hairTie(0xd9728a,0.022),xr0+0.125,yi,zb+0.13); P(G,WD.hairTie(0xf4f1ea,0.014),xr0+0.125,yi+0.0056,zb+0.13); [0xe9d7b0,0x2a2a2c,0xf4d3dc].forEach(function(c,i){ P(G,WD.hairTie(c,0.012),xr0+0.11+i*0.012,yi,zb+0.2+i*0.01); });
+        P(G,WD.swabs(0.034,0.085),xl0+0.04,yi,zs+0.05); P(G,WD.jar(0.038,0.055,0xf6f4ee,0xf2efe8,7),xl0+0.115,yi,zs+0.05);   // cotton swabs and cotton rounds
+        [[0.055,0xf3ece0],[0.105,0xe9d7b0]].forEach(function(q,i){ P(G,WD.jar(0.026,0.028,q[1],0xcfae84,9+i),xl0+0.19+q[0]-0.03+i*0.01,yi,zs+0.035); }); P(G,WD.dropper(),xl0+0.19+0.03,yi,zs+0.1); P(G,WD.dropper(),xl0+0.19+0.08,yi,zs+0.1); P(G,WD.tube(0xf6e2d2,0xc9a24a,0.09),xl0+0.19+0.125,yi+0.009,zs+0.025,0,Math.PI/2);   // skincare jars and dropper bottles in the middle compartment
+        P(G,PK('box',{w:0.045,h:0.028,d:0.05,c:0xf2efe8,a:0x5e9e82,m:'plain',seed:72}),xl0+0.345,yi,zs+0.03,0); P(G,PK('box',{w:0.05,h:0.012,d:0.1,c:0xeef2f4,a:0x6c9bb0,m:'plain',seed:73}),xl0+0.4,yi,zs+0.06,0); P(G,WD.razor(0xd9d6cf),xl0+0.445,yi,zs+0.01,Math.PI/2);   // floss, interdental brushes, a spare razor
+      }
+      mk(k?'洗臉台上層抽屜（牙刷・保養・刮鬍）':'洗臉台下層抽屜（毛巾・衛生紙・補充包）',G,[fr],function(e){ G.position.z=0.38*e; },[(x0+x1)/2,zf+0.5]); });
     /* the 18 cm gap to the sauna: a slim oak pull-out under the counter, three wire shelves */
     (function(){ const G=new THREE.Group(); G.userData.keep=true; LG[2].add(G); const x0=xs+0.004, x1=xa-0.003, w=x1-x0, wire=lam(0xd6d9dc,{metalness:0.7,roughness:0.35});
       const fr=bx(G,x0,x1,zf-t,zf,b+K+rv,ct-rv,oakF); notch(G,x1-0.003,b+0.7,zf,0,Math.PI/2,oakF.color.getHex());
       bx(G,x0+0.01,x1-0.01,z0+0.03,zf-t,b+K+0.01,b+K+0.02,wire); [0.36,0.6].forEach(function(h){ bx(G,x0+0.01,x1-0.01,z0+0.03,zf-t,b+h,b+h+0.006,wire); }); [z0+0.03,zf-t-0.006].forEach(function(z){ bx(G,x0+0.01,x0+0.016,z,z+0.006,b+K+0.01,ct-0.03,wire); bx(G,x1-0.016,x1-0.01,z,z+0.006,b+K+0.01,ct-0.03,wire); });
-      [[0.06,0x9fd0e6,0.2],[0.2,0xf2efe8,0.18]].forEach(function(q,i){ const g=Catalog.pack('bottle',{r:0.03,h:q[2],c:q[1],a:0x2f6fb5,m:'drop',sq:1,seed:80+i}); g.position.set(x0+w/2,b+K+0.02,z0+q[0]+0.04); G.add(g); });   // bathroom cleaner and a spare
-      (function(){ const hd=new THREE.Group(); hd.position.set(x0+w/2,b+0.366,z0+0.22); G.add(hd); const bd=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,0.16,16),lam(0xf2efe8,{roughness:0.35})); bd.rotation.x=Math.PI/2; bd.position.y=0.04; hd.add(bd); const hn=new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.018,0.13,12),lam(0xf2efe8,{roughness:0.35})); hn.position.set(0,0.04-0.06,0.05); hd.add(hn); })();   // hair dryer
-      [0.62,0.7].forEach(function(z,i){ bx(G,x0+0.03,x1-0.03,z0+z-0.4,z0+z-0.3,b+0.606,b+0.68,lam([0xf4f1ea,0xd9e4ec][i],{roughness:1})); });   // spare tissue and wipes
+      [[0.3,0.14,0x9fd0e6,0x2f6fb5,'drop',21],[0.7,0.14,0xcfe8d0,0x3f8f55,'leaf',22]].forEach(function(q){ const s=WD.sprayBottle(q[2],q[3],q[4],q[5]); s.position.set(x0+w*q[0],b+K+0.02,z0+q[1]+0.05); G.add(s); });   // two cleaner sprays on the bottom tier
+      WD.put(G,Catalog.pack('pouch',{w:0.1,h:0.17,d:0.045,c:0xc9b3e6,a:0x8a63c0,m:'drop',seed:23}),x0+w/2,b+K+0.02,z0+0.32,0);   // a spare refill behind them
+      WD.put(G,WD.dryer(0xf3f1ec,0xc9a27a),x0+w/2-0.01,b+0.366,z0+0.3,0);   // everyday hair dryer, handle down
+      WD.put(G,Catalog.pack('box',{w:0.13,h:0.065,d:0.22,c:0xf2efe8,a:0x8fb3c4,m:'plain',seed:24}),x0+w/2,b+0.606,z0+0.25,0); WD.put(G,Catalog.pack('box',{w:0.13,h:0.065,d:0.22,c:0xf2efe8,a:0xe58aa0,m:'plain',seed:25}),x0+w/2,b+0.671,z0+0.25,0); WD.put(G,Catalog.pack('bag',{w:0.1,h:0.16,d:0.04,c:0xdbe9f2,a:0x4f8fc0,m:'plain',seed:26}),x0+w/2,b+0.606,z0+0.38,0);   // tissue refills and a wipes pack on the top tier
       mk('縫隙拉籃',G,[fr],function(e){ G.position.z=0.4*e; },[(x0+x1)/2,zf+0.5]); })();
     /* arch-top mirror cabinet, 60 x 80 cm, thin matte-black frame, one mirror door hinged on the west; 13 cm deep, glass shelves, LED inside and a wash of light on the wall */
     (function(){ const cxm=(ba+bb)/2, AW=0.6, AH=0.8, y0m=b+1.13, dep=0.13, blk=lam(0x1f2022,{roughness:0.6,metalness:0.35}), body=lam(0xf3f1ec,{roughness:0.5}), gl=lam(0xeef4f5,{transparent:true,opacity:0.35,roughness:0.05,depthWrite:false});
