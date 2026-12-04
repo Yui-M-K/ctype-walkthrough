@@ -164,7 +164,7 @@ rooms:[
 /* accent walls: TV wall in the living room (sage), head wall of the bedroom (mist), north wall of the study (peach) */
 accents:[{l:1,x0:560,x1:575,y0:250,y1:850,w:'sage'},{l:2,x0:560,x1:575,y0:465,y1:845,w:'mist'}],
 /* curtains: [storey, wall side, a, b, wall line, auto] — the master bedroom's follow the time of day (smart home) */
-curtains:[[0,'W',55,245,0,false,{color:0xf7f3ec,tie:true}],[1,'S',268,552,850,false,{color:0xc9d2c2},{off:0.1,top:2.474,bottom:0.43,noSheer:true}],[2,'S',255,530,850,true]],
+curtains:[[0,'W',55,245,0,false,{color:0xf7f3ec,tie:true}],[1,'S',268,552,850,false,{color:0xc9d2c2},{off:0.1,top:2.474,bottom:0.43,noSheer:true}],[2,'S',255,530,850,true],[1,'N',325,490,0,false,{color:0xcfc3ac,tie:true},{bottom:0.985}]],
 /* equipment notes in the menu: [storey, plan x, plan y, name, note] for built-ins; placed furniture is listed automatically (noteText[id]: note or [name, note]) */
 notes:[
   [1,575,400,'廚房高窗','東牆冰箱和抽油煙機之間，窗台 175 cm、窗頂 200 cm、寬 140 cm 霧面：採光＋煮飯時對流通風'],[1,52,8,'淋浴間小窗（霧面）','北牆，寬 45 cm、窗台 150 cm、窗頂 200 cm：採光＋換氣'],[1,57,60,'淋浴間（飯店風深灰石材）','牆面整面素色深灰色石材（無紋、60 cm 一段的大板、細淺色接縫、微亮面），地板是同一款石材、顏色更深的霧面、沿西牆一條長條排水溝；西牆：控溫龍頭、滑桿手持花灑，上方壁掛式 25 cm 方形頂噴花灑（「打開花灑」）；靠廁所那面牆加厚 10 cm，嵌一個 60 × 30 × 9 cm 的壁龕放洗髮精・潤髮乳・沐浴乳，上緣藏 LED；頂噴花灑那面牆的天花板邊緣有一條暖色 LED 間接燈；不放鏡子和外凸置物架'],[0,3,585,'樓梯窗（固定窗）','1F・2F 的樓梯窗離踏板較近，做成不能開的はめ殺し固定窗'],
@@ -315,7 +315,7 @@ build:function(E){
   bx(LG[0],WX(0,85),WX(0,85)+0.03,WZ(0,720),WZ(0,790)-TE/2,-0.15,0.0,M.oak,{cast:false});
   bx(LG[0],WX(0,0)+TE/2,WX(0,115),WZ(0,470)-TI/2,WZ(0,470)+TI/2,0,0.82,WM.wc,{cast:false}); addCol(0,WX(0,0),WX(0,115),WZ(0,470)-TI/2,WZ(0,470)+TI/2,0,0.82,'w');   // low back wall of the powder room under the flight
   /* 2F: wet zone along the north, LDK over the rest (kitchen under the bath, living to the south), a lounging bay on the south front */
-  wall(1,0,0,580,0,TE,[{a:30,b:75,sill:1.5,head:2.0,frost:true},{a:125,b:175,sill:1.4,head:2.0,frost:true},{a:300,b:520,sill:1.4,head:2.0,blind:1}]);
+  wall(1,0,0,580,0,TE,[{a:30,b:75,sill:1.5,head:2.0,frost:true},{a:125,b:175,sill:1.4,head:2.0,frost:true},{a:325,b:490,sill:1.0,head:2.0}]);
   wall(1,0,0,0,850,TE,[{a:150,b:205,sill:1.4,head:2.0,frost:true},{a:540,b:600,sill:1.5,head:2.0,fix:1}]);
   wall(1,580,0,580,850,TE,[{a:60,b:170,sill:1.15,head:2.0,blind:1},{a:330,b:470,sill:1.75,head:2.0,frost:true}]);   // the study, then a high kitchen window between the fridge band and the hood
   wall(1,0,850,580,850,TE,[{a:290,b:530,k:'open',sill:0,head:2.1,jamb:false}]);   // a slit window beside the cedar, the lounging bay (ごろ寝出窓) fills the wide opening
@@ -1488,14 +1488,14 @@ fixtures:function(E){
     bx(LG[1],tx1+0.0005,tx1+0.002,zn+0.1,zn+0.45,b+0.1,b+0.44,new THREE.MeshStandardMaterial({color:0x14181d,roughness:0.08,metalness:0.3,transparent:true,opacity:0.55}),oc); [0.2,0.26,0.32].forEach(function(f){ E.cylm(LG[1],tx1+0.0025,zn+0.1+f*1.05,0.055,0.055,b+0.3,b+0.3012,lam(0x2b2d31,{roughness:0.4})).rotation.z=Math.PI/2; });   // tempered-glass side panel, three fans visible behind it
     const cab=lam(0x1d1e21,{roughness:0.6}), cable=function(pts){ LG[1].add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(function(q){ return new THREE.Vector3(q[0],q[1],q[2]); })),20,0.004,6,false),cab)); };
     const cx=(xk+xq)/2, gz=zn+0.08; E.cylm(LG[1],cx-0.48,gz,0.03,0.03,b+H,b+H+0.002,lam(0x1d1e21));
-    cable([[ (tx0+tx1)/2,b+0.5,zn+0.1],[(tx0+tx1)/2,b+0.6,zn+0.06],[(tx0+tx1)/2+0.2,b+0.646,zn+0.06],[cx-0.48,b+0.646,gz],[cx-0.48,b+H,gz]]); cable([[cx-0.48,b+H+0.002,gz],[cx-0.3,b+H+0.004,zn+0.025],[cx-0.04,b+H+0.005,zn+0.025],[cx,b+H+0.07,zn+0.046]]);
+    cable([[ (tx0+tx1)/2,b+0.5,zn+0.1],[(tx0+tx1)/2,b+0.6,zn+0.06],[(tx0+tx1)/2+0.2,b+0.646,zn+0.06],[cx-0.48,b+0.646,gz],[cx-0.48,b+H,gz]]); cable([[cx-0.48,b+H+0.002,gz],[cx-0.3,b+H+0.004,zn+0.025],[cx-0.04,b+H+0.005,zn+0.025],[cx,b+H+0.07,zn+0.116]]);
     /* the workstation: 32-inch curved monitor, keyboard and mouse on a felt mat, a MacBook Air beside it, a wireless charger, mug and notebook */
     const D=b+H, put=function(geo,mt,x,y,z,cast){ const m=new THREE.Mesh(geo,mt); m.position.set(x,y,z); m.castShadow=cast!==false; m.receiveShadow=true; LG[1].add(m); return m; };
     const rrS=function(w,d,r){ const s2=new THREE.Shape(), a=w/2, c=d/2; s2.moveTo(-a+r,-c); s2.lineTo(a-r,-c); s2.quadraticCurveTo(a,-c,a,-c+r); s2.lineTo(a,c-r); s2.quadraticCurveTo(a,c,a-r,c); s2.lineTo(-a+r,c); s2.quadraticCurveTo(-a,c,-a,c-r); s2.lineTo(-a,-c+r); s2.quadraticCurveTo(-a,-c,-a+r,-c); return s2; };
     const slab=function(w,d,h,r,mt,x,y,z){ const g=new THREE.ExtrudeGeometry(rrS(w,d,r),{depth:h,bevelEnabled:false,curveSegments:6}); g.rotateX(-Math.PI/2); return put(g,mt,x,y,z); };
     slab(0.9,0.38,0.003,0.02,lam(0x3a3d42,{roughness:0.95}),cx,D,zn+0.43,false);   // felt desk mat with rounded corners
     (function(){ const pts=rrS(0.88,0.36,0.016).getPoints(12).map(function(p){ return new THREE.Vector3(cx+p.x,D+0.0032,zn+0.43-p.y); }), ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineDashedMaterial({color:0x6b6e72,dashSize:0.004,gapSize:0.003})); ln.computeLineDistances(); LG[1].add(ln); })();   // stitched edge
-    (function(){ const sv=lam(0x2a2c30,{metalness:0.55,roughness:0.32}), shell=lam(0x17181a,{roughness:0.4}), Rc=1.5, Wp=0.708, Hp=0.398, Wb=0.718, Hb=0.422, ch=0.018, by=D+0.085, G=new THREE.Group(); G.position.set(cx,by,zn+0.12); LG[1].add(G);   // 32-inch 16:9, 1500R: 70.8 x 39.8 cm screen, 5 mm bezels on three sides, a 1.8 cm chin
+    (function(){ const sv=lam(0x2a2c30,{metalness:0.55,roughness:0.32}), shell=lam(0x17181a,{roughness:0.4}), Rc=1.5, Wp=0.708, Hp=0.398, Wb=0.718, Hb=0.422, ch=0.018, by=D+0.085, G=new THREE.Group(); G.position.set(cx,by,zn+0.19); LG[1].add(G);   // 32-inch 16:9, 1500R: 70.8 x 39.8 cm screen, 5 mm bezels on three sides, a 1.8 cm chin
       const th=Wb/Rc, n=28, arc=function(r,dir,w){ const q=[], t2=(w||Wb)/Rc; for(let k=0;k<=n;k++){ const f2=-t2/2+t2*k/n; q.push(new THREE.Vector2(r*Math.sin(f2),r*Math.cos(f2)-Rc)); } return dir>0?q:q.reverse(); };
       const hg=new THREE.ExtrudeGeometry(new THREE.Shape(arc(Rc,1).concat(arc(Rc+0.011,-1))),{depth:Hb-0.006,bevelEnabled:true,bevelThickness:0.003,bevelSize:0.003,bevelSegments:3,curveSegments:2}); hg.rotateX(-Math.PI/2); hg.translate(0,0.003,0);
       const body=new THREE.Mesh(hg,shell); body.castShadow=true; G.add(body);   // thin curved panel
@@ -2425,7 +2425,7 @@ fixture(1,Catalog.heaterPanel('換氣暖房機',['換氣','暖房','涼風','停
       const put=function(u0,u1,v0,v1,mt){ if(horiz) bx(E.LG[l],u0,u1,f-0.006,f+0.006,v0,v1,mt,oc); else bx(E.LG[l],f-0.006,f+0.006,u0,u1,v0,v1,mt,oc); };
       put(s0,s1,y0,y0+0.018,fr); put(s0,s1,y1-0.018,y1,fr); put(s0,s0+0.018,y0,y1,fr); put(s1-0.018,s1,y0,y1,fr);
       const pg=new THREE.PlaneGeometry(w-0.03,y1-y0-0.03), uv=pg.attributes.uv; for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*(w-0.03)/0.02,uv.getY(i)*(y1-y0-0.03)/0.02); const pl=new THREE.Mesh(pg,net); pl.position.set(horiz?(s0+s1)/2:f,(y0+y1)/2,horiz?f:(s0+s1)/2); if(!horiz) pl.rotation.y=Math.PI/2; pl.renderOrder=2; E.LG[l].add(pl); };
-    [[0,'N',425,515,1.0,2.0],[1,'N',300,520,1.4,2.0],[1,'N',30,75,1.5,2.0],[1,'N',125,175,1.4,2.0],[1,'W',150,205,1.4,2.0],[1,'E',60,170,1.15,2.0],[1,'E',330,470,1.75,2.0],[2,'N',190,310,2.05,2.35],[2,'N',430,550,1.5,2.1],[2,'W',170,225,1.4,2.1],[2,'W',420,540,1.5,2.1],[2,'E',80,150,1.75,2.1],[2,'E',300,440,1.0,2.1],[2,'E',580,760,1.7,2.1]].forEach(function(q){ scr.apply(null,q); }); })();
+    [[0,'N',425,515,1.0,2.0],[1,'N',325,490,1.0,2.0],[1,'N',30,75,1.5,2.0],[1,'N',125,175,1.4,2.0],[1,'W',150,205,1.4,2.0],[1,'E',60,170,1.15,2.0],[1,'E',330,470,1.75,2.0],[2,'N',190,310,2.05,2.35],[2,'N',430,550,1.5,2.1],[2,'W',170,225,1.4,2.1],[2,'W',420,540,1.5,2.1],[2,'E',80,150,1.75,2.1],[2,'E',300,440,1.0,2.1],[2,'E',580,760,1.7,2.1]].forEach(function(q){ scr.apply(null,q); }); })();
   /* outlets every powered thing still lacked (see the 插座 note): [storey, plan x, plan y, wall facing ('N','S','E','W' = the side the plate faces), height m, kind]
      kind: 'w' double, 'e' earthed, 'h' high single with a cord for a wall AC, 'o' outdoor waterproof with a lid, 'f' floor outlet, 'u' with USB-C */
   (function(){ const pm=lam(0xf4f4f2,{roughness:0.35}), sm=lam(0x1a1a1a), gn=lam(0x5aa36a), oc={cast:false}, grey=lam(0x8d9196,{roughness:0.5}), st=lam(0xb9bec4,{metalness:0.8,roughness:0.35});
