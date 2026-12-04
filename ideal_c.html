@@ -1129,7 +1129,7 @@ fixtures:function(E){
       [x0+0.1,x1-0.1].forEach(function(x){ add(x-0.012,x+0.012,-0.04,-0.025,-D+0.04,-0.004,blk);   // a flat bar under the board, and a diagonal folding stay from its middle back to the hinge strap
         const st=new THREE.Mesh(new THREE.BoxGeometry(0.018,0.32,0.012),blk); st.position.set(x,-0.16,-0.1); st.rotation.x=-Math.atan2(0.19,0.29); st.castShadow=true; P.add(st); (P.userData.stays=P.userData.stays||[]).push(st); });
       [x0+0.1,x1-0.1].forEach(function(x){ const yt=b+1.13, zi=zr-0.04, zo=zr+0.04;   // clamps gripping the rail's top bar: a strap down the inside carrying the hinge, a cap over the bar, a jaw outside, a screw knob
-        bx(LG[2],x-0.016,x+0.016,H-0.27,yt+0.012,zi-0.012,zi,blk,oc); bx(LG[2],x-0.016,x+0.016,yt,yt+0.012,zi-0.012,zo+0.012,blk,oc); bx(LG[2],x-0.016,x+0.016,yt-0.06,yt+0.012,zo,zo+0.012,blk,oc);
+        bx(LG[2],x-0.016,x+0.016,zi-0.012,zi,H-0.27,yt+0.012,blk,oc); bx(LG[2],x-0.016,x+0.016,zi-0.012,zo+0.012,yt,yt+0.012,blk,oc); bx(LG[2],x-0.016,x+0.016,zo,zo+0.012,yt-0.06,yt+0.012,blk,oc);
         const kn=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.02,12),blk); kn.rotation.x=Math.PI/2; kn.position.set(x,yt-0.04,zo+0.022); LG[2].add(kn);
         const hg=new THREE.Mesh(new THREE.CylinderGeometry(0.008,0.008,0.04,10),M.steel); hg.rotation.z=Math.PI/2; hg.position.set(x,H-0.005,zi-0.018); LG[2].add(hg); });
       const cup=function(x,z,c){ const g=new THREE.Group(); g.position.set(x,0,z); P.add(g); const m=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.035,0.09,18),lam(c,{roughness:0.3})); m.position.y=0.045; g.add(m); return g; };
@@ -1154,12 +1154,12 @@ fixtures:function(E){
       const tw=new THREE.Mesh(new THREE.BoxGeometry(0.25,0.04,0.3),fab(0xe8dcc6)); tw.position.set(0.3,0.03,0); seat.add(tw);   // folded towel
       const fr=[]; [-1,1].forEach(function(sd){ [0.6,-0.6].forEach(function(a,k){ const l=new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.014,0.62,10),blk); l.position.set(0,0.27,sd*(0.31+k*0.03)); l.rotation.z=a; G.add(l); fr.push(l); const ft=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.05,10),pad); ft.rotation.x=Math.PI/2; ft.position.set(0.31*Math.sin(a),0.012,sd*(0.31+k*0.03)); G.add(ft); fr.push(ft); }); const pin=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.05,12),blk); pin.rotation.x=Math.PI/2; pin.position.set(0,0.27,sd*0.325); G.add(pin); fr.push(pin); });   // zero-gravity side frames: two tubes crossing on a pivot boss, rubber feet
       [0.175,-0.175].forEach(function(x){ const c=new THREE.Mesh(new THREE.CylinderGeometry(0.011,0.011,0.68,8),blk); c.rotation.x=Math.PI/2; c.position.set(x,0.03,0.015); G.add(c); fr.push(c); });   // floor cross tubes
-      E.cylm(LG[2],WX(2,268),sz+0.05,0.17,0.17,b+0.45,b+0.475,lam(0xa4744a,{roughness:0.6})); E.cylm(LG[2],WX(2,268),sz+0.05,0.02,0.03,b,b+0.45,blk); E.cylm(LG[2],WX(2,268),sz+0.05,0.04,0.035,b+0.475,b+0.57,lam(0xe8f2f4,{transparent:true,opacity:0.6,roughness:0.05}));   // side stool with a glass of water
+      const side=new THREE.Group(), qx=WX(2,268); side.userData.keep=true; LG[2].add(side); E.cylm(side,qx,sz+0.05,0.17,0.17,b+0.34,b+0.365,lam(0xa4744a,{roughness:0.6})); E.cylm(side,qx,sz+0.05,0.02,0.03,b,b+0.34,blk); E.cylm(side,qx,sz+0.05,0.04,0.035,b+0.365,b+0.455,lam(0xe8f2f4,{transparent:true,opacity:0.6,roughness:0.05}));   // side stool with a glass of water; it steps east when the lounger stands at the west end
       let rec=0, fold=0; const pose=function(){ const r=rec*rec*(3-2*rec), f=fold*fold*(3-2*fold);
         seat.position.set(-0.25,0.42+0.04*r,0); seat.rotation.z=(0.12+0.18*r)*(1-f);
-        back.rotation.z=(Math.PI-(0.35+0.85*r))*(1-f)+Math.PI*f; back.position.set(0,0,0);
-        legs.position.set(0.5,0,0); legs.rotation.z=(-(1.35-1.15*r))*(1-f);
-        fr.forEach(function(l){ l.visible=f<0.5; }); G.position.set(sx+(-0.9)*f,b+0.0+0.62*f,sz-(sz-zw-0.12)*f); G.rotation.z=f*1.45; E.renderer.shadowMap.needsUpdate=true; };
+        back.rotation.z=(Math.PI-(1.12-0.57*r))*(1-f)+0.1*f; back.position.set(0,0,0);
+        legs.position.set(0.5,0,0); legs.rotation.z=-(0.9-0.7*r)*(1-f); tw.visible=f<0.5;
+        fr.forEach(function(l){ l.visible=f<0.5; }); G.position.set(sx-0.3*f,b+0.3*f,sz-(sz-zw-0.38)*f); G.rotation.z=f*1.45; side.position.x=0.67*f; E.renderer.shadowMap.needsUpdate=true; };
       let rt=0, ft=0, rl=null, fl=null; pose();
       furnAnims.push({live:function(){ return rec!==rt||fold!==ft; },f:function(t){ if(rl===null) rl=t; const dt=Math.min(0.05,t-rl); rl=t; rec=Math.abs(rt-rec)<dt*1.2?rt:rec+Math.sign(rt-rec)*dt*1.2; fold=Math.abs(ft-fold)<dt*1.2?ft:fold+Math.sign(ft-fold)*dt*1.2; if(rec===rt&&fold===ft) rl=null; pose(); return true; }});
       furnThings.push({pt:[sx,zw+0.3],l:2,on:function(){ return ft===0; },label:function(){ return rt?'坐起（外氣浴躺椅）':'躺平（外氣浴躺椅）'; },act:function(){ rt=rt?0:1; }});
