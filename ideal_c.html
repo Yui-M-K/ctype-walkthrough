@@ -1169,6 +1169,8 @@ fixtures:function(E){
       const ry=dir>0?Math.PI/2:-Math.PI/2, xg=xf+dir*0.004; wash(l,xg,yc+0.13+0.4,z,0.6,0.8,ry); wash(l,xg,yc-0.13-0.4,z,0.6,-0.8,ry); };
     /* 2F stair-side wall behind the sofa: a pair of lamps either side of the light switch, below the cat walkway */
     [650,730].forEach(function(y){ sconce(1,WX(1,115)+TI/2,1,WZ(1,y),E.base(1)+1.65); });
+    /* 3F master bedroom west wall: a pair either side of the existing picture's axis, clear of the door and switch */
+    [665,725].forEach(function(y){ sconce(2,WX(2,245)+TI/2,1,WZ(2,y),E.base(2)+1.65); });
     /* 3F bath: the cove's wash down the stone wall and the glow spilling from under the apron */
     (function(){ const b=E.base(2), x1=WX(2,580)-TE/2, z0=WZ(2,0)+TE/2, z1=WZ(2,175)-TI/2, xT=x1-0.8; glow(2,x1-0.006,b+CH-0.15,(z0+z1)/2,z1-z0+0.3,1.5,-Math.PI/2); glow(2,xT-0.06,b+0.006,(z0+z1)/2,0.3,z1-z0+0.2,0,-Math.PI/2); })();
     /* garden: a small uplight at the foot of the feature tree */
