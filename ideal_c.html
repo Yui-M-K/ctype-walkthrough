@@ -793,13 +793,8 @@ fixtures:function(E){
     const W=E.WM[E.wallRoleAt(1,xw-0.05,(z0+z1)/2)]||lam(0xf2efe9,{roughness:0.85}), inner=lam(0xeeebe5,{roughness:0.7}), steel=lam(0xb9bec4,{metalness:0.8,roughness:0.35});
     bx(LG[1],xf,xw,z0,z1,y0,y0+t,W); bx(LG[1],xf,xw,z0,z0+t,y0,y1,W); bx(LG[1],xf,xw,z1-t,z1,y0,y1,W); bx(LG[1],xw-0.006,xw,z0+t,z1-t,y0+t,y1-0.002,inner,oc); bx(LG[1],xf+t,xw,z0+t,z1-t,y1-0.012,y1-0.002,inner,oc); bx(LG[1],xf+0.01,xw,z0+t,z1-t,ys,ys+t,inner);
     [0.07,0.19].forEach(function(dx){ const rod=new THREE.Mesh(new THREE.CylinderGeometry(0.009,0.009,z1-z0-2*t,12),steel); rod.rotation.x=Math.PI/2; rod.position.set(xw-dx,ys-0.06-(dx>0.1?0.06:0),(z0+z1)/2); LG[1].add(rod); });   // two rails one behind the other, coats hung face-on (正面掛け)
-    const coat=function(z,col,len,dx,dy){ const m=lam(col,{roughness:0.9}), G=new THREE.Group(); G.position.set(xw-dx,ys-0.06-dy,z); LG[1].add(G);
-      const hk=new THREE.Mesh(new THREE.TorusGeometry(0.02,0.003,6,12,Math.PI*1.4),steel); hk.rotation.y=Math.PI/2; hk.position.y=0.005; G.add(hk);
-      const hb=new THREE.Mesh(new THREE.CylinderGeometry(0.006,0.006,0.36,8),lam(0xc9a77a,{roughness:0.6})); hb.rotation.x=Math.PI/2; hb.position.y=-0.05; G.add(hb);
-      const sh=new THREE.Shape(); sh.moveTo(-0.17,0); sh.quadraticCurveTo(-0.195,-0.25,-0.21,-len); sh.lineTo(0.21,-len); sh.quadraticCurveTo(0.195,-0.25,0.17,0); sh.quadraticCurveTo(0,0.035,-0.17,0);
-      const body=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:0.07,bevelEnabled:true,bevelSize:0.015,bevelThickness:0.015,bevelSegments:2}),m); body.rotation.y=Math.PI/2; body.position.set(-0.035,-0.05,0); body.scale.z=0.6; body.castShadow=true; G.add(body);
-      [-1,1].forEach(function(sd){ bx(G,-0.05,-0.043,sd*0.02-0.006,sd*0.02+0.006,-0.3,-0.29,lam(0x2a2622),oc); }); return G; };
-    coat((z0+z1)/2-0.05,0x3c4250,1.05,0.07,0); coat((z0+z1)/2-0.05,0xb9a58a,0.76,0.19,0.06);   // a long navy coat on the back rail, a beige jacket on the front one
+    const coat=function(z,col,len,dx,dy,kind,seed){ const gm=Catalog.clothes.hang(kind,{c:col,len:len,seed:seed}); gm.position.set(xw-dx,ys-0.06-dy,z); gm.rotation.y=Math.PI/2; LG[1].add(gm); return gm; };
+    coat((z0+z1)/2-0.05,0x3c4250,1.05,0.07,0,'coat',1); coat((z0+z1)/2-0.05,0xb9a58a,0.76,0.19,0.06,'coat',2);   // a long navy coat on the back rail, a beige jacket on the front one
     (function(){ const G=new THREE.Group(); G.position.set(xw-0.15,ys-0.3,z1-0.018-0.06); LG[1].add(G); const hk=new THREE.Mesh(new THREE.CylinderGeometry(0.006,0.006,0.06,8),steel); hk.rotation.x=Math.PI/2; hk.position.z=0.04; G.add(hk);
       const tb=lam(0xd8c9ae,{roughness:0.95}); const bag=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.3,0.08),tb); bag.position.set(0.0,-0.24,0); bag.castShadow=true; G.add(bag);
       [-1,1].forEach(function(sd){ const h=new THREE.Mesh(new THREE.TorusGeometry(0.05,0.007,6,16,Math.PI),lam(0x6b4a33,{roughness:0.6})); h.position.set(sd*0.06,-0.09,0); G.add(h); }); })();
