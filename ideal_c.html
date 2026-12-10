@@ -1175,6 +1175,12 @@ fixtures:function(E){
     [435,575].forEach(function(y){ sconce(0,WX(0,270)-TI/2,-1,WZ(0,y),E.base(0)+1.65); });
     /* 1F stair west wall: above head height on the solid stretch north of the flight's first treads, clear of the window */
     sconce(0,WX(0,0)+TE/2,1,WZ(0,500),E.base(0)+2.95);
+    /* 2F TV wall: two narrow back-lit slat grilles either side of the TV (walnut backing, vertical oak slats 4 cm proud, a lit strip behind each long edge washing the wall), clear of the TV, the palm and the board's folding door */
+    (function(){ const b=E.base(1), xw=WX(1,580)-TE/2, back=lam(0x4a3828,{roughness:0.7}), slat=lam(0xb98d5e,{roughness:0.6}), y0=b+0.5, y1=b+2.3;
+      [[640,668],[838,850]].forEach(function(r){ const z0=WZ(1,r[0]), z1=WZ(1,r[1]), zc=(z0+z1)/2;
+        bx(LG[1],xw-0.012,xw,z0,z1,y0,y1,back,oc); for(let z=z0+0.01;z+0.02<=z1-0.008;z+=0.04) bx(LG[1],xw-0.04,xw-0.012,z,z+0.02,y0,y1,slat,oc);
+        strip(1,xw-0.012,xw-0.008,y0+0.02,y1-0.02,z0-0.012,z0-0.004); strip(1,xw-0.012,xw-0.008,y0+0.02,y1-0.02,z1+0.004,z1+0.012);
+        glow(1,xw-0.004,(y0+y1)/2,zc,Math.max(0.5,z1-z0+0.5),y1-y0+0.2,-Math.PI/2); }); })();
     /* 3F bath: the cove's wash down the stone wall and the glow spilling from under the apron */
     (function(){ const b=E.base(2), x1=WX(2,580)-TE/2, z0=WZ(2,0)+TE/2, z1=WZ(2,175)-TI/2, xT=x1-0.8; glow(2,x1-0.006,b+CH-0.15,(z0+z1)/2,z1-z0+0.3,1.5,-Math.PI/2); glow(2,xT-0.06,b+0.006,(z0+z1)/2,0.3,z1-z0+0.2,0,-Math.PI/2); })();
     /* garden: a small uplight at the foot of the feature tree */
