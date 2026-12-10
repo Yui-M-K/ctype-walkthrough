@@ -285,12 +285,12 @@ build:function(E){
     const pm=new THREE.Mesh(new THREE.PlaneGeometry(fw-0.05,fh-0.05),new THREE.MeshStandardMaterial({map:tx,roughness:0.5})); pm.position.set(0,fh/2+0.0007,-0.0072); pm.rotation.x=-0.12; pm.rotation.y=Math.PI; F.add(pm); };   // decorative LEDs that light only from dusk (the accent switch below)
   /* 1F: mirror room (mirror wall with a roller screen, engawa),
      storage room behind it, hall, genkan in front of the hall (cat gate at the step), powder room off the stair foot, garage */
-  wall(0,0,0,580,0,TE,[{a:425,b:515,sill:1.0,head:2.0}]);   // storage room window at a living-room height, so it can become a child's room
-  wall(0,0,0,0,790,TE,[{a:55,b:245,k:'slide2',mat:M.glass,head:2.15,screen:-1},{a:540,b:600,sill:1.5,head:2.3,fix:1}]);   // stair window above the low end of the rail
+  wall(0,0,0,580,0,TE,[{k:'slide2',screen:-1,a:425,b:515,sill:1.0,head:2.0}]);   // storage room window at a living-room height, so it can become a child's room
+  wall(0,0,0,0,790,TE,[{a:55,b:245,k:'slide2',mat:M.glass,head:2.15,screen:-1,name:'樓梯窗'},{a:540,b:600,sill:1.5,head:2.3,fix:1}]);   // stair window above the low end of the rail
   wall(0,0,790,274.5,790,TE,[{a:115,b:215,k:'door',hinge:'a',sw:1,mat:M.entry,head:2.18,handle:'bar',keypad:1,drop:0.15}]);    // front door set back 60 cm under the house: hinged on the west, so the open leaf leaves the way east to the garage clear
   wall(0,0,850,270,850,TE,[{a:0,b:270,k:'open',head:2.25,jamb:false}]);   // no corner pier: the 2F floor cantilevers 60 cm over the porch
   wall(0,270,850,580,850,TE,[{a:276,b:575,k:'open',head:2.25}]);
-  wall(0,580,0,580,850,TE,[{a:300,b:400,sill:1.6,head:2.1}]);
+  wall(0,580,0,580,850,TE,[{k:'slide2',screen:1,a:300,b:400,sill:1.6,head:2.1}]);
   wall(0,0,300,310,300,TI,[{a:84,b:112,k:'open',sill:0.12,head:1.225,jamb:false},{a:188,b:266,k:'door',hinge:'a',sw:-1}]);   // toilet-brush niche in the powder room's north wall; mirror-room door hinged on the west, the open leaf against the mirror room's side, the switch on the latch side
   wall(0,115,300,115,392,TI,[{a:318,b:388,k:'door',hinge:'a',sw:1}]);   // powder room under the stair, entered from the hall; beside the lower flight the wall gives way to a guard
   wall(0,270,300,270,790-TE*50,TI,[{a:445,b:565,k:'open',sill:1.0,head:1.35,jamb:false}]);   // hall niche (飾り棚ニッチ), closed by a back panel on the garage side
@@ -323,9 +323,9 @@ build:function(E){
   bx(LG[0],WX(0,85),WX(0,85)+0.03,WZ(0,720),WZ(0,790)-TE/2,-0.15,0.0,M.oak,{cast:false});
   bx(LG[0],WX(0,0)+TE/2,WX(0,115),WZ(0,470)-TI/2,WZ(0,470)+TI/2,0,0.82,WM.wc,{cast:false}); addCol(0,WX(0,0),WX(0,115),WZ(0,470)-TI/2,WZ(0,470)+TI/2,0,0.82,'w');   // low back wall of the powder room under the flight
   /* 2F: wet zone along the north, LDK over the rest (kitchen under the bath, living to the south), a lounging bay on the south front */
-  wall(1,0,0,580,0,TE,[{a:30,b:75,sill:1.5,head:2.0,frost:true},{a:125,b:175,sill:1.4,head:2.0,frost:true},{a:325,b:490,sill:1.0,head:2.0}]);
-  wall(1,0,0,0,850,TE,[{a:150,b:205,sill:1.4,head:2.0,frost:true},{a:540,b:600,sill:1.5,head:2.0,fix:1}]);
-  wall(1,580,0,580,850,TE,[{a:60,b:170,sill:1.15,head:2.0,blind:1},{a:330,b:470,sill:1.75,head:2.0,frost:true}]);   // the study, then a high kitchen window between the fridge band and the hood
+  wall(1,0,0,580,0,TE,[{k:'slide2',screen:-1,a:30,b:75,sill:1.5,head:2.0,frost:true},{k:'slide2',screen:-1,a:125,b:175,sill:1.4,head:2.0,frost:true},{k:'slide2',screen:-1,a:325,b:490,sill:1.0,head:2.0}]);
+  wall(1,0,0,0,850,TE,[{k:'slide2',screen:-1,a:150,b:205,sill:1.4,head:2.0,frost:true},{a:540,b:600,sill:1.5,head:2.0,fix:1}]);
+  wall(1,580,0,580,850,TE,[{k:'slide2',screen:1,a:60,b:170,sill:1.15,head:2.0,blind:1},{k:'slide2',screen:1,a:330,b:470,sill:1.75,head:2.0,frost:true}]);   // the study, then a high kitchen window between the fridge band and the hood
   wall(1,0,850,580,850,TE,[{a:290,b:530,k:'open',sill:0,head:2.1,jamb:false}]);   // a slit window beside the cedar, the lounging bay (ごろ寝出窓) fills the wide opening
   /* C: 2F north: shower room and toilet off a small washroom on the stair side, the study over the kitchen */
   wall(1,0,120,145,120,TI); wall(1,145,120,245,120,TI,[{a:160,b:235,k:'door',hinge:'b',sw:1}]);   // changing room: 75 cm door hinged on the east, opening out to park along the passage's east wall
@@ -343,11 +343,11 @@ build:function(E){
   ceilingOf(1,0,237,115,360); ceilingOf(1,0,0,115,120); ceilingOf(1,0,120,145,237); ceilingOf(1,115,0,245,120); ceilingOf(1,145,120,245,225); ceilingOf(1,245,0,580,205); ceilingOf(1,245,205,380,225); ceilingOf(1,145,225,380,237); ceilingOf(1,115,237,380,850); ceilingOf(1,380,205,580,850); ceilingOf(1,0,690,115,850);
   /* 3F (flight B lands 60 cm further south, so the stair top has a 1.2 m landing): toilet on the north half of the stair-top landing; washroom, bath and sauna room in a row
      along the north; study and master bedroom on the east; walk-in closet across the end of the hall */
-  wall(2,0,0,580,0,TE,[{a:190,b:310,sill:2.05,head:2.35,frost:true},{a:430,b:550,sill:1.5,head:2.1,frost:true}]);
-  wall(2,0,0,0,850,TE,[{a:170,b:225,sill:1.4,head:2.1,frost:true},{a:420,b:540,sill:1.5,head:2.1}]);
-  wall(2,580,0,580,850,TE,[{a:80,b:150,sill:1.75,head:2.1,frost:true},{a:300,b:440,sill:1.0,head:2.1,blind:1},{a:601,b:760,sill:1.7,head:2.1,blind:1}]);   // bedroom: a high strip window over the bed's head, daylight only
+  wall(2,0,0,580,0,TE,[{k:'slide2',screen:-1,a:190,b:310,sill:2.05,head:2.35,frost:true},{k:'slide2',screen:-1,a:430,b:550,sill:1.5,head:2.1,frost:true}]);
+  wall(2,0,0,0,850,TE,[{k:'slide2',screen:-1,a:170,b:225,sill:1.4,head:2.1,frost:true},{k:'slide2',screen:-1,a:420,b:540,sill:1.5,head:2.1}]);
+  wall(2,580,0,580,850,TE,[{k:'slide2',screen:1,a:80,b:150,sill:1.75,head:2.1,frost:true},{k:'slide2',screen:1,a:300,b:440,sill:1.0,head:2.1,blind:1},{k:'slide2',screen:1,a:601,b:760,sill:1.7,head:2.1,blind:1}]);   // bedroom: a high strip window over the bed's head, daylight only
   wall(2,0,850,245,850,TE);
-  wall(2,245,850,580,850,TE,[{a:250,b:530,k:'slide2',mat:M.glass,head:2.15,screen:1}]);
+  wall(2,245,850,580,850,TE,[{a:250,b:530,k:'slide2',mat:M.glass,head:2.15,screen:1,name:'陽台拉門'}]);
   /* 3F north (C): sauna and toilet on the stair side, washroom in the middle, bath to the east; the laundry closet (washer-dryer, rails) behind the washroom */
   wall(2,160,0,160,150,TI,[{a:5,b:145,k:'open',head:1.95}]);   // the sauna cabin's glass front fills this opening
   wall(2,160,150,160,245-TI*50,TI,[{a:152,b:222,k:'door',hinge:'a',sw:1}]);   // toilet door opens out into the washroom, its swing stops short of the washroom's own door
@@ -2506,14 +2506,6 @@ fixture(1,Catalog.heaterPanel('換氣暖房機',['換氣','暖房','涼風','停
       bx(E.LG[0],x-0.09,x+0.09,zp-0.09,zp+0.09,0,0.06,lam(0x8a8d90,{roughness:0.9}),oc); bx(E.LG[0],x-0.07,x+0.07,zp-0.07,zp+0.07,0.06,0.065,lam(0x2b2d31,{roughness:0.6}),oc); });   // concrete drain basin with a grate
     const sp=function(l,x,y,z,dz){ const m=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.025,0.12),gm); m.position.set(x,y,z+dz*0.06); E.LG[l].add(m); };   // little spouts for the canopy and the balcony
     sp(0,WX(0,20),2.62,WZ(0,850)+0.88,1); sp(2,WX(2,575),b2+0.03,WZ(2,945),1); })();
-  /* insect screens on every window that opens, frosted ones too (fixed stair windows have none): mesh in the outer track over one sash */
-  (function(){ const fr=lam(0x9a9ea3,{metalness:0.5,roughness:0.4}), net=E.netMat;
-    const scr=function(l,side,a,c,sill,head){ const b=E.base(l), y0=b+sill+0.02, y1=b+head-0.02, horiz=side==='N'||side==='S', o=side==='N'||side==='W'?-1:1, line=side==='N'?WZ(l,0):side==='S'?WZ(l,850):side==='W'?WX(l,0):WX(l,580), f=line+o*(TE/2-0.025);
-      const A=(horiz?WX(l,a):WZ(l,a)), C=(horiz?WX(l,c):WZ(l,c)), m=(A+C)/2, s0=m, s1=C-0.02, w=s1-s0;
-      const put=function(u0,u1,v0,v1,mt){ if(horiz) bx(E.LG[l],u0,u1,f-0.006,f+0.006,v0,v1,mt,oc); else bx(E.LG[l],f-0.006,f+0.006,u0,u1,v0,v1,mt,oc); };
-      put(s0,s1,y0,y0+0.018,fr); put(s0,s1,y1-0.018,y1,fr); put(s0,s0+0.018,y0,y1,fr); put(s1-0.018,s1,y0,y1,fr);
-      const pg=new THREE.PlaneGeometry(w-0.03,y1-y0-0.03), uv=pg.attributes.uv; for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*(w-0.03)/0.02,uv.getY(i)*(y1-y0-0.03)/0.02); const pl=new THREE.Mesh(pg,net); pl.position.set(horiz?(s0+s1)/2:f,(y0+y1)/2,horiz?f:(s0+s1)/2); if(!horiz) pl.rotation.y=Math.PI/2; pl.renderOrder=2; E.LG[l].add(pl); };
-    [[0,'N',425,515,1.0,2.0],[1,'N',325,490,1.0,2.0],[1,'N',30,75,1.5,2.0],[1,'N',125,175,1.4,2.0],[1,'W',150,205,1.4,2.0],[1,'E',60,170,1.15,2.0],[1,'E',330,470,1.75,2.0],[2,'N',190,310,2.05,2.35],[2,'N',430,550,1.5,2.1],[2,'W',170,225,1.4,2.1],[2,'W',420,540,1.5,2.1],[2,'E',80,150,1.75,2.1],[2,'E',300,440,1.0,2.1],[2,'E',580,760,1.7,2.1]].forEach(function(q){ scr.apply(null,q); }); })();
   /* outlets every powered thing still lacked (see the 插座 note): [storey, plan x, plan y, wall facing ('N','S','E','W' = the side the plate faces), height m, kind]
      kind: 'w' double, 'e' earthed, 'h' high single with a cord for a wall AC, 'o' outdoor waterproof with a lid, 'f' floor outlet, 'u' with USB-C */
   (function(){ const pm=lam(0xf4f4f2,{roughness:0.35}), sm=lam(0x1a1a1a), gn=lam(0x5aa36a), oc={cast:false}, grey=lam(0x8d9196,{roughness:0.5}), st=lam(0xb9bec4,{metalness:0.8,roughness:0.35});
