@@ -2555,6 +2555,28 @@ lighting:function(E){
   [[60,320],[180,330],[180,480],[180,620]].forEach(function(p){ downlight(2,p[0],p[1],0.3); }); [[80,770],[170,770]].forEach(function(p){ downlight(2,p[0],p[1],0.3); });
   cove(1,18,850,562,850,-1); cove(1,580,282,580,354,-1,true); cove(1,580,354,580,832,-1); cove(1,0,690,0,832,1); cove(1,115,345,115,655,1);   // LDK: south, east all the way to the cupboard over the fridge (a flush ceiling slot where that door swings), the stair foot's west wall; corners meet on the inset lines
   cove(2,580,478,580,832,-1);   // bedroom: over the bed's head wall
+/* ---------- the garden after dark: engawa eave downlights, path bollards, gate lamp and a street lamp across the road ---------- */
+(function(){
+  const {ground,WX,WZ,PLI,furnAnims}=E, LZ1=WZ(0,850)+1.5;
+  const tex=(function(){ const c=document.createElement('canvas'); c.width=c.height=128; const g=c.getContext('2d'), gr=g.createRadialGradient(64,64,0,64,64,64); gr.addColorStop(0,'rgba(255,205,140,0.85)'); gr.addColorStop(0.35,'rgba(255,190,120,0.28)'); gr.addColorStop(1,'rgba(255,190,120,0)'); g.fillStyle=gr; g.fillRect(0,0,128,128); return new THREE.CanvasTexture(c); })();
+  const halos=[], lights=[], dk=E.lam(0x2a2c30,{metalness:0.5,roughness:0.45});
+  const halo=function(x,y,z,s,op,col){ const m=new THREE.SpriteMaterial({map:tex,color:col||0xffffff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,opacity:0}), sp=new THREE.Sprite(m); sp.position.set(x,y,z); sp.scale.set(s,s,1); sp.renderOrder=2; ground.add(sp); halos.push([m,op]); return sp; };
+  const lamp=function(x,y,z,col,int,dist){ const p=new THREE.PointLight(col,0,dist,2); p.position.set(x,y,z); ground.add(p); lights.push([p,int*PLI]); return p; };
+  const glowM=function(c){ return E.dusk(new THREE.MeshBasicMaterial({color:c||0xffe2b0})); };
+  /* the ground group sits 30 cm below world height: y here = world y + 0.3 */
+  const ex=WX(0,-90)-0.1, ez0=WZ(0,-10), ez1=WZ(0,310);   // engawa eave edge
+  [ez0+0.5,(ez0+ez1)/2,ez1-0.5].forEach(function(z){ const m=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.01,20),glowM(0xfff0d0)); m.position.set(ex+0.15,2.745,z); ground.add(m); halo(ex+0.15,2.6,z,1.0,0.28); });
+  lamp(ex+0.1,2.5,(ez0+ez1)/2,0xffc98a,1.0,8);
+  [[-1.4,0.4],[-1.4,3.5],[-1.05,4.7]].forEach(function(q){ const g=new THREE.Group(); g.position.set(q[0],-0.3,q[1]); ground.add(g); const c=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.04,0.42,14),dk); c.position.y=0.21; g.add(c);
+    const t=new THREE.Mesh(new THREE.CylinderGeometry(0.042,0.042,0.05,14),glowM(0xffe2b0)); t.position.y=0.43; g.add(t); const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.055,0.012,14),dk); cap.position.y=0.46; g.add(cap); halo(q[0],0.15,q[1],0.9,0.4); if(q[1]>3) lamp(q[0],0.55,q[1],0xffc98a,0.6,5); });
+  const gx=-2.2+0.25, gz=LZ1-0.45; halo(gx,0.3,gz,0.9,0.4); lamp(gx,0.5,gz-0.2,0xffc98a,0.35,4.5);   // beside the existing low path light by the gate
+  (function(){ const x=WX(0,300), z=LZ1+6.4, h=5.4, pole=new THREE.Group(); pole.position.set(x,-0.3,z); ground.add(pole);   // street lamp on the far side of the road, arm leaning over the carriageway
+    const c=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.075,h,12),dk); c.position.y=h/2; pole.add(c); const arm=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.06,1.4),dk); arm.position.set(0,h,-0.65); pole.add(arm);
+    const hd=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.07,0.5),dk); hd.position.set(0,h-0.02,-1.25); pole.add(hd); const lm=new THREE.Mesh(new THREE.BoxGeometry(0.18,0.02,0.42),glowM(0xfff4dc)); lm.position.set(0,h-0.07,-1.25); pole.add(lm);
+    halo(x,h-0.3,z-1.25,3.2,0.6,0xfff0d8); lamp(x,h-0.5,z-1.25,0xfff0d8,2.4,18); })();
+  let on=null, now=function(){ return !E.sleepOn&&(E.hour>=16.5||E.hour<6.5); };
+  furnAnims.push({live:function(){ return now()!==on; },f:function(){ on=now(); halos.forEach(function(h){ h[0].opacity=on?h[1]:0; }); lights.forEach(function(l){ l[0].intensity=on?l[1]:0; }); return false; }});
+})();
 },
 
 modes:function(E){
