@@ -65,6 +65,7 @@
     <div id="houseBtns" class="seg" hidden></div>
     <h3>所有門</h3>
     <div class="seg"><button type="button" class="tog" id="dOpen">全部打開</button><button type="button" class="tog" id="dClose">全部關上</button></div>
+    <div id="sunAnchor"></div>
     <h3>快速傳送</h3>
     <div id="spots" class="spots"></div>
     <p class="help"><b>操作：</b>手機：單指在畫面上拖曳就等於在操控左下搖桿，兩指一起拖曳可轉向與抬頭低頭；電腦：滑鼠拖曳轉向，WASD／方向鍵移動，Shift 加速，Ctrl 蹲下（再按一次站起來）。走近門或家具並面向它，畫面下方會列出操作按鈕；電腦上也可以把滑鼠移到東西上（會亮框並顯示動作）直接點擊，或按 E 互動（沒指著東西時 E 操作列表第一個，1–3 鍵選列表）。方向鍵左右可原地轉向。階梯直接走上去就會換樓層。「俯瞰」可選擇看哪一層（屋頂與上層會被拿掉）。</p>
@@ -85,6 +86,12 @@
 <script src="lib/perf.js?v=20261210b"></script>
 <script src="lib/finish.js?v=20261210b"></script>
 <script src="lib/storeys.js?v=20261210b"></script>
+<script src="lib/sun.js?v=20261210b"></script>
+<script src="lib/sunmap.js?v=20261210b"></script>
+<style>
+#sheet .wsun{position:static;width:auto;margin:10px 0 4px;box-shadow:none;z-index:auto}
+#sheet .wsun h4{color:#f3ece2}
+</style>
 <script type="module">
 import * as THREE from 'three';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
@@ -2894,6 +2901,53 @@ function offOthers(keep){                       // modes exclude each other
   if(keep!=='bbq'&&E.bbqOn){ E.bbqOn=false; btn('tBbq',false); applyBbq(); }
 }
 E.FS_onChange=function(){ if(window.__chargeUpdate) window.__chargeUpdate(); if(E.sportOn) applySport(); if(E.dailyOn) applyDaily(); if(E.cookOn) applyCook(); if(E.sleepOn) applySleep(); if(E.bbqOn) applyBbq(); };
+/* 日期時間面板（lib/sun.js）：太陽方向・強度由日期時間算出，日出日落前後的環境光與夜景沿用 setSun 的「相當時刻」 */
+const sunCtl=(function(){
+  const SUN=E.sun, DIST=60, TGT=E.CEN.clone();
+  const ctrl=Walk.Sun.attach({THREE:THREE,light:SUN,target:TGT,distance:DIST,peak:E.LI*1.1,
+    shadow:{half:E.SB,mapSize:2048,near:1,far:120,bias:-0.0005,normalBias:0.03},date:Walk.Sun.jstDate(2026,3,20,12,0)});
+  const want=new THREE.Vector3();
+  const enforce=function(){
+    const st=ctrl.state; if(!st) return;
+    const k=E.sleepOn?0:(E.shadowOn?1:0.5), cs=st.altitude>0&&E.shadowOn&&!E.sleepOn;
+    want.copy(TGT).addScaledVector(st.direction,DIST);
+    let ch=false;
+    if(!SUN.position.equals(want)){ SUN.position.copy(want); ch=true; }
+    if(Math.abs(SUN.intensity-st.intensity*k)>1e-6){ SUN.intensity=st.intensity*k; ch=true; }
+    if(SUN.castShadow!==cs){ SUN.castShadow=cs; ch=true; }
+    if(ch) E.renderer.shadowMap.needsUpdate=true;
+  };
+  ctrl.onChange=function(st){ const a=st.altitude; E.setSun(a>=6?14:17+Math.min(2,(6-a)/12*2)); enforce(); };
+  ctrl.update();
+  const hrRow=document.getElementById('rHour').closest('.row'); hrRow.hidden=true;
+  const host=document.createElement('div'); hrRow.after(host); Walk.Sun.initUI(host,ctrl);
+  const row=host.querySelector('.b'), el=host.querySelector('.wsun');
+  [['黃昏','日落後 20 分（藍調時刻）',20],['夜','日落後 110 分',110]].forEach(function(q){
+    const b=document.createElement('button'); b.type='button'; b.textContent=q[0]; b.title=q[1];
+    b.addEventListener('click',function(){ const pb=el.querySelector('[data-p=play]'); if(pb&&/停止/.test(pb.textContent)) pb.click();
+      const ss=ctrl.times().sunset; if(ss) ctrl.setDateTime(new Date(ss.getTime()+q[2]*60000)); });
+    row.appendChild(b); });
+  E.scene.onBeforeRender=enforce; window.__sunCtl=ctrl;
+  return ctrl;
+})();
+/* 日照熱力圖（lib/sunmap.js）：房間・牆來自 E.ROOMS 與 E.wallRects，遮擋物就是場景裡會投影的網格（鄰棟・雨遮・陽台・屋簷）。戶外面的地板高度寫死 */
+(function(){
+  const rects=function(l,r){ return [E.WX(l,r.x0),E.WZ(l,r.y0),E.WX(l,r.x1),E.WZ(l,r.y1)]; };
+  const rooms=function(l,pred){ const map=new Map(); E.ROOMS.forEach(function(r){ if(r.l!==l||!pred(r)) return; let o=map.get(r.n); if(!o){ o={name:r.n,kind:r.w==='outside'?'outdoor':'room',rects:[]}; map.set(r.n,o); } o.rects.push(rects(l,r)); }); return Array.from(map.values()); };
+  const walls=function(l){ return E.wallRects.filter(function(w){ return w[0]===l; }).map(function(w){ return w.slice(1); }); };
+  const outdoor=function(name,y){ return {label:'1F',grp:0,y:function(){ return y; },rooms:rooms(0,function(r){ return r.n===name; }),walls:[]}; };
+  const bay=rooms(1,function(r){ return r.n==='出窓'; }); bay.forEach(function(r){ r.kind='bay'; });
+  const surfaces=[
+    {label:'1F',grp:0,y:function(){ return E.base(0); },rooms:rooms(0,function(r){ return r.w!=='outside'; }),walls:walls(0)},
+    {label:'2F',grp:1,y:function(){ return E.base(1); },rooms:rooms(1,function(r){ return r.n!=='出窓'; }),walls:walls(1)},
+    {label:'3F',grp:2,y:function(){ return E.base(2); },rooms:rooms(2,function(){ return true; }),walls:walls(2)},
+    {label:'2F',grp:1,y:function(){ return E.base(1)+0.40; },rooms:bay,walls:[]},
+    outdoor('緣側',-0.08),outdoor('車庫',-0.57),outdoor('玄關門廊',-0.15)
+  ];
+  const underAvatar=function(m){ for(let o=m;o;o=o.parent) if(o===E.avatar) return true; return false; };
+  window.__sunMap=Walk.SunMap.create({THREE:THREE,E:E,sun:sunCtl,surfaces:surfaces,mount:document.getElementById('sunAnchor'),legendLevels:[1,3],
+    reveal:E.LG.concat(E.lightFixtures),skip:underAvatar,holdCull:true,neighborsAlways:true});
+})();
 }
 });
 </script>
