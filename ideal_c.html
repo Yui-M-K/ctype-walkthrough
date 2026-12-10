@@ -1767,9 +1767,25 @@ fixture(2,Catalog.toilet({shelf:false,remote:{side:1,dist:WZ(2,245)-TI/2-WZ(2,19
   bx(LG[2],c0+0.003,(c0+c1)/2-0.002,cz-0.002,cz+0.02,cy1+0.021,cyT,W); bx(LG[2],(c0+c1)/2+0.002,c1-0.003,cz-0.002,cz+0.02,cy1+0.021,cyT,W);
   bx(LG[2],(c0+c1)/2-0.0015,(c0+c1)/2+0.0015,cz-0.0025,cz-0.002,cy1+0.04,cyT-0.02,lam(0x9a948a),oc); bx(LG[2],c0+0.02,c1-0.02,cz+0.01,cz+0.02,cy0-0.006,cy0-0.002,E.dusk(new THREE.MeshBasicMaterial({color:0xffd9a8})),oc);
   for(let i=0;i<4;i++){ const r=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.055,0.11,18),lam(0xfbfaf6,{roughness:0.95})); r.position.set(c0+0.09+i*0.14,b+1.0,zs-0.07); }   // (spares are inside)
-  (function(){ const x=(c0+c1)/2+0.12, pot=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.038,0.08,18),lam(0xe9ddd0,{roughness:0.6})); pot.position.set(x,cy0+0.058,zs-0.08); LG[2].add(pot);
-    const lf=lam(0x4f8a3e,{roughness:0.7}); for(let k=0;k<3;k++){ const pts=[]; for(let i=0;i<8;i++) pts.push(new THREE.Vector3(x+0.02*Math.sin(i+k)+(k-1)*0.03,cy0+0.08-i*0.05,zs-0.1-0.03*k-0.012*i)); const vine=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),20,0.002,4,false),lf); LG[2].add(vine);
-      pts.forEach(function(p2,i){ if(i%2) return; const leaf=new THREE.Mesh(new THREE.SphereGeometry(0.018,8,6),lf); leaf.scale.set(1,0.3,0.7); leaf.position.copy(p2); leaf.rotation.set(i,k,0); LG[2].add(leaf); }); } })();   // pothos trailing down
+  (function(){ const x=(c0+c1)/2+0.12, zp=zs-0.085, py=cy0+0.018, G=new THREE.Group(); LG[2].add(G);   // pothos in a glazed pot, vines trailing over the shelf front
+    const pot=new THREE.Mesh(new THREE.LatheGeometry([[0.001,0],[0.034,0],[0.04,0.006],[0.046,0.045],[0.048,0.075],[0.044,0.08],[0.04,0.078],[0.04,0.072]].map(function(q){ return new THREE.Vector2(q[0],q[1]); }),20),lam(0xe9ddd0,{roughness:0.35})); pot.position.set(x,py,zp); G.add(pot);
+    const soil=new THREE.Mesh(new THREE.CylinderGeometry(0.039,0.039,0.004,16),lam(0x3b2a1e,{roughness:1})); soil.position.set(x,py+0.073,zp); G.add(soil);
+    const band=new THREE.Mesh(new THREE.CylinderGeometry(0.0475,0.0463,0.008,20,1,true),lam(0xb99a78,{roughness:0.5,side:THREE.DoubleSide})); band.position.set(x,py+0.028,zp); G.add(band);
+    const saucer=new THREE.Mesh(new THREE.CylinderGeometry(0.052,0.046,0.006,20),lam(0xd8ccbb,{roughness:0.4})); saucer.position.set(x,py+0.003,zp); G.add(saucer);
+    const lc=document.createElement('canvas'); lc.width=lc.height=128; const lg=lc.getContext('2d');   // heart leaf: green with a pale variegation and a midrib
+    lg.fillStyle='#3f8a3c'; lg.fillRect(0,0,128,128); [[40,40,34,'rgba(226,222,120,0.75)'],[88,60,26,'rgba(214,220,110,0.65)'],[60,98,22,'rgba(226,222,120,0.55)']].forEach(function(q){ const r=lg.createRadialGradient(q[0],q[1],2,q[0],q[1],q[2]); r.addColorStop(0,q[3]); r.addColorStop(1,'rgba(226,222,120,0)'); lg.fillStyle=r; lg.fillRect(0,0,128,128); });
+    lg.strokeStyle='rgba(236,240,170,0.9)'; lg.lineWidth=3; lg.beginPath(); lg.moveTo(64,0); lg.lineTo(64,128); lg.stroke(); lg.lineWidth=1.5; [[24,42],[56,70],[92,100]].forEach(function(q){ [-1,1].forEach(function(s){ lg.beginPath(); lg.moveTo(64,q[0]); lg.lineTo(64+s*40,q[1]); lg.stroke(); }); });
+    const lt=new THREE.CanvasTexture(lc); lt.colorSpace=THREE.SRGBColorSpace;
+    const sh=new THREE.Shape(); sh.moveTo(0,0); sh.bezierCurveTo(-0.004,0.005,-0.02,0.012,-0.02,0); sh.bezierCurveTo(-0.02,-0.016,-0.01,-0.03,0,-0.045); sh.bezierCurveTo(0.01,-0.03,0.02,-0.016,0.02,0); sh.bezierCurveTo(0.02,0.012,0.004,0.005,0,0);
+    const lgeo=new THREE.ShapeGeometry(sh,8), uv=lgeo.attributes.uv, ps=lgeo.attributes.position; for(let i=0;i<uv.count;i++) uv.setXY(i,(ps.getX(i)+0.02)/0.04,1-(ps.getY(i)+0.045)/0.057);
+    const lmat=new THREE.MeshStandardMaterial({map:lt,roughness:0.55,side:THREE.DoubleSide});
+    let sd=7; const rnd=function(){ sd=(sd*16807)%2147483647; return sd/2147483647; };
+    const leaf=function(p,sc,yaw,droop){ const m=new THREE.Mesh(lgeo,lmat); m.position.copy(p); m.scale.setScalar(sc); m.rotation.set(0,Math.PI+yaw,0); m.rotateX(-0.25-droop); G.add(m); };
+    for(let i=0;i<14;i++){ const a=i/14*Math.PI*2+rnd()*0.3, r=0.012+rnd()*0.022; leaf(new THREE.Vector3(x+Math.cos(a)*r,py+0.09+rnd()*0.03,zp+Math.sin(a)*r),1.15+rnd()*0.5,a+Math.PI/2+rnd()*0.5,rnd()*0.9-0.6); }   // crown over the rim
+    [[-0.03,0.55,0.0,0.4],[0.0,0.34,0.4,0.2],[0.025,0.46,-0.5,0.3],[0.045,0.24,0.2,0.15],[-0.05,0.3,-0.2,0.1],[0.012,0.62,0.8,0.5]].forEach(function(v,k){   // [x offset, length, sideways drift, forward lean]
+      const pts=[], n=9, x0=x+v[0], z0=zp-0.045; for(let i=0;i<=n;i++){ const u=i/n; pts.push(new THREE.Vector3(x0+v[2]*0.12*u*u+0.01*Math.sin(u*6+k),py+0.062-u*v[1]-(u>0.0?0.0:0),z0-0.025-v[3]*0.1*Math.min(u*3,1)+0.004*Math.sin(u*9+k))); }
+      G.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),24,0.0017,5,false),lam(0x6f7e3a,{roughness:0.8})));
+      pts.forEach(function(p2,i){ const sc=1.0-0.55*(i/n)+rnd()*0.15; [rnd()<0.5?-1:1].forEach(function(s){ const q=p2.clone(); q.x+=s*0.006; leaf(q,sc*(0.95+0.2*rnd()),s*(0.4+rnd()*0.8),0.5*rnd()); }); if(i%2===0){ const q=p2.clone(); q.x-=0.006; leaf(q,sc*0.85,-0.5-rnd()*0.7,0.2*rnd()); } }); }); })();   // pothos trailing down
   bx(LG[2],c0+0.04,c0+0.12,zs-0.12,zs-0.04,cy0+0.018,cy0+0.12,lam(0xf3efe6,{roughness:0.3}));   // reed diffuser bottle
   for(let i=0;i<6;i++){ const rd=new THREE.Mesh(new THREE.CylinderGeometry(0.0015,0.0015,0.25,4),lam(0x7a5a3a)); rd.scale.y=0.5; rd.position.set(c0+0.08+(i-2.5)*0.006,cy0+0.18,zs-0.08); rd.rotation.z=(i-2.5)*0.08; LG[2].add(rd); }
   /* a small framed print on the north wall, a small plant on the window sill */
