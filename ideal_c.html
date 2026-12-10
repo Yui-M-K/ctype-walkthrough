@@ -1154,6 +1154,21 @@ fixtures:function(E){
       const xw=WX(1,580)-TE/2; glow(1,xw-0.005,b+1.05,WZ(1,690),2.6,1.5,-Math.PI/2); })();
     /* 3F hall photo wall: two slim brass picture lights over the gallery */
     (function(){ const b=E.base(2), xf=WX(2,245)-TI/2, brass=lam(0xc9a96a,{metalness:0.8,roughness:0.3}); [WZ(2,423),WZ(2,624)].forEach(function(z){ bx(LG[2],xf-0.09,xf,z-0.15,z+0.15,b+1.88,b+1.91,brass,oc); bx(LG[2],xf-0.012,xf,z-0.02,z+0.02,b+1.86,b+1.91,brass,oc); strip(2,xf-0.08,xf-0.05,b+1.875,b+1.88,z-0.13,z+0.13); glow(2,xf-0.004,b+1.62,z,0.7,0.6,-Math.PI/2); }); })();
+    /* brass wall lamp, light up and down: round plate, arm, frosted tube between two caps with a lit opening each, and a soft wash on the wall above and below; xf = wall face, dir = +1 faces +x / -1 faces -x */
+    const washTex=(function(){ const W=32, H=128, c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d'), im=g.createImageData(W,H), st=[[0,1],[0.12,0.7],[0.35,0.3],[0.65,0.08],[1,0]];
+      for(let y=0;y<H;y++){ const t=1-y/(H-1); let a=0; for(let i=1;i<st.length;i++) if(t<=st[i][0]){ const p=st[i-1], q=st[i]; a=p[1]+(q[1]-p[1])*(t-p[0])/(q[0]-p[0]); break; }
+        for(let x=0;x<W;x++){ const u=Math.sin(Math.PI*(x+0.5)/W), o=(y*W+x)*4; im.data[o]=im.data[o+1]=im.data[o+2]=255; im.data[o+3]=Math.round(255*a*u*u); } }
+      g.putImageData(im,0,0); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t; })();
+    const wash=function(l,x,y,z,w,h,ry,tint){ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,Math.abs(h)),new THREE.MeshBasicMaterial({map:washTex,color:tint||0xffd0a0,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,opacity:0}));
+      m.position.set(x,y,z); m.rotation.y=ry; if(h<0) m.scale.y=-1; m.renderOrder=2; LG[l].add(m); glows.push(m.material); return m; };
+    const sconce=function(l,xf,dir,z,yc){ const brass=lam(0xc9a96a,{metalness:0.8,roughness:0.3}), tube=new THREE.MeshBasicMaterial({color:0xe9dccb}); strips.push(tube);
+      const cyl=function(r,h,mat,x,y){ const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,20),mat); o.position.set(x,y,z); LG[l].add(o); return o; }, xs=xf+dir*0.007, xt=xf+dir*0.13;
+      const plate=cyl(0.045,0.014,brass,xs,yc); plate.rotation.z=Math.PI/2;
+      bx(LG[l],Math.min(xf,xf+dir*0.12),Math.max(xf,xf+dir*0.12),z-0.01,z+0.01,yc-0.01,yc+0.01,brass,oc);   // arm
+      cyl(0.03,0.2,tube,xt,yc); [-1,1].forEach(function(s){ cyl(0.05,0.012,brass,xt,yc+s*0.106); cyl(0.034,0.004,tube,xt,yc+s*0.114); });   // tube, caps, lit openings
+      const ry=dir>0?Math.PI/2:-Math.PI/2, xg=xf+dir*0.004; wash(l,xg,yc+0.13+0.4,z,0.6,0.8,ry); wash(l,xg,yc-0.13-0.4,z,0.6,-0.8,ry); };
+    /* 2F stair-side wall behind the sofa: a pair of lamps either side of the light switch, below the cat walkway */
+    [650,730].forEach(function(y){ sconce(1,WX(1,115)+TI/2,1,WZ(1,y),E.base(1)+1.65); });
     /* 3F bath: the cove's wash down the stone wall and the glow spilling from under the apron */
     (function(){ const b=E.base(2), x1=WX(2,580)-TE/2, z0=WZ(2,0)+TE/2, z1=WZ(2,175)-TI/2, xT=x1-0.8; glow(2,x1-0.006,b+CH-0.15,(z0+z1)/2,z1-z0+0.3,1.5,-Math.PI/2); glow(2,xT-0.06,b+0.006,(z0+z1)/2,0.3,z1-z0+0.2,0,-Math.PI/2); })();
     /* garden: a small uplight at the foot of the feature tree */
