@@ -343,9 +343,9 @@ build:function(E){
   ceilingOf(1,0,237,115,360); ceilingOf(1,0,0,115,120); ceilingOf(1,0,120,145,237); ceilingOf(1,115,0,245,120); ceilingOf(1,145,120,245,225); ceilingOf(1,245,0,580,205); ceilingOf(1,245,205,380,225); ceilingOf(1,145,225,380,237); ceilingOf(1,115,237,380,850); ceilingOf(1,380,205,580,850); ceilingOf(1,0,690,115,850);
   /* 3F (flight B lands 60 cm further south, so the stair top has a 1.2 m landing): toilet on the north half of the stair-top landing; washroom, bath and sauna room in a row
      along the north; study and master bedroom on the east; walk-in closet across the end of the hall */
-  wall(2,0,0,580,0,TE,[{k:'slide2',screen:-1,a:190,b:310,sill:2.05,head:2.35,frost:true},{k:'slide2',screen:-1,a:430,b:550,sill:1.5,head:2.1,frost:true}]);
+  wall(2,0,0,580,0,TE,[{k:'slide2',screen:-1,a:190,b:310,sill:2.05,head:2.35,frost:true},{k:'slide2',screen:-1,a:430,b:550,sill:1.5,head:2.1,frost:true,name:'浴室北窗'}]);
   wall(2,0,0,0,850,TE,[{k:'slide2',screen:-1,a:170,b:225,sill:1.4,head:2.1,frost:true},{k:'slide2',screen:-1,a:420,b:540,sill:1.5,head:2.1}]);
-  wall(2,580,0,580,850,TE,[{k:'slide2',screen:1,a:80,b:150,sill:1.75,head:2.1,frost:true},{k:'slide2',screen:1,a:300,b:440,sill:1.0,head:2.1,blind:1},{k:'slide2',screen:1,a:601,b:760,sill:1.7,head:2.1,blind:1}]);   // bedroom: a high strip window over the bed's head, daylight only
+  wall(2,580,0,580,850,TE,[{k:'slide2',screen:1,a:80,b:150,sill:1.75,head:2.1,frost:true,name:'浴室東窗'},{k:'slide2',screen:1,a:300,b:440,sill:1.0,head:2.1,blind:1},{k:'slide2',screen:1,a:601,b:760,sill:1.7,head:2.1,blind:1}]);   // bedroom: a high strip window over the bed's head, daylight only
   wall(2,0,850,245,850,TE);
   wall(2,245,850,580,850,TE,[{a:250,b:530,k:'slide2',mat:M.glass,head:2.15,screen:1,name:'陽台拉門'}]);
   /* 3F north (C): sauna and toilet on the stair side, washroom in the middle, bath to the east; the laundry closet (washer-dryer, rails) behind the washroom */
