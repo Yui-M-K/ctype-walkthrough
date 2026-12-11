@@ -855,7 +855,8 @@ fixtures:function(E){
     const FIN=E.FIN, tileM={}, tile=function(u0,v0){ const k=u0.toFixed(3)+'_'+v0.toFixed(3); return tileM[k]||(tileM[k]=FIN.pbrMaps(lam(0xf2efe9,{roughness:0.35}),'tile_white',1.2,1.2,{off:[u0/1.2,v0/1.2],roughness:1,normalScale:0.6,color:0xd0ccc4})); };   // large matte white tiles, 30 x 60 cm, the joints lined up across every panel
     const hin=FIN.pbrMaps(lam(0xe6d3b4,{roughness:0.6}),'hinoki_pale',1.89,1.89,{rot:Math.PI/2,roughness:1.1,normalScale:0.5,color:0xffffff}), wfl=FIN.pbrMaps(lam(0xc9b48f,{roughness:0.8}),'hinoki_pale',1.6,1.6,{roughness:1.4,normalScale:0.7,color:0xe2d4bf});   // pale hinoki: vertical boards on the accent wall, a wood-look anti-slip floor
     const tpan=function(a0,a1,y0,y1,alongX,c0,c1){ if(alongX) bx(LG[2],a0,a1,c0,c1,y0,y1,tile(a0-x0,y0-b),oc); else bx(LG[2],c0,c1,a0,a1,y0,y1,tile(a0-z0,y0-b),oc); };
-    tpan(x0,x1,b,top,true,z0,z0+e); tpan(x0,x1,b,top,true,z1-e,z1);
+    const wa=WX(2,430), wb=WX(2,550);   // the north window is left open in the tile skin
+    [[x0,wa,b,top],[wb,x1,b,top],[wa,wb,b,b+1.5],[wa,wb,b+2.1,top]].forEach(function(q){ tpan(q[0],q[1],q[2],q[3],true,z0,z0+e); }); tpan(x0,x1,b,top,true,z1-e,z1);
     const ea=WZ(2,80), eb=WZ(2,150), elo=b+1.75, ehi=b+2.1; const stoneTex=(function(){ const c=document.createElement('canvas'); c.width=c.height=1024; const g=c.getContext('2d'); let sd=7; const R=function(){ sd=(sd*16807)%2147483647; return sd/2147483647; };   // a veined greige stone, 60 x 120 cm slabs on a 1.2 m repeat
       g.fillStyle='#6f695f'; g.fillRect(0,0,1024,1024);
       for(let i=0;i<150;i++){ const x=R()*1024, y=R()*1024, r=90+R()*230, a=0.05+R()*0.09, lt=R()<0.45, gr=g.createRadialGradient(x,y,0,x,y,r); gr.addColorStop(0,lt?'rgba(226,218,204,'+a+')':'rgba(30,27,24,'+a+')'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(x-r,y-r,2*r,2*r); }
