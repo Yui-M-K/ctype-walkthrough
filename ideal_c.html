@@ -88,6 +88,7 @@
 <script src="lib/storeys.js?v=20261210f"></script>
 <script src="lib/sun.js?v=20261210f"></script>
 <script src="lib/sunmap.js?v=20261210f"></script>
+<script src="lib/suntable.js?v=20261224a"></script>
 <style>
 #sheet .wsun{position:static;width:auto;margin:10px 0 4px;box-shadow:none;z-index:auto}
 #sheet .wsun h4{color:#f3ece2}
@@ -620,7 +621,7 @@ site:function(E){
   nb.forEach(function(n,i){
     const sp=nbSpec[i], wall=M.ext.clone(); wall.color.setHex(sp.c); const roofM=lam(sp.r,{roughness:0.8}), plinthM=lam(sp.r,{roughness:0.9});
     const x0=n[0]-n[2]/2, x1=n[0]+n[2]/2, z0=n[1]-n[3]/2+3, z1=n[1]+n[3]/2+3, top=n[4], y0=-0.3;
-    bx(ground,x0,x1,z0,z1,y0,top,wall); bx(ground,x0-0.02,x1+0.02,z0-0.02,z1+0.02,y0,y0+0.45,plinthM,{cast:false});
+    bx(ground,x0,x1,z0,z1,y0,top,wall).userData.neighbor=true; bx(ground,x0-0.02,x1+0.02,z0-0.02,z1+0.02,y0,y0+0.45,plinthM,{cast:false});
     [2.9,5.7].forEach(function(y){ if(y<top-0.4) bx(ground,x0-0.05,x1+0.05,z0-0.05,z1+0.05,y,y+0.14,roofM,{cast:false}); });   // floor bands
     bx(ground,x0-0.12,x1+0.12,z0-0.12,z1+0.12,top-0.12,top+0.14,roofM,{cast:false});   // roof edge with a low parapet; the top barely changes
     const place=function(face,u,yb,w,h,door){   // u: centre along the face; the window sits on the face and stands 6 cm proud
@@ -713,8 +714,9 @@ fixtures:function(E){
   const {CH,Catalog,LG,M,TE,TI,WM,WX,WZ,addCol,bx,doors,fab,fixture,furnAnims,furnThings,lam,toast}=E;
 /* built-in fixtures (part of the building): kitchen, bath, toilets, charger, cameras, mirror room */
 (function(){                                   // kitchen: one peninsula with the sink, dishwasher and IH hob, facing the living room
-  const X0=WX(1,318.5), Z0=WZ(1,382.5);
-  E.sinkPiece=Catalog.sinkCounter(2.55,0.6,[0.05,0.8,0.1,0.45],[{k:'sink',w:0.85},{k:'dw',w:0.6},{k:'slim',w:0.3},{k:'drawers',w:0.6},{k:'spice',w:0.2}],{disposer:true}); fixture(1,E.sinkPiece,X0,Z0,0);   // 2.55 m with a 75 cm sink; the massage chair stands south of its west end
+  const X0=WX(1,318.5), Z0=WZ(1,382.5), CW=2.55, CD=0.6;
+  E.worktop={x0:X0,z0:Z0,x1:X0+CW,z1:Z0+CD,top:E.base(1)+0.88};   // the 88 cm worktop, for the sunlight table
+  E.sinkPiece=Catalog.sinkCounter(CW,CD,[0.05,0.8,0.1,0.45],[{k:'sink',w:0.85},{k:'dw',w:0.6},{k:'slim',w:0.3},{k:'drawers',w:0.6},{k:'spice',w:0.2}],{disposer:true}); fixture(1,E.sinkPiece,X0,Z0,0);   // 2.55 m with a 75 cm sink; the massage chair stands south of its west end
   fixture(1,Catalog.pullDownTap(),X0+0.425,Z0+0.52,0); fixture(1,Catalog.dishSoap(true),X0+0.1,Z0+0.52,0); fixture(1,Catalog.sinkSponge(),X0+0.75,Z0+0.445,0);
   fixture(1,Catalog.ihHob2(),WX(1,523.5),WZ(1,412.5),0); fixture(1,Catalog.rangeHood(CH),WX(1,523.5),WZ(1,412.5),0);
   M.cab.color.copy(M.cabF.color); M.cab.roughness=M.cabF.roughness;
@@ -1568,7 +1570,7 @@ fixtures:function(E){
     const slab=function(w,d,h,r,mt,x,y,z){ const g=new THREE.ExtrudeGeometry(rrS(w,d,r),{depth:h,bevelEnabled:false,curveSegments:6}); g.rotateX(-Math.PI/2); return put(g,mt,x,y,z); };
     slab(0.9,0.38,0.003,0.02,lam(0x3a3d42,{roughness:0.95}),cx,D,zn+0.43,false);   // felt desk mat with rounded corners
     (function(){ const pts=rrS(0.88,0.36,0.016).getPoints(12).map(function(p){ return new THREE.Vector3(cx+p.x,D+0.0032,zn+0.43-p.y); }), ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineDashedMaterial({color:0x6b6e72,dashSize:0.004,gapSize:0.003})); ln.computeLineDistances(); LG[1].add(ln); })();   // stitched edge
-    (function(){ const sv=lam(0x2a2c30,{metalness:0.55,roughness:0.32}), shell=lam(0x17181a,{roughness:0.4}), Rc=1.5, Wp=0.708, Hp=0.398, Wb=0.718, Hb=0.422, ch=0.018, by=D+0.085, G=new THREE.Group(); G.position.set(cx,by,zn+0.19); LG[1].add(G);   // 32-inch 16:9, 1500R: 70.8 x 39.8 cm screen, 5 mm bezels on three sides, a 1.8 cm chin
+    (function(){ const sv=lam(0x2a2c30,{metalness:0.55,roughness:0.32}), shell=lam(0x17181a,{roughness:0.4}), Rc=1.5, Wp=0.708, Hp=0.398, Wb=0.718, Hb=0.422, ch=0.018, by=D+0.085, G=new THREE.Group(); G.position.set(cx,by,zn+0.19); G.name='deskMonitor'; LG[1].add(G);   // 32-inch 16:9, 1500R: 70.8 x 39.8 cm screen, 5 mm bezels on three sides, a 1.8 cm chin
       const th=Wb/Rc, n=28, arc=function(r,dir,w){ const q=[], t2=(w||Wb)/Rc; for(let k=0;k<=n;k++){ const f2=-t2/2+t2*k/n; q.push(new THREE.Vector2(r*Math.sin(f2),r*Math.cos(f2)-Rc)); } return dir>0?q:q.reverse(); };
       const hg=new THREE.ExtrudeGeometry(new THREE.Shape(arc(Rc,1).concat(arc(Rc+0.011,-1))),{depth:Hb-0.006,bevelEnabled:true,bevelThickness:0.003,bevelSize:0.003,bevelSegments:3,curveSegments:2}); hg.rotateX(-Math.PI/2); hg.translate(0,0.003,0);
       const body=new THREE.Mesh(hg,shell); body.castShadow=true; G.add(body);   // thin curved panel
@@ -2945,17 +2947,42 @@ const sunCtl=(function(){
   const rooms=function(l,pred){ const map=new Map(); E.ROOMS.forEach(function(r){ if(r.l!==l||!pred(r)) return; let o=map.get(r.n); if(!o){ o={name:r.n,kind:r.w==='outside'?'outdoor':'room',rects:[]}; map.set(r.n,o); } o.rects.push(rects(l,r)); }); return Array.from(map.values()); };
   const walls=function(l){ return E.wallRects.filter(function(w){ return w[0]===l; }).map(function(w){ return w.slice(1); }); };
   const outdoor=function(name,y){ return {label:'1F',grp:0,y:function(){ return y; },rooms:rooms(0,function(r){ return r.n===name; }),walls:[]}; };
+  const BAY_TOP=0.49;   // 40 cm deck plus the 9 cm cushion
   const bay=rooms(1,function(r){ return r.n==='出窓'; }); bay.forEach(function(r){ r.kind='bay'; });
   const surfaces=[
     {label:'1F',grp:0,y:function(){ return E.base(0); },rooms:rooms(0,function(r){ return r.w!=='outside'; }),walls:walls(0)},
     {label:'2F',grp:1,y:function(){ return E.base(1); },rooms:rooms(1,function(r){ return r.n!=='出窓'; }),walls:walls(1)},
     {label:'3F',grp:2,y:function(){ return E.base(2); },rooms:rooms(2,function(){ return true; }),walls:walls(2)},
-    {label:'2F',grp:1,y:function(){ return E.base(1)+0.40; },rooms:bay,walls:[]},
+    {label:'2F',grp:1,y:function(){ return E.base(1)+BAY_TOP; },rooms:bay,walls:[]},
     outdoor('緣側',-0.08),outdoor('車庫',-0.57),outdoor('玄關門廊',-0.15)
   ];
   const underAvatar=function(m){ for(let o=m;o;o=o.parent) if(o===E.avatar) return true; return false; };
   window.__sunMap=Walk.SunMap.create({THREE:THREE,E:E,sun:sunCtl,surfaces:surfaces,mount:document.getElementById('sunAnchor'),legendLevels:[1,3],
     reveal:E.LG.concat(E.lightFixtures),skip:underAvatar,holdCull:true,neighborsAlways:true});
+})();
+/* 日照百分比表（lib/suntable.js）：目標面都從場景裡現有的物件讀位置，家具搬動後重新計算就會跟著變 */
+(function(){
+  const V=new THREE.Vector3(), mover=function(id){ return E.FS.movers.find(function(m){ return m.id===id; }); };
+  const box=function(o){ o.updateWorldMatrix(true,true); return new THREE.Box3().setFromObject(o); };
+  const horiz=function(b,y,inside){ return {c:[b.min.x,y,b.min.z],u:[b.max.x-b.min.x,0,0],v:[0,0,b.max.z-b.min.z],n:[0,1,0],inside:inside}; };
+  const tv=function(){ let best=null, bs=0;
+    mover('tv').piece.tvParts.forEach(function(p){ const b=box(p), s=b.getSize(V), th=Math.min(s.x,s.z);
+      if(th<0.005&&s.y>0.3&&s.y*Math.max(s.x,s.z)>bs){ bs=s.y*Math.max(s.x,s.z); best={b:b,x:s.x<s.z}; } });
+    const b=best.b, sg=function(a,c){ return c>a?1:-1; };
+    return best.x?{c:[b.min.x,b.min.y,b.min.z],u:[0,0,b.max.z-b.min.z],v:[0,b.max.y-b.min.y,0],n:[sg(b.min.x,E.CEN.x),0,0]}
+      :{c:[b.min.x,b.min.y,b.min.z],u:[b.max.x-b.min.x,0,0],v:[0,b.max.y-b.min.y,0],n:[0,0,sg(b.min.z,E.CEN.z)]}; };
+  const sofa=function(){ const top=E.base(1)+0.45, b=new THREE.Box3(), V2=new THREE.Vector3();
+    mover('sofa').W.traverse(function(m){ if(!m.isMesh) return; const mb=box(m), s=mb.getSize(V2); if(Math.abs(mb.max.y-top)<0.03&&s.x*s.z>0.05) b.union(mb); });
+    return horiz(b,top); };
+  const monitor=function(){ let g=null; E.LG[1].traverse(function(o){ if(o.name==='deskMonitor') g=o; }); g.updateWorldMatrix(true,false); g.getWorldPosition(V);
+    return {c:[V.x-0.354,V.y+0.018,V.z+0.0435],u:[0.708,0,0],v:[0,0.398,0],n:[0,0,1]}; };   // 32 inch 16:9 1500R: 70.8 x 39.8 cm, its edges curve 4 cm toward the user
+  const counter=function(){ const w=E.worktop; return horiz({min:{x:w.x0,z:w.z0},max:{x:w.x1,z:w.z1}},w.top); };
+  const bayRects=E.ROOMS.filter(function(r){ return r.l===1&&r.n==='出窓'; });
+  const bay=function(){ const R=bayRects.map(function(r){ return [E.WX(1,r.x0),E.WZ(1,r.y0),E.WX(1,r.x1),E.WZ(1,r.y1)]; });
+    const b={min:{x:Math.min.apply(0,R.map(function(r){ return r[0]; })),z:Math.min.apply(0,R.map(function(r){ return r[1]; }))},max:{x:Math.max.apply(0,R.map(function(r){ return r[2]; })),z:Math.max.apply(0,R.map(function(r){ return r[3]; }))}};
+    return horiz(b,E.base(1)+0.49,function(x,z){ return R.some(function(r){ return x>=r[0]&&x<=r[2]&&z>=r[1]&&z<=r[3]; }); }); };
+  window.__sunTable=Walk.SunTable.create({THREE:THREE,sun:sunCtl,map:window.__sunMap,mount:document.getElementById('sunAnchor'),
+    targets:[{name:'電視螢幕',get:tv},{name:'沙發座面',get:sofa},{name:'書桌螢幕',get:monitor},{name:'流理台',get:counter},{name:'出窗平台',get:bay}]});
 })();
 }
 });
