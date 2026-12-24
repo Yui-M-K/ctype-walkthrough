@@ -324,9 +324,9 @@ build:function(E){
   bx(LG[0],WX(0,85),WX(0,85)+0.03,WZ(0,720),WZ(0,790)-TE/2,-0.15,0.0,M.oak,{cast:false});
   bx(LG[0],WX(0,0)+TE/2,WX(0,115),WZ(0,470)-TI/2,WZ(0,470)+TI/2,0,0.82,WM.wc,{cast:false}); addCol(0,WX(0,0),WX(0,115),WZ(0,470)-TI/2,WZ(0,470)+TI/2,0,0.82,'w');   // low back wall of the powder room under the flight
   /* 2F: wet zone along the north, LDK over the rest (kitchen under the bath, living to the south), a lounging bay on the south front */
-  wall(1,0,0,580,0,TE,[{k:'slide2',screen:-1,a:30,b:75,sill:1.5,head:2.0,frost:true},{k:'slide2',screen:-1,a:125,b:175,sill:1.4,head:2.0,frost:true},{k:'slide2',screen:-1,a:325,b:490,sill:1.0,head:2.0}]);
+  wall(1,0,0,580,0,TE,[{k:'slide2',screen:-1,a:30,b:75,sill:1.5,head:2.0,frost:true},{k:'slide2',screen:-1,a:125,b:175,sill:1.4,head:2.0,frost:true},{k:'slide2',screen:-1,a:325,b:490,sill:1.0,head:2.0,name:'書房北窗'}]);
   wall(1,0,0,0,850,TE,[{k:'slide2',screen:-1,a:150,b:205,sill:1.4,head:2.0,frost:true},{a:540,b:600,sill:1.5,head:2.0,fix:1}]);
-  wall(1,580,0,580,850,TE,[{k:'slide2',screen:1,a:60,b:170,sill:1.15,head:2.0,blind:1},{k:'slide2',screen:1,a:330,b:470,sill:1.75,head:2.0,frost:true}]);   // the study, then a high kitchen window between the fridge band and the hood
+  wall(1,580,0,580,850,TE,[{k:'slide2',screen:1,a:60,b:170,sill:1.15,head:2.0,blind:1,name:'書房東窗'},{k:'slide2',screen:1,a:330,b:470,sill:1.75,head:2.0,frost:true}]);   // the study, then a high kitchen window between the fridge band and the hood
   wall(1,0,850,580,850,TE,[{a:290,b:530,k:'open',sill:0,head:2.1,jamb:false}]);   // a slit window beside the cedar, the lounging bay (ごろ寝出窓) fills the wide opening
   /* C: 2F north: shower room and toilet off a small washroom on the stair side, the study over the kitchen */
   wall(1,0,120,145,120,TI); wall(1,145,120,245,120,TI,[{a:160,b:235,k:'door',hinge:'b',sw:1}]);   // changing room: 75 cm door hinged on the east, opening out to park along the passage's east wall
@@ -2360,6 +2360,24 @@ fixture(1,Catalog.heaterPanel('換氣暖房機',['換氣','暖房','涼風','停
   furnThings.push({pt:[(mx0+mx1)/2,WZ(0,0)+0.9],l:0,on:function(){ return true; },label:function(){ return target?'捲起拉簾':'拉下拉簾'; },act:function(){ target=target?0:1; last=null; toast(target?'拉簾放下：鏡子被遮住了':'拉簾捲起：鏡子露出來了'); }});
   furnAnims.push({live:function(){ return cur!==target; },f:function(t){ if(last===null) last=t; const dt=Math.min(0.05,t-last); last=t; const d=target-cur; cur=Math.abs(d)<dt*0.9?target:cur+Math.sign(d)*dt*0.9; set(); E.renderer.shadowMap.needsUpdate=true; return true; }});
 })();
+(function(){                                   // thin roller blinds inside the windows flagged blind:1 on the east walls: [storey, wall line, a, b, sill, head]
+  const lam2=lam(0xf2f1ee,{roughness:0.4}), cloth2=fab(0xe9e5dd), chainM=lam(0xb8b8b4,{roughness:0.3,metalness:0.6});
+  [[1,580,60,170,1.15,2.0],[2,580,300,440,1.0,2.1],[2,580,601,760,1.7,2.1]].forEach(function(q){
+    const l=q[0], za=WZ(l,q[2]), zb=WZ(l,q[3]), w=Math.abs(zb-za), zm=(za+zb)/2, xi=WX(l,q[1])-TE/2-0.035, sill=q[4], head=q[5], top=head+0.02, drop=top-sill+0.04;
+    const G=new THREE.Group(); G.position.set(xi,E.base(l),zm); G.userData.keep=true; LG[l].add(G);
+    const cass=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,w+0.02,16),lam2); cass.rotation.x=Math.PI/2; cass.position.set(0,top+0.03,0); cass.castShadow=true; G.add(cass);
+    [-1,1].forEach(function(k){ const cap=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.07,0.01),lam2); cap.position.set(0.005,top+0.03,k*(w/2+0.015)); G.add(cap); });
+    const cloth=new THREE.Mesh(new THREE.BoxGeometry(0.004,1,w),cloth2), bar=new THREE.Mesh(new THREE.BoxGeometry(0.014,0.02,w),lam(0xd9d6cf,{roughness:0.4}));
+    cloth.castShadow=true; G.add(cloth,bar);
+    const cz=w/2-0.02, chainLen=Math.min(0.7,drop*0.6);   // a bead chain loop at the north end, hanging from the cassette
+    [0,0.012].forEach(function(dz){ const c=new THREE.Mesh(new THREE.BoxGeometry(0.003,chainLen,0.003),chainM); c.position.set(0.034,top+0.03-chainLen/2,cz-dz); G.add(c); });
+    const wt=new THREE.Mesh(new THREE.BoxGeometry(0.008,0.02,0.016),chainM); wt.position.set(0.034,top+0.03-chainLen,cz-0.006); G.add(wt);
+    let cur=0, tg=0, last=null;
+    const set=function(){ const h=Math.max(0.001,drop*cur); cloth.visible=bar.visible=cur>0.005; cloth.scale.y=h; cloth.position.set(0,top-h/2,0); bar.position.set(0,top-h,0); };
+    set();
+    furnThings.push({obj:G,pt:[xi-0.6,zm],l:l,label:function(){ return tg?'收起捲簾':'拉下捲簾'; },act:function(){ tg=tg?0:1; last=null; }});
+    furnAnims.push({live:function(){ return cur!==tg; },f:function(t){ if(last===null) last=t; const dt=Math.min(0.05,t-last); last=t; const d=tg-cur; cur=Math.abs(d)<dt*0.8?tg:cur+Math.sign(d)*dt*0.8; set(); E.renderer.shadowMap.needsUpdate=true; return true; }});
+  }); })();
 (function(){ fixture(0,Catalog.toilet({shelf:false,remote:{side:1,dist:WX(0,115)-TI/2-WX(0,69.5),x:0.2,y:0.95}}),WX(0,69.5),WZ(0,470)-TI/2-0.455,1);   // 1F powder room under the stair: a long floating oak counter beside the toilet on the west wall, undermount basin at the door end, a roll niche and drawers along it
   const x0=WX(0,0)+TE/2, x1=x0+0.27, z0=WZ(0,300)+TI/2, z1=WZ(0,452), top=0.8, oak=lam(0xc9a87e,{roughness:0.45,map:M.oak.map||null}), front=lam(0xb9956a,{roughness:0.5}), oc={cast:false};
   const ba=z0+0.06, bb=z0+0.4, bx0=x0+0.05, bx1=x1-0.05, zW=bb+0.04, ss=lam(0xf4f3ef,{roughness:0.25});   // basin opening; the basin end is one white solid-surface top, open below
