@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>PathTrace feasibility test</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#111;color:#eee;font:13px system-ui}
+canvas{display:block;width:100vw;height:100vh}
+#ui{position:fixed;left:10px;top:10px;display:flex;gap:8px;align-items:center;background:#000a;padding:8px 10px;border-radius:8px}
+button{font:inherit;padding:6px 12px;cursor:pointer}
+#log{position:fixed;left:10px;bottom:10px;background:#000a;padding:6px 10px;border-radius:8px;white-space:pre;font:12px ui-monospace,monospace}
+</style>
+<script type="importmap">
+{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.webgpu.js",
+ "three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.webgpu.js",
+ "three/tsl":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.tsl.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/",
+ "three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/",
+ "three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.17/src/index.js",
+ "three-mesh-bvh/webgpu":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.17/src/webgpu/index.js",
+ "three-gpu-pathtracer/webgpu":"https://cdn.jsdelivr.net/npm/three-gpu-pathtracer@0.0.27/src/webgpu/index.js"
+}}
+</script></head>
+<body>
+<div id="ui"><button id="btn">照片模式 (路徑追蹤)</button><span id="st">即時渲染</span></div>
+<div id="log"></div>
+<script type="module">
+import * as THREE from 'three/webgpu';
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+import { RectAreaLightTexturesLib } from 'three/addons/lights/RectAreaLightTexturesLib.js';
+import { WebGPUPathTracer } from 'three-gpu-pathtracer/webgpu';
+
+const logEl = document.getElementById('log'), st = document.getElementById('st');
+const P = window.__pt = { ready:false, mode:'raster', marks:{}, errors:[] };
+const log = (...a)=>{ logEl.textContent += a.join(' ')+'\n'; console.log(...a); };
+addEventListener('error', e=>P.errors.push(String(e.message)));
+
+const W = innerWidth, H = innerHeight;
+const renderer = new THREE.WebGPURenderer({ antialias:true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.8;
+document.body.appendChild(renderer.domElement);
+await renderer.init();
+THREE.RectAreaLightNode.setLTC(RectAreaLightTexturesLib.init());
+P.backend = renderer.backend.isWebGPUBackend ? 'webgpu' : 'webgl2-fallback';
+log('backend:', P.backend);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(60, W/H, 0.1, 50);
+camera.position.set(1.0, 1.5, 2.5); camera.lookAt(-0.6, 0.9, -2.5);
+
+// env: 現有 HDR（天空光）
+const hdr = await new HDRLoader().loadAsync('../textures/env_lebombo_512.hdr');
+hdr.mapping = THREE.EquirectangularReflectionMapping;
+scene.environment = hdr; scene.background = hdr; scene.environmentIntensity = 0.6;
+
+// 房間 5 (x) x 2.6 (y) x 6 (z)。南牆 z=+3 有落地窗開口。
+const RW=5, RH=2.6, RD=6, T=0.15;
+const wallMat = new THREE.MeshStandardMaterial({ color:0xeeeae2, roughness:0.9 });
+const texL = new THREE.TextureLoader();
+const dTex = texL.load('../textures/floorA_diff.jpg'), nTex = texL.load('../textures/floorA_nor.jpg');
+dTex.colorSpace = THREE.SRGBColorSpace;
+for (const t of [dTex,nTex]) { t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(3,4); t.anisotropy=8; }
+const floorMat = new THREE.MeshStandardMaterial({ map:dTex, normalMap:nTex, roughness:0.55 });
+const box = (w,h,d,x,y,z,mat,cast=true)=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat); m.position.set(x,y,z); m.castShadow=cast; m.receiveShadow=true; scene.add(m); return m; };
+box(RW+2*T, T, RD+2*T, 0, -T/2, 0, floorMat);
+box(RW+2*T, T, RD+2*T, 0, RH+T/2, 0, wallMat);
+box(T, RH, RD, -RW/2-T/2, RH/2, 0, wallMat);
+box(T, RH, RD, RW/2+T/2, RH/2, 0, wallMat);
+box(RW+2*T, RH, T, 0, RH/2, -RD/2-T/2, wallMat);
+// 南牆（窗洞 x:-1.6..1.6, y:0..2.4）
+const wz = RD/2+T/2;
+box(0.9, RH, T, -RW/2+0.45, RH/2, wz, wallMat);
+box(0.9, RH, T, RW/2-0.45, RH/2, wz, wallMat);
+box(3.2, RH-2.4, T, 0, 2.4+(RH-2.4)/2, wz, wallMat);
+// 玻璃（MeshPhysicalMaterial transmission）
+const glass = new THREE.MeshPhysicalMaterial({ color:0xffffff, roughness:0, transmission:1, ior:1.5, thickness:0.02, transparent:false });
+const glassM = new THREE.Mesh(new THREE.BoxGeometry(3.2,2.4,0.02), glass); glassM.position.set(0,1.2,RD/2+0.05); scene.add(glassM);
+P.glass = glassM;
+// 沙發（北牆側，背對相機以外：靠西牆）
+const sofaMat = new THREE.MeshStandardMaterial({ color:0x8a8f98, roughness:0.95 });
+box(2.2,0.4,0.95, -1.2,0.2,-1.0, sofaMat);
+box(2.2,0.45,0.2, -1.2,0.62,-1.38, sofaMat);
+box(0.2,0.3,0.95, -2.2,0.55,-1.0, sofaMat);
+box(0.2,0.3,0.95, -0.2,0.55,-1.0, sofaMat);
+// 電視櫃與電視（靠北牆，面向南）
+box(1.8,0.4,0.4, 1.0,0.2,-2.75, new THREE.MeshStandardMaterial({color:0x5a3d28,roughness:0.6}));
+box(1.4,0.8,0.05, 1.0,1.0,-2.8, new THREE.MeshStandardMaterial({color:0x050505,roughness:0.15,metalness:0.2}));
+// 矮桌、紅色小物
+box(1.0,0.35,0.6, -1.2,0.175,0.1, new THREE.MeshStandardMaterial({color:0xb08a5a,roughness:0.5}));
+const ball = new THREE.Mesh(new THREE.SphereGeometry(0.15,48,24), new THREE.MeshStandardMaterial({color:0xc03030,roughness:0.3,metalness:0.0}));
+ball.position.set(-1.2,0.5,0.1); ball.castShadow=true; scene.add(ball);
+
+// 太陽（從南、斜上方射入）＋面光源（天花）
+const sun = new THREE.DirectionalLight(0xfff1d8, 6.0);
+sun.position.set(-4, 5.5, 12); sun.target.position.set(0,0,0);
+sun.castShadow = true; sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:0.5,far:40}); sun.shadow.bias=-0.0005;
+scene.add(sun, sun.target);
+const rect = new THREE.RectAreaLight(0xffe9cc, 6, 1.2, 1.2);
+rect.position.set(0, RH-0.02, -0.5); rect.lookAt(0,0,-0.5); scene.add(rect);
+const rectMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.2,1.2), new THREE.MeshBasicMaterial({color:0xfff2dd, side:THREE.DoubleSide}));
+rectMesh.position.copy(rect.position); rectMesh.position.y -= 0.005; rectMesh.rotation.x = Math.PI/2; scene.add(rectMesh);
+
+const pt = new WebGPUPathTracer(renderer);
+P.pt = pt;
+let mode = 'raster';
+function tick(){
+  requestAnimationFrame(tick);
+  if (mode==='pt') pt.renderSample(); else renderer.render(scene, camera);
+}
+const t0 = {};
+P.start = async (opts={})=>{
+  mode='pt'; st.textContent='路徑追蹤…';
+  Object.assign(pt, opts);
+  const a = performance.now(); pt.setScene(scene, camera); P.setSceneMs = performance.now()-a;
+  P.t0 = performance.now(); P.marks = {};
+  const targets=[16,64,256,1024]; 
+  const iv = setInterval(async ()=>{
+    const c = await pt.getSampleCountsAsync();
+    P.samples = c.min; P.avg = c.avg;
+    st.textContent = `PT 取樣 min ${c.min} / avg ${c.avg.toFixed(0)} / ${(performance.now()-P.t0)/1000|0}s`;
+    for (const t of targets) if (c.min>=t && !(t in P.marks)) { P.marks[t]=performance.now()-P.t0; log('samples>=',t,'at',(P.marks[t]/1000).toFixed(1),'s'); }
+    if (c.min>=1024) clearInterval(iv);
+  }, 300);
+};
+P.stop = ()=>{ mode='raster'; st.textContent='即時渲染'; };
+document.getElementById('btn').onclick = ()=>{ if (mode==='raster') P.start(); else P.stop(); };
+tick();
+P.ready = true;
+</script>
+</body></html>
