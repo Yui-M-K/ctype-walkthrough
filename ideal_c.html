@@ -323,9 +323,9 @@ build:function(E){
   bx(LG[0],WX(0,85),WX(0,85)+0.03,WZ(0,720),WZ(0,790)-TE/2,-0.15,0.0,M.oak,{cast:false});
   bx(LG[0],WX(0,0)+TE/2,WX(0,115),WZ(0,470)-TI/2,WZ(0,470)+TI/2,0,0.82,WM.wc,{cast:false}); addCol(0,WX(0,0),WX(0,115),WZ(0,470)-TI/2,WZ(0,470)+TI/2,0,0.82,'w');   // low back wall of the powder room under the flight
   /* 2F: wet zone along the north, LDK over the rest (kitchen under the bath, living to the south), a lounging bay on the south front */
-  wall(1,0,0,580,0,TE,[{k:'slide2',screen:-1,a:30,b:75,sill:1.5,head:2.0,frost:true},{k:'slide2',screen:-1,a:125,b:175,sill:1.4,head:2.0,frost:true},{k:'slide2',screen:-1,a:325,b:490,sill:1.0,head:2.0}]);
+  wall(1,0,0,580,0,TE,[{k:'slide2',screen:-1,a:30,b:75,sill:1.5,head:2.0,frost:true},{k:'slide2',screen:-1,a:125,b:175,sill:1.4,head:2.0,frost:true},{k:'slide2',screen:-1,a:325,b:490,sill:1.0,head:2.0,name:'書房北窗'}]);
   wall(1,0,0,0,850,TE,[{k:'slide2',screen:-1,a:150,b:205,sill:1.4,head:2.0,frost:true},{a:540,b:600,sill:1.5,head:2.0,fix:1}]);
-  wall(1,580,0,580,850,TE,[{k:'slide2',screen:1,a:60,b:170,sill:1.15,head:2.0,blind:1},{k:'slide2',screen:1,a:330,b:470,sill:1.75,head:2.0,frost:true}]);   // the study, then a high kitchen window between the fridge band and the hood
+  wall(1,580,0,580,850,TE,[{k:'slide2',screen:1,a:60,b:170,sill:1.15,head:2.0,blind:1,name:'書房東窗'},{k:'slide2',screen:1,a:330,b:470,sill:1.75,head:2.0,frost:true}]);   // the study, then a high kitchen window between the fridge band and the hood
   wall(1,0,850,580,850,TE,[{a:290,b:530,k:'open',sill:0,head:2.1,jamb:false}]);   // a slit window beside the cedar, the lounging bay (ごろ寝出窓) fills the wide opening
   /* C: 2F north: shower room and toilet off a small washroom on the stair side, the study over the kitchen */
   wall(1,0,120,145,120,TI); wall(1,145,120,245,120,TI,[{a:160,b:235,k:'door',hinge:'b',sw:1}]);   // changing room: 75 cm door hinged on the east, opening out to park along the passage's east wall
