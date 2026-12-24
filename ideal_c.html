@@ -2958,7 +2958,8 @@ const sunCtl=(function(){
   ];
   const underAvatar=function(m){ for(let o=m;o;o=o.parent) if(o===E.avatar) return true; return false; };
   window.__sunMap=Walk.SunMap.create({THREE:THREE,E:E,sun:sunCtl,surfaces:surfaces,mount:document.getElementById('sunAnchor'),legendLevels:[1,3],
-    reveal:E.LG.concat(E.lightFixtures),skip:underAvatar,holdCull:true,neighborsAlways:true});
+    reveal:E.LG.concat(E.lightFixtures),skip:underAvatar,holdCull:true,neighborsAlways:true,
+    ready:function(){ return Promise.allSettled(Object.values(E.__glbs||{}).concat(E.Catalog&&E.Catalog.__bubuGLB||[])); }});
 })();
 /* 日照百分比表（lib/suntable.js）：目標面都從場景裡現有的物件讀位置，家具搬動後重新計算就會跟著變 */
 (function(){
