@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>理想之家 家事動線版 屋內漫步</title>
-<link rel="stylesheet" href="lib/storeys.css?v=20261225b">
+<link rel="stylesheet" href="lib/storeys.css?v=20261225c">
 <canvas id="c" aria-label="3D 室內空間，可用搖桿走動"></canvas>
 <div id="hud">
   <div class="chip"><b id="rn">玄關</b><span id="rs"></span></div>
@@ -83,18 +83,18 @@
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
 <script>setTimeout(function(){ if(window.__walkStarted) return; var l=document.getElementById('load'), m=document.getElementById('msg'); if(l) l.hidden=true; if(m){ m.textContent='3D 引擎載入失敗，請確認網路後重新開啟。'; m.hidden=false; } },25000);</script>
-<script src="lib/people.js?v=20261225b"></script>
-<script src="lib/furniture.js?v=20261225b"></script>
-<script src="lib/catalog.js?v=20261225b"></script>
-<script src="lib/look.js?v=20261225b"></script>
-<script src="lib/houses.js?v=20261225b"></script>
-<script src="lib/perf.js?v=20261225b"></script>
-<script src="lib/finish.js?v=20261225b"></script>
-<script src="lib/storeys.js?v=20261225b"></script>
-<script src="lib/nook.js?v=20261225b"></script>
-<script src="lib/sun.js?v=20261225b"></script>
-<script src="lib/sunmap.js?v=20261225b"></script>
-<script src="lib/suntable.js?v=20261225b"></script>
+<script src="lib/people.js?v=20261225c"></script>
+<script src="lib/furniture.js?v=20261225c"></script>
+<script src="lib/catalog.js?v=20261225c"></script>
+<script src="lib/look.js?v=20261225c"></script>
+<script src="lib/houses.js?v=20261225c"></script>
+<script src="lib/perf.js?v=20261225c"></script>
+<script src="lib/finish.js?v=20261225c"></script>
+<script src="lib/storeys.js?v=20261225c"></script>
+<script src="lib/nook.js?v=20261225c"></script>
+<script src="lib/sun.js?v=20261225c"></script>
+<script src="lib/sunmap.js?v=20261225c"></script>
+<script src="lib/suntable.js?v=20261225c"></script>
 <style>
 #sheet .wsun{position:static;width:auto;margin:10px 0 4px;box-shadow:none;z-index:auto}
 #sheet .wsun h4{color:#f3ece2}
@@ -201,7 +201,7 @@ notes:[
   [1,470,310,'廚房照明','流理台上方嵌燈 3000 K＋半島吊燈 2 盞；智慧控制'],[1,427,110,'書房照明','LED 吸頂燈（工作時白光、晚上暖光）＋螢幕掛燈；智慧控制'],[2,412,650,'主臥照明','LED 吸頂燈＋床頭燈帶＋兩側閱讀燈；智慧控制（喚醒燈）'],[0,155,180,'鏡子房照明','LED 吸頂燈，可切換練舞用的亮白光；智慧控制'],
   [2,200,252,'洗面室拉門（藏牆式）','門片收進牆裡（引き込み戸）：廁所南牆朝走廊加厚 7 cm 當門袋，馬桶刷和垃圾桶的壁龕照舊；門關起來和走廊牆面同一平面，凹口開口下方是一條平的橡木門檻。全開時門片留 8 cm 在外面，兩面的凹把手（3.4 × 16 cm、離地 92–108 cm）和前緣的凹槽都勾得到；洗面室側的牆角往內讓出 6.5 cm，手伸得進去；開口淨寬約 72 cm，門邊有軟膠條、開關到底前會自動減速。洗面室・浴室・換氣・洗衣間的開關改成上下兩片 2 連開關，裝在走廊東牆、門片關起來的位置南邊，不會被門片擋住；廁所門維持 70 cm'],
   [0,165,820,'玄關門廊燈','門廊天花板（2F 懸挑下方）的防雨型吸頂燈，暖光 2700 K，附人體感應＋亮度感應：傍晚自動以微光亮著，有人走近時全亮，晚上回家時門口、電子鎖和雨傘架都照得到'],
-  [0,218,966,'水錶（量水器）','自來水從前面道路接進來：腳踏車停放區東南角（腳踏車和車庫門柱之間）、靠道路邊界的地面量水器箱，藍色樹脂蓋約 30 × 20 cm、和地面齊平，掀開小窗就能讀表；不在大門的開關範圍和走往門廊的動線上'],
+  [0,218,960,'水錶（量水器）','自來水從前面道路接進來：腳踏車停放區東南角（腳踏車和車庫門柱之間）、靠道路邊界的地面量水器箱，藍色樹脂蓋約 30 × 20 cm、和地面齊平，掀開小窗就能讀表；不在大門的開關範圍和走往門廊的動線上'],
   [1,195,172,'走道感應燈','拱門後面的走道：人體感應嵌燈，晚上去廁所自動亮'],[2,40,40,'三溫暖燈','耐熱型，裝在室內角落的杉木格柵後面'],[2,545,850,'陽台壁燈','防雨型，暖光，傍晚自動亮'],
   [1,57,60,'淋浴間・浴室燈','防濕型嵌燈（密封霧面燈罩）'],[0,57,322,'廁所・樓梯・收納的燈','人體感應或開門就亮，不接智慧控制'],
   [1,300,600,'床暖房（地暖）','溫水式：地板下的細管裡流溫水，熱源是北側通路的床暖房專用熱泵（和エコキュート分開）；LDK 全面鋪設，分客廳、餐廳・廚房兩區，各自開關和強弱，用樓梯口的地暖控制面板操作。選單「顯示地暖範圍（兩區）」可看到兩區的範圍'],
@@ -231,12 +231,12 @@ notes:[
   [0,580,435,'Tesla 充電樁','車庫牆上'],
   [0,240,850,'監視攝影機','共 3 台：玄關門廊、大門門扉（西南角）、西側庭院・緣側'],[0,445,620,'Tesla 哨兵模式（車庫監視）','車庫不另裝攝影機，由車上鏡頭錄影：需手動開啟（控制→安全性→哨兵模式），車子插著充電樁不怕耗電，「在家時不啟用」不要勾；錄影存在車上的 USB 隨身碟'],[0,300,-10,'感應燈','北側後方 2 盞，有人靠近自動亮起'],
   [1,555,826,'肯蒂亞椰子','美化佈置：客廳角落的大型植栽，對貓無毒'],[2,552,BALC_Y-29,'橄欖樹','美化佈置：3F 陽台的東南角，對貓無毒'],[1,437.05,678,'橡木吊燈','美化佈置：茶几／餐桌上方，Ø40 cm 扁圓燈罩'],
-  [2,575,700,'鼠尾草綠主牆','美化佈置：主臥床頭那面牆（東牆，繞開高窗）'],[2,240,420,'照片牆','美化佈置：3F 走廊，咘咘和旅行照片'],[0,-3,1010,'門牌','美化佈置：宅配箱門柱上的咘咘門牌'],
+  [2,575,700,'鼠尾草綠主牆','美化佈置：主臥床頭那面牆（東牆，繞開高窗）'],[2,240,420,'照片牆','美化佈置：3F 走廊，咘咘和旅行照片'],[0,-3,989,'門牌','美化佈置：宅配箱門柱上的咘咘門牌'],
   [0,440,120,'儲藏室（家庭倉庫）','整間是淺橡木的可拆式收納系統：牆上鎖 32 mm 孔距的鋁立柱，層板、抽屜櫃和上櫃都掛在上面，櫃子底下各自放踢腳台座，要改房間時可以整組拆下帶走。北牆是高櫃（下面三個抽屜放衛生紙、洗劑補充包、電池燈泡工具，中段的開放層板放亞麻盒和藤籃，上櫃放季節裝飾），窗下是 83 cm 高的矮抽屜櫃（貓糧密封箱和罐頭、貓砂和寵物用品），離地 1 m 的窗台以上全部空著；東牆是掛衣區（換季大衣、西裝和洋裝的防塵套，桿下兩個布箱收摺起來的換季衣物，上櫃放客用棉被）和抽屜區（寶特瓶水、罐裝飲料、零食存貨，上櫃放電風扇和電暖器）；層板下的 LED 有人進房間就會亮；地板是橡木，牆面是暖色灰泥'],[0,560,265,'除濕機・加濕機','東南角的開放格：除濕機放在地上，直接插在離地約 70 cm 的專用插座上運轉，加濕機收在上面的層板，冬天再拿出去用'],[0,550,207,'防災品格','東牆有一格是柔和杏橘色的背板：地上兩箱 2 L 寶特瓶水和 20 L 水桶，伸手就拿得到的高度放緊急避難包（有反光條，沒有印字），上面一層是黃色安全帽、頭燈、手電筒和手搖收音機，再上一層是急救箱和攜帶式電源，上櫃放備用食品和簡易廁所'],[0,450,262,'行李箱格','南牆下方空著，三個行李箱（30、29、24 吋）直立並排、輪子著地，拉桿朝上，拿了就能出門；上面三層層板放橡木箱、亞麻盒和旅行用的收納袋，上櫃放旅行用品'],[0,356,268,'分電盤蓋','分電盤和情報分電盤外面加一片和收納同材質的橡木蓋（磁吸扣），鉸鏈在離門比較遠的那一側，打開時不會擋到門口；迴路配置圖貼在蓋子內側'],[0,322,135,'摺疊工作台＋踏台','西牆在清潔用具和門之間：50 × 40 cm 的橡木摺疊工作台（離地 90 cm，放下來可以拆箱、打包），旁邊掛著兩階踏台，拿上櫃的東西時用'],[0,400,200,'可改小孩房','收納全部掛在牆上的立柱上，櫃子各自有踢腳台座，拆掉後牆上只剩螺絲孔；窗戶是一般高度，冷氣孔和插座也預留好了，地板和牆面可以直接當小孩房用'],
   [0,265,505,'玄關廳飾り棚ニッチ','牆面嵌入式壁龕 120 × 30 cm（離地 1 m），上緣內藏暖色 LED 燈條往下打亮背板，放細長花瓶插一枝乾燥枝、兩個小陶器和一個相框；上方掛畫。背面是車庫牆，實際施工時壁龕背面需補防火板'],
   [0,72,425,'免治馬桶','Panasonic アラウーノ（無水箱，全白，38.3 × 70 × 54 cm），牆上 Panasonic 遙控器'],[1,43.5,178.5,'免治馬桶','Panasonic アラウーノ（無水箱，全白，38.3 × 70 × 54 cm），牆上 Panasonic 遙控器'],[2,20,215,'3F 廁所（美化）','馬桶後面是主題牆：暖灰米色塗料＋到腰高的直條橡木格柵和一條窄平台，天花板燈槽往下打暖光（2700K）；南牆一個做到天花板的吊櫃：下段開放格放垂下來的黃金葛和擴香，上面兩扇平門放備用衛生紙，下緣藏一條暖光 LED；北牆一幅小畫，窗台放一小盆虎尾蘭；其他牆面是霧面磁磚腰牆'],[2,43.5,197.5,'免治馬桶','Panasonic アラウーノ（無水箱，全白，38.3 × 70 × 54 cm），牆上 Panasonic 遙控器'],
-  [0,165,805,'玄關電子鎖','密碼＋感應卡開鎖；門外的密碼面板有滑蓋，平常蓋著'],[0,-128,995,'門扉','單扇木門，掛在對講機門柱上，關上時自動扣上門閂（ラッチ）；撥桿鎖（離地約 95 cm）：外側用鑰匙、內側轉旋鈕鎖上'],
-  [0,-50,995,'宅配箱・對講機（門柱）','門扉西側的門柱裝對講機；東側門柱內建宅配箱和信箱，從路邊投入、從院子這側取出，附密碼鎖'],[1,332,392,'水槽上瀝水架','水槽旁的檯面保持淨空：白色鋼線瀝水架橫跨在水槽上（靠右・後半），一半是鐵條放倒扣的飯碗・木湯碗・便當盒，一半是有孔的平盤放筷子和便當叉；水直接滴進水槽；避開抽拉龍頭和海綿架；編輯模式可收進家具庫'],[0,450,995,'車庫伸縮門','車道前的鋁製伸縮門，收到東側'],[0,90,950,'腳踏車停放區（2 台）','門廊前緣往內縮 30 cm，門廊和圍籬之間約 80 cm 寬，鋪成和門內踏台同高的平地：兩台 26 吋淑女車（奶油色、鼠尾草綠）平行圍籬、前後錯開停放，車把高過門廊邊緣；從門扉進來不用上下台階。編輯模式可收進家具庫'],
+  [0,165,805,'玄關電子鎖','密碼＋感應卡開鎖；門外的密碼面板有滑蓋，平常蓋著'],[0,-128,990,'門扉','單扇木門，掛在對講機門柱上，關上時自動扣上門閂（ラッチ）；撥桿鎖（離地約 95 cm）：外側用鑰匙、內側轉旋鈕鎖上'],
+  [0,-50,979,'宅配箱・對講機（門柱）','門扉西側的門柱裝對講機；東側門柱內建宅配箱和信箱，從路邊投入、從院子這側取出，附密碼鎖'],[1,332,392,'水槽上瀝水架','水槽旁的檯面保持淨空：白色鋼線瀝水架橫跨在水槽上（靠右・後半），一半是鐵條放倒扣的飯碗・木湯碗・便當盒，一半是有孔的平盤放筷子和便當叉；水直接滴進水槽；避開抽拉龍頭和海綿架；編輯模式可收進家具庫'],[0,450,984,'車庫伸縮門','車道前的鋁製伸縮門，收到東側'],[0,90,950,'腳踏車停放區（2 台）','門廊前緣往內縮 30 cm，門廊和圍籬之間約 80 cm 寬，鋪成和門內踏台同高的平地：兩台 26 吋淑女車（奶油色、鼠尾草綠）平行圍籬、前後錯開停放，車把高過門廊邊緣；從門扉進來不用上下台階。編輯模式可收進家具庫'],
   [0,57,520,'樓梯扶手（單側）＋感應腳燈','扶手只裝西側一邊（選單可切換成兩側）；踏階有腳燈，有人走近自動亮起'],[2,412,830,'窗簾','主臥陽台落地窗的窗簾依時間自動開關（智慧家庭）；每個房間的窗簾後面都有一層白色紗簾；床頭上方的高窗用細的捲簾'],[2,560,670,'床頭系統櫃','床改成東西向、床頭靠東牆：整面白色系統櫃（深 28 cm，橡木檯面 95 cm 高，放書・手機・小盆栽），兩側內建床頭櫃（小抽屜＋開放格、插座＋USB-C），中間是布面床頭板，高到 118 cm（坐起來靠著看書時頭和肩膀有地方靠），頂部橡木壓條後方藏一條往牆上打的暖光；兩側床頭櫃檯面 95 cm，前緣下各藏一條暖光 LED；床兩側的床頭系統櫃各內藏一張床邊小桌（橡木 40 × 24 cm，平常收在檯面下的細縫裡、外面看就是普通床頭櫃；拉出約 55 cm 後在滑軌末端轉半圈（從床外側轉過去，碰不到枕頭），再推回到轉軸靠在細縫口，滑軌收進櫃子裡看不到，停在床上方 40 cm、離地 73 cm，放筆電或早餐）；上方左右各一盞壁掛閱讀燈；床頭上方是寬 180 cm 的高窗（窗台 1.78 m），只採光'],,
   [1,57,60,'淋浴間（2F）','從脫衣間的折れ戸（往淋浴間內折）進出；站著用的淋浴組都在西牆：龍頭約 103 cm、滑桿 110–190 cm、置物架 115 cm 上放洗髮精・潤髮乳・沐浴乳，鏡子在視線高度；不放淋浴椅，不用蹲'],[2,270,120,'洗面室（3F）','兼脫衣間：浴室、三溫暖和廁所都從這裡進出（洗衣更衣間從走廊或主臥進出）；1 m 洗臉台和右側高櫃做成一整組系統家具'],
   [2,410,260,'洗衣更衣間','從走廊或主臥進出（兩邊都是藏牆式拉門），和洗面室之間是牆：北側一排是洗脫烘（右側靠牆，門鉸鏈在右邊、往右開到貼牆約 90°，從左邊拿衣服到摺衣檯；前方留 90 cm 以上）＋摺衣檯（下方每人一個抽拉洗衣籃，貼名牌）；洗衣機兩側有立板包到地面，上方是雙門吊櫃（放洗劑和替換包，頂部接到垂壁），摺衣檯上方是兩層橡木懸浮層板＋有蓋籐籃；鏡櫃旁的轉角是隔壁洗面室的東南角（裡面是毛巾桿和出浴後站的位置，廁所門打開時也靠這裡錯身），上方補一道和它齊平的垂壁（離地 2.15 m、下緣藏暖色 LED），整排洗衣設備收成一個壁龕；南牆是隱藏燙衣板櫃＋一整座雙軌拉門衣櫃；西牆走廊門北側是首飾鏡櫃；東南角是通往主臥的藏牆式拉門'],[2,370,440,'家庭衣櫃（南牆）','最西是有自己門片的隱藏燙衣板櫃（48 cm），其餘約 1.85 m 是一整座內部沒有隔板的衣櫃，前面兩片雙軌拉門（各約 94 cm，一次開一半，手指凹槽在外側邊）：最上面整排層板放直立的包包（托特・肩背・後背・手拿包，用毛氈隔開）和有標籤框的布收納盒，層板下有暖色 LED；一根連續的吊衣桿在 180 cm（中間有吊桿補強）；左半（從房間看是右門）下面淨空到地，掛大衣、羽絨外套和長洋裝（最長離地約 15 cm），旁邊是中長洋裝・裙子・褲子；右半掛短上衣（襯衫・針織衫・T 恤），下面是 80 cm 高的橡木四抽屜櫃：最上層是絨布托盤（手錶・髮飾・髮圈・太陽眼鏡），其他放摺好的衣服；全部木衣架同款，間隔 4–6 cm'],[2,273,430,'隱藏燙衣板','最西邊的門（鉸鏈在衣櫃那側，開門不擋走廊門）：燙衣板直立站在櫃底、收在門後最前面，後面是放床單枕頭套的層板、隔熱熨斗架上的熨斗和噴水瓶、側板插座；燙衣板平常直立站在櫃底、整個藏在門後；「放下燙衣板」會沿兩側板的軌道升到 88 cm，再繞軸翻下成水平、伸出約 1.1 m，收在板底的金屬支撐腳同時翻下著地；放下時走廊門鎖住、櫃門不能關'],[2,529,460,'主臥拉門（藏牆式）','洗衣更衣間東南角通往主臥的拉門：和其他室內門同款的淺橡木門片，往西收進衣櫃後面的牆裡，開關時不佔走道，兩側都不用留門片旋轉的空間；門洞兩側的牆上沒有開關和插座，洗完衣服收好直接走進主臥'],[2,250,258,'首飾鏡櫃','西牆走廊門北側，44 × 155 cm、離地 25 cm（再寬開門時會掃到洗面室的門把），嵌進牆裡 6 cm、只凸出約 2.5 cm（走廊那側保留 3 cm 牆面，避開拉門的門袋）；淺橡木框、整片鏡面門可當全身鏡、開口側有小鎖、開到約 95°；門內上半是密孔耳環板和耳環橫桿，下半兩排項鍊勾；櫃內最上面是耳環橫桿和長項鍊、中間是刷具杯・眼影盤・口紅架、下面三層保養品、最下兩個小抽屜；內框一圈暖色 LED'],nook.note,
@@ -520,7 +520,7 @@ site:function(E){
     floorRects.push({l:0,x0:q[0],x1:q[1],z0:SZ0,z1:SZ1,y:q[2]-0.3}); });
   bx(ground,LX0+0.25,PX0w-0.56,WZ(0,850)-0.15,LZ1-0.1,-0.3,-0.28,slabM,{cast:false}); floorRects.push({l:0,x0:LX0+0.25,x1:PX0w-0.56,z0:WZ(0,850)-0.15,z1:LZ1-0.1,y:-0.58});   // landing
   bx(ground,PX0w-0.56,WX(0,276),PZ1,LZ1-0.1,-0.3,-0.28,slabM,{cast:false}); floorRects.push({l:0,x0:PX0w-0.56,x1:WX(0,276),z0:PZ1,z1:LZ1-0.1,y:-0.58});   // bike pad in front of the porch, flush with the gate landing
-  (function(){ const x=WX(0,218), z=WZ(0,966), y=-0.28;   // water meter box (量水器) by the road edge, between the bikes and the car-gate pillar, flush with the paving, clear of the gate and the walk to the porch
+  (function(){ const x=WX(0,218), z=WZ(0,960), y=-0.28;   // water meter box (量水器) by the road edge, between the bikes and the car-gate pillar, flush with the paving, clear of the gate and the walk to the porch
     const c=document.createElement('canvas'); c.width=200; c.height=300; const g=c.getContext('2d'); g.fillStyle='#24548f'; g.fillRect(0,0,200,300); g.strokeStyle='rgba(255,255,255,0.12)'; g.lineWidth=3; for(let i=-300;i<300;i+=14){ g.beginPath(); g.moveTo(i,0); g.lineTo(i+200,300); g.stroke(); }
     g.fillStyle='#1c4374'; g.fillRect(12,12,176,276); g.fillStyle='#24548f'; g.fillRect(18,18,164,264); g.fillStyle='#e9eef4'; g.font='bold 50px "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif'; g.textAlign='center'; ['量','水','器'].forEach(function(ch,i){ g.fillText(ch,84,88+i*62); });   // written top to bottom, read from the street side
     g.fillStyle='#1c4374'; g.fillRect(134,40,40,64); g.fillStyle='#3a6aa6'; g.fillRect(140,46,28,52); g.fillStyle='#16365e'; g.fillRect(148,250,14,8);   // reading flap and pry slot
@@ -560,6 +560,7 @@ site:function(E){
   /* boundary: neighbours on three sides get a 1.8 m screen (block base + cedar slats); the street side is a low white wall with slats,
      a gate pillar and a wooden gate to the porch, and a telescopic gate across the car apron */
   const fenceM=lam(0x8a6a4c,{roughness:0.8}), post=lam(0x5a4636,{roughness:0.8}), block=lam(0xb9b6ae,{roughness:0.95}), render=lam(0xeeeae2,{roughness:0.9});
+  const GZ=LZ1-0.1, PZi=LZ1-0.15, PZp=LZ1-0.21, CZ=LZ1-0.16;   // centre lines of the low wall and gate leaf, the two plain pillars, the parcel-box pillar and the car gate: nothing reaches past the road boundary LZ1
   const slats=function(x0,z0,x1,z1,y0,y1,step){ const horiz=z0===z1, L=horiz?x1-x0:z1-z0, n=Math.floor(L/step);
     for(let i=0;i<n;i++){ const a=(horiz?x0:z0)+i*step+(L-n*step)/2+0.01, b=a+step-0.03; if(horiz) bx(ground,a,b,z0-0.01,z0+0.01,y0,y1,fenceM,{cast:i%3===0}); else bx(ground,x0-0.01,x0+0.01,a,b,y0,y1,fenceM,{cast:i%3===0}); } };
   const screen=function(x0,z0,x1,z1){ const horiz=z0===z1, L=horiz?x1-x0:z1-z0;
@@ -568,21 +569,21 @@ site:function(E){
     for(let i=0;i<=L/1.8+0.01;i++){ const a=Math.min((horiz?x0:z0)+i*1.8,horiz?x1:z1); if(horiz) bx(ground,a-0.04,a+0.04,z0-0.04,z0+0.04,0.1,1.55,post); else bx(ground,x0-0.04,x0+0.04,a-0.04,a+0.04,0.1,1.55,post); }
     if(horiz) addCol(0,x0,x1,z0-0.07,z0+0.07,-0.3,1.5,'w'); else addCol(0,x0-0.07,x0+0.07,z0,z1,-0.3,1.5,'w'); };
   bx(ground,-TE/2,LX1-0.07,LZ0+0.07,WZ(0,0)-TE/2,-0.3,-0.29,lam(0xb3aea4,{roughness:0.95}),{cast:false});   // gravel in the 53 cm north passage
-  screen(LX0,LZ0,LX0,LZ1); screen(LX0,LZ0,LX1,LZ0); screen(LX1,LZ0,LX1,LZ1);
+  screen(LX0,LZ0,LX0,LZ1-0.04); screen(LX0,LZ0,LX1,LZ0); screen(LX1,LZ0,LX1,LZ1-0.04);
   const IP0=LX0+0.02, IP1=IP0+0.4, GX0=IP1, GX1=GX0+1.0, PP0=GX1, PP1=PP0+0.55, CX0=WX(0,123)+1.43, CP0=CX0-0.3;   // west of the house front: intercom pillar, a single gate leaf, parcel-box pillar; a pillar where the low wall meets the car gate
-  const lowWall=function(x0,x1){ bx(ground,x0,x1,LZ1-0.08,LZ1+0.08,-0.3,0.3,render); bx(ground,x0-0.01,x1+0.01,LZ1-0.09,LZ1+0.09,0.3,0.34,render,{cast:false});
-    slats(x0,LZ1,x1,LZ1,0.34,1.2,0.16); addCol(0,x0,x1,LZ1-0.09,LZ1+0.09,-0.3,1.2,'w'); };
+  const lowWall=function(x0,x1){ bx(ground,x0,x1,GZ-0.08,GZ+0.08,-0.3,0.3,render); bx(ground,x0-0.01,x1+0.01,GZ-0.09,GZ+0.09,0.3,0.34,render,{cast:false});
+    slats(x0,GZ,x1,GZ,0.34,1.2,0.16); addCol(0,x0,x1,GZ-0.09,GZ+0.09,-0.3,1.2,'w'); };
   lowWall(PP1,CP0);
   const capM=lam(0x6b6e72,{roughness:0.5,metalness:0.4}), lampM=lam(0xfff1d6,{emissive:0xffd9a0,emissiveIntensity:0.6});
-  [[IP0,IP1,0.12],[PP0,PP1,0.18],[CP0,CX0,0.12]].forEach(function(p){ const h=p[2]; if(p[0]===PP0){ const a=PP0+0.06, c=PP0+0.49; [[p[0],a,-0.3,1.45],[c,p[1],-0.3,1.45],[a,c,-0.3,0.18],[a,c,0.98,1.02],[a,c,1.3,1.45]].forEach(function(q){ bx(ground,q[0],q[1],LZ1-h,LZ1+h,q[2],q[3],render); }); } else bx(ground,p[0],p[1],LZ1-h,LZ1+h,-0.3,1.45,render); bx(ground,p[0],p[1],LZ1-h-0.01,LZ1+h+0.01,1.45,1.5,capM);
-    bx(ground,(p[0]+p[1])/2-0.08,(p[0]+p[1])/2+0.08,LZ1-0.05,LZ1+0.05,1.5,1.62,lampM,{cast:false}); addCol(0,p[0],p[1],LZ1-h,LZ1+h,-0.3,1.45,'w'); });   // pillars with a lamp on each; the west one is a 機能門柱 with the parcel box built in   // pillars with a lamp on each
-  (function(){ const x0=PP0+0.06, x1=PP0+0.49, zf=LZ1+0.18, st=lam(0xb9bec4,{metalness:0.8,roughness:0.32}), dk=lam(0x2a2d31,{roughness:0.4}), oc={cast:false};   // built-in parcel box (宅配ボックス) and mail slot, flush in the pillar's street face
+  [[IP0,IP1,0.12,PZi],[PP0,PP1,0.18,PZp],[CP0,CX0,0.12,PZi]].forEach(function(p){ const h=p[2], pz=p[3]; if(p[0]===PP0){ const a=PP0+0.06, c=PP0+0.49; [[p[0],a,-0.3,1.45],[c,p[1],-0.3,1.45],[a,c,-0.3,0.18],[a,c,0.98,1.02],[a,c,1.3,1.45]].forEach(function(q){ bx(ground,q[0],q[1],pz-h,pz+h,q[2],q[3],render); }); } else bx(ground,p[0],p[1],pz-h,pz+h,-0.3,1.45,render); bx(ground,p[0],p[1],pz-h-0.01,pz+h+0.01,1.45,1.5,capM);
+    bx(ground,(p[0]+p[1])/2-0.08,(p[0]+p[1])/2+0.08,pz-0.05,pz+0.05,1.5,1.62,lampM,{cast:false}); addCol(0,p[0],p[1],pz-h,pz+h,-0.3,1.45,'w'); });   // pillars with a lamp on each; the west one is a 機能門柱 with the parcel box built in
+  (function(){ const x0=PP0+0.06, x1=PP0+0.49, zf=PZp+0.18, st=lam(0xb9bec4,{metalness:0.8,roughness:0.32}), dk=lam(0x2a2d31,{roughness:0.4}), oc={cast:false};   // built-in parcel box (宅配ボックス) and mail slot, flush in the pillar's street face
     bx(ground,x0,x1,zf,zf+0.006,0.18,1.3,dk,oc); bx(ground,x0+0.015,x1-0.015,zf+0.006,zf+0.01,0.2,0.98,st,oc); bx(ground,x0+0.015,x1-0.015,zf+0.006,zf+0.01,1.02,1.28,st,oc);
     bx(ground,x0+0.06,x1-0.06,zf+0.01,zf+0.014,1.18,1.2,dk,oc); bx(ground,x0+0.05,x0+0.2,zf+0.01,zf+0.013,1.07,1.11,lam(0xe8e2d6),oc);   // mail slot, name plate
     bx(ground,x1-0.09,x1-0.035,zf+0.01,zf+0.018,0.62,0.78,lam(0x111214,{roughness:0.2}),oc); bx(ground,x1-0.08,x1-0.045,zf+0.018,zf+0.019,0.73,0.76,lam(0x9fd6ff,{emissive:0x4aa8e8}),oc);   // keypad
     bx(ground,x0+0.03,x0+0.05,zf+0.01,zf+0.03,0.45,0.7,dk,oc); bx(ground,x0+0.1,x1-0.12,zf+0.01,zf+0.012,0.86,0.9,lam(0xc9a074,{roughness:0.5}),oc);   // pull, 宅配 label strip
     bx(ground,x0+0.04,x1-0.04,zf,zf+0.006,1.33,1.42,lam(0xc9a074,{roughness:0.5}),oc);   // house number
-    const zb=LZ1-0.18, ln=lam(0x3a3d42,{roughness:0.5});                                 // 前入れ後出し: take-out doors for mail and parcels on the lot side
+    const zb=PZp-0.18, ln=lam(0x3a3d42,{roughness:0.5});                                 // 前入れ後出し: take-out doors for mail and parcels on the lot side
     [[x0,x1,0.18,0.2],[x0,x1,0.98,1.02],[x0,x1,1.28,1.3],[x0,x0+0.015,0.18,1.3],[x1-0.015,x1,0.18,1.3]].forEach(function(q){ bx(ground,q[0],q[1],zb-0.006,zb,q[2],q[3],dk,oc); });   // the door frames
     [[0.18,0.98],[1.02,1.3]].forEach(function(r){ bx(ground,x0,x1,zb,zf,r[0],r[0]+0.004,ln,oc); bx(ground,x0,x1,zb,zf,r[1]-0.004,r[1],ln,oc); bx(ground,x0,x0+0.004,zb,zf,r[0],r[1],ln,oc); bx(ground,x1-0.004,x1,zb,zf,r[0],r[1],ln,oc); bx(ground,x0,x1,zf-0.004,zf,r[0],r[1],ln,oc); });   // steel liners of the two boxes
     (function(){ const cb=lam(0xc9a074,{roughness:0.85}), tp=lam(0xd9c79a,{roughness:0.6}), cx=(x0+x1)/2; bx(ground,cx-0.15,cx+0.13,zb+0.05,zb+0.3,0.184,0.4,cb); bx(ground,cx-0.15,cx+0.13,zb+0.16,zb+0.19,0.4,0.402,tp,oc); bx(ground,cx-0.08,cx+0.08,zb+0.08,zb+0.26,0.4,0.52,lam(0xe8e2d6,{roughness:0.8}));   // a parcel and a soft mailer bag on it
@@ -593,10 +594,10 @@ site:function(E){
       E.furnAnims.push({live:function(){ return v!==tg; },f:function(t){ if(ls===null) ls=t; const dt=Math.min(0.05,t-ls); ls=t; v=Math.abs(tg-v)<dt*1.8?tg:v+Math.sign(tg-v)*dt*1.8; G.rotation.y=1.6*v*v*(3-2*v); return true; }}); },0); return G; };
     door(0.2,0.98,0.58,'宅配ボックス（取出側）'); door(1.02,1.28,1.15,'信箱（取出側）');
   })();
-  bx(ground,IP0+0.13,IP0+0.27,LZ1+0.12,LZ1+0.135,1.15,1.29,lam(0x1b1d20,{roughness:0.3}),{cast:false}); bx(ground,IP0+0.17,IP0+0.23,LZ1+0.135,LZ1+0.14,1.22,1.26,lam(0x9fd6ff,{emissive:0x4aa8e8}),{cast:false});   // intercom by the gate
+  bx(ground,IP0+0.13,IP0+0.27,PZi+0.12,PZi+0.135,1.15,1.29,lam(0x1b1d20,{roughness:0.3}),{cast:false}); bx(ground,IP0+0.17,IP0+0.23,PZi+0.135,PZi+0.14,1.22,1.26,lam(0x9fd6ff,{emissive:0x4aa8e8}),{cast:false});   // intercom by the gate
   (function(){                                 // one wooden gate leaf, hinged on the intercom pillar, with a lever lock and self-catching latch
     const blk=lam(0x1b1d20,{roughness:0.35,metalness:0.4});
-    const mk=function(hx,w){ const pv=new THREE.Group(); pv.userData.keep=true; pv.position.set(hx,-0.28,LZ1); ground.add(pv);   // 5 cm above the landing paving
+    const mk=function(hx,w){ const pv=new THREE.Group(); pv.userData.keep=true; pv.position.set(hx,-0.28,GZ); ground.add(pv);   // 5 cm above the landing paving
       const add=function(geo,mt,x,y,z){ const m=new THREE.Mesh(geo,mt); m.position.set(x,y,z); m.castShadow=true; pv.add(m); return m; };
       for(let i=0;i<10;i++) add(new THREE.BoxGeometry(0.07,1.2,0.03),fenceM,0.035+i*(w-0.07)/9,0.65,0);
       [0.2,1.1].forEach(function(y){ add(new THREE.BoxGeometry(w,0.06,0.03),post,w/2,y,-0.03); });
@@ -607,26 +608,26 @@ site:function(E){
       pv.userData.turn=add(new THREE.BoxGeometry(0.008,0.03,0.012),M.steel,w-0.035,0.87,-0.058);   // thumb-turn (inside)
       add(new THREE.BoxGeometry(0.018,0.02,0.015),M.steel,w+0.001,0.95,-0.005);   // latch bolt
       return pv; };
-    const add=function(pv,th,a,b,label){ const col=addCol(0,a,b,LZ1-0.05,LZ1+0.05,-0.3,1.3,'d'), d={l:0,pv:pv,th:th,open:false,t:0,col:col,mid:[(a+b)/2,LZ1],label:label}; col.door=d; doors.push(d); };
+    const add=function(pv,th,a,b,label){ const col=addCol(0,a,b,GZ-0.05,GZ+0.05,-0.3,1.3,'d'), d={l:0,pv:pv,th:th,open:false,t:0,col:col,mid:[(a+b)/2,GZ],label:label}; col.door=d; doors.push(d); };
     const gpv=mk(GX0+0.01,(GX1-GX0)-0.02), gA=1.43; add(gpv,gA,GX0,GX1,function(o){ return o?'關上門扉':'打開門扉'; });
-    (function(){ const r=(GX1-GX0)-0.09, a=gA+0.06, x=GX0+0.01+r*Math.cos(a), z=LZ1-r*Math.sin(a); E.cylm(ground,x,z,0.022,0.026,-0.3,-0.2,lam(0x55595c,{roughness:0.7,metalness:0.3}),16); E.cylm(ground,x,z,0.024,0.024,-0.2,-0.18,lam(0x1e1f21,{roughness:0.9}),16); })();   // ground door stop: the open leaf rests on its rubber cap, clear of the fence
-    bx(ground,GX1-0.003,GX1,LZ1-0.03,LZ1+0.03,0.6,0.74,M.steel,{cast:false});   // latch strike on the parcel-box pillar
+    (function(){ const r=(GX1-GX0)-0.09, a=gA+0.06, x=GX0+0.01+r*Math.cos(a), z=GZ-r*Math.sin(a); E.cylm(ground,x,z,0.022,0.026,-0.3,-0.2,lam(0x55595c,{roughness:0.7,metalness:0.3}),16); E.cylm(ground,x,z,0.024,0.024,-0.2,-0.18,lam(0x1e1f21,{roughness:0.9}),16); })();   // ground door stop: the open leaf rests on its rubber cap, clear of the fence
+    bx(ground,GX1-0.003,GX1,GZ-0.03,GZ+0.03,0.6,0.74,M.steel,{cast:false});   // latch strike on the parcel-box pillar
     const gd=doors[doors.length-1], turn=gpv.userData.turn; let locked=false;
     gd.locked=function(){ return locked; }; gd.lockMsg='門扉鎖著，先解鎖';
     const toggle=function(how){ locked=!locked; turn.rotation.z=locked?Math.PI/2:0; E.toast(locked?'門扉鎖上了（'+how+'）':'門扉解鎖了（'+how+'）'); };
     setTimeout(function(){   // the house's interaction lists exist only after the site is built
-    E.furnThings.push({pt:[(GX0+GX1)/2,LZ1-0.6],l:0,on:function(){ return !gd.open; },label:function(){ return locked?'轉旋鈕解鎖門扉':'轉旋鈕鎖上門扉'; },act:function(){ toggle('旋鈕'); }});
-    E.furnThings.push({pt:[(GX0+GX1)/2,LZ1+0.6],l:0,on:function(){ return !gd.open; },label:function(){ return locked?'用鑰匙解鎖門扉':'用鑰匙鎖上門扉'; },act:function(){ toggle('鑰匙'); }}); },0);
+    E.furnThings.push({pt:[(GX0+GX1)/2,GZ-0.6],l:0,on:function(){ return !gd.open; },label:function(){ return locked?'轉旋鈕解鎖門扉':'轉旋鈕鎖上門扉'; },act:function(){ toggle('旋鈕'); }});
+    E.furnThings.push({pt:[(GX0+GX1)/2,GZ+0.6],l:0,on:function(){ return !gd.open; },label:function(){ return locked?'用鑰匙解鎖門扉':'用鑰匙鎖上門扉'; },act:function(){ toggle('鑰匙'); }}); },0);
   })();
   (function(){                                 // telescopic (accordion) gate across the car apron, folds toward the east boundary
-    const L=LX1-0.08-CX0, acc=new THREE.Group(); acc.userData.keep=true; acc.position.set(LX1-0.08,0,LZ1); ground.add(acc);
+    const L=LX1-0.08-CX0, acc=new THREE.Group(); acc.userData.keep=true; acc.position.set(LX1-0.08,0,CZ); ground.add(acc);
     const al=lam(0x4a4440,{roughness:0.45,metalness:0.5}), n=Math.round(L/0.3), seg=L/n, H=1.05, ang=Math.atan2(H-0.2,seg);
     for(let i=0;i<n;i++){ const x=-(i+0.5)*seg; [1,-1].forEach(function(sg){ const m=new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(seg,H-0.2),0.03,0.015),al); m.position.set(x,0.1+(H-0.2)/2,0); m.rotation.z=sg*ang; m.castShadow=true; acc.add(m); }); }
     for(let i=0;i<=n;i++){ const m=new THREE.Mesh(new THREE.BoxGeometry(0.025,H,0.03),al); m.position.set(-i*seg,H/2,0); acc.add(m); }
     const lead=new THREE.Mesh(new THREE.BoxGeometry(0.06,H+0.05,0.06),al); lead.position.set(-L,(H+0.05)/2,0); acc.add(lead);
-    bx(ground,LX1-0.12,LX1-0.02,LZ1-0.15,LZ1+0.15,-0.3,1.15,al);
+    bx(ground,LX1-0.12,LX1-0.02,CZ-0.15,CZ+0.15,-0.3,1.15,al);
     const proxy={set x(v){ acc.scale.x=1-0.88*v; }, get x(){ return 0; }};
-    const col=addCol(0,CX0,LX1,LZ1-0.05,LZ1+0.05,-0.3,1.1,'d'), d={l:0,slide:true,leaf:{position:proxy},axis:'x',base0:0,shift:1,open:false,t:0,col:col,mid:[(CX0+LX1)/2,LZ1],label:function(o){ return o?'關上伸縮門':'打開伸縮門'; }};
+    const col=addCol(0,CX0,LX1,CZ-0.05,CZ+0.05,-0.3,1.1,'d'), d={l:0,slide:true,leaf:{position:proxy},axis:'x',base0:0,shift:1,open:false,t:0,col:col,mid:[(CX0+LX1)/2,CZ],label:function(o){ return o?'關上伸縮門':'打開伸縮門'; }};
     col.door=d; doors.push(d);
   })();
   [[-1.8,4.3,3.0],[-1.85,8.0,2.5]].forEach(function(t){ ['sakura','maple'].forEach(function(k){   // both garden trees switch between cherry and maple; kept clear of the engawa eave
@@ -719,7 +720,7 @@ return [
   /* garden BBQ deck */
   ['outdoor','outdoorSet',0,-130,610,'E'],['bbq','bbqGrill',0,-50,690,'E'],
   /* bike pad in front of the porch: two city bikes side by side, staggered so the bars pass */
-  ['bikeA','cityBike',0,75,935,'W'],['bikeB','cityBikeSage',0,108,965,'E'],
+  ['bikeA','cityBike',0,75,925,'W'],['bikeB','cityBikeSage',0,108,955,'E'],
   /* 1F genkan, mirror room, garage */
   ['keys','keyRack',0,265.5,725,'W',null,{off:true}],['lampR','floorLamp',1,255,540,'E',null,{off:true}],['shoesW','shoesHer',0,240,739,'W'],['shoesM','shoesHim',0,240,766,'W'],
   ['artHall1','artLand',0,265.5,505,'W',function(){ return Catalog.picture(1.0,0.5,1.7); }],['plantH','plant',0,240,385,'W'],
@@ -837,7 +838,12 @@ fixtures:function(E){
       [[0.11,0xe9e2d0],[0.15,0x2f3b4c],[0.19,0x6b4f3a]].forEach(function(q){ bx(LG[2],xf+0.04,xf+0.22,r[0]+q[0]-0.07,r[0]+q[0]-0.04,b+0.1+t/2,b+0.32,lam(q[1],{roughness:0.7}),oc); });
       const G=new THREE.Group(); G.userData.keep=true; LG[2].add(G); const fr=bx(G,xf,xf+t,r[0]+0.003,r[1]-0.003,b+0.4+t+0.004,b+0.7,W); const n=E.notchPull(W.color.getHex(),0.16); n.position.set(xf,b+0.697,(r[0]+r[1])/2); n.rotation.y=-Math.PI/2; G.add(n);
       bx(LG[2],xf,xf+t,r[0]+0.003,r[1]-0.003,b+0.704,b+T0-0.004,W); bx(LG[2],xf-0.001,xf+0.002,r[0]+0.03,r[1]-0.03,b+0.722,b+0.748,lam(0x2b2c2e,{roughness:0.8}),oc);   // fixed band over the drawer with the slot the bed table slides out of
-      bx(G,xf+t,xw-0.03,r[0]+0.02,r[1]-0.02,b+0.43,b+0.442,lam(0xeae4d8,{roughness:0.6})); bx(G,xf+0.05,xf+0.12,r[0]+0.05,r[0]+0.2,b+0.442,b+0.47,lam(0x2b2d31,{roughness:0.5}));   // glasses case, an eye mask
+      bx(G,xf+t,xw-0.03,r[0]+0.02,r[1]-0.02,b+0.43,b+0.442,lam(0xeae4d8,{roughness:0.6}));
+      (function(){ const y=b+0.442, frame=lam(0x6b4a30,{roughness:0.35}), add=function(geo,mt,x,yy,z){ const m=new THREE.Mesh(geo,mt); m.position.set(x,yy,z); m.castShadow=true; G.add(m); return m; };
+        [-1,1].forEach(function(sd){ add(new THREE.TorusGeometry(0.024,0.0028,8,24),frame,xf+0.07,y+0.004,r[0]+0.11+sd*0.03).rotation.x=Math.PI/2; bx(G,xf+0.07,xf+0.18,r[0]+0.11+sd*0.056-0.002,r[0]+0.11+sd*0.056+0.002,y+0.002,y+0.007,frame); });
+        bx(G,xf+0.068,xf+0.072,r[0]+0.104,r[0]+0.116,y+0.002,y+0.007,frame);   // folded reading glasses
+        const mz=r[1]-0.12, mask=fab(k?0x39465c:0xc9a3a0); [-1,1].forEach(function(sd){ const m=add(new THREE.SphereGeometry(0.045,20,12),mask,xf+0.09,y+0.008,mz+sd*0.038); m.scale.set(0.8,0.18,1); }); add(new THREE.TorusGeometry(0.062,0.0035,6,32),lam(0x2b2d31),xf+0.135,y+0.004,mz).rotation.x=Math.PI/2;   // eye mask and its elastic
+        const t=add(new THREE.CylinderGeometry(0.018,0.014,0.11,16),lam(k?0xdfe8d8:0xf3e3d3,{roughness:0.4}),xf+0.05+k*0.13,y+0.018,(r[0]+r[1])/2+0.02); t.rotation.z=Math.PI/2; add(new THREE.CylinderGeometry(0.012,0.012,0.02,16),lam(0xf6f5f1),xf+0.115+k*0.13,y+0.018,(r[0]+r[1])/2+0.02).rotation.z=Math.PI/2; })();   // a tube of hand cream
       let cur=0, tg=0, last=null; furnThings.push({pt:[xf-0.55,(r[0]+r[1])/2],l:2,part:[fr],on:function(){ return true; },label:function(){ return (tg?'關上':'拉開')+(k?'南側':'北側')+'床頭抽屜'; },act:function(){ tg=tg?0:1; last=null; }});
       furnAnims.push({live:function(){ return cur!==tg; },f:function(t2){ if(last===null) last=t2; const dt=Math.min(0.05,t2-last); last=t2; cur=Math.abs(tg-cur)<dt*2?tg:cur+Math.sign(tg-cur)*dt*2; G.position.x=-0.2*cur; E.renderer.shadowMap.needsUpdate=true; return true; }});
       const oz=(r[0]+r[1])/2; bx(LG[2],xf-0.001,xf,oz-0.05,oz+0.05,b+T0-0.07,b+T0-0.03,lam(0xf4f3ef,{roughness:0.35}),oc); [-0.025,0.02].forEach(function(dz){ bx(LG[2],xf-0.002,xf-0.001,oz+dz-0.006,oz+dz+0.006,b+T0-0.06,b+T0-0.045,lam(0x2b2c2e),oc); });   // outlet + USB-C on the unit's face
@@ -1098,7 +1104,7 @@ fixtures:function(E){
             [-1,1].forEach(function(sd){ const l=new THREE.Mesh(new THREE.CylinderGeometry(0.024,0.024,0.004,20),ln); l.scale.z=0.8; l.position.set(sx+sd*0.03,yy+0.006,sz); G.add(l); const rm=new THREE.Mesh(new THREE.TorusGeometry(0.024,0.0025,6,20),fm); rm.rotation.x=Math.PI/2; rm.scale.y=0.8; rm.position.set(sx+sd*0.03,yy+0.006,sz); G.add(rm); });
             bx(G,sx-0.008,sx+0.008,sz-0.003,sz+0.003,yy+0.005,yy+0.008,fm,oc); [-1,1].forEach(function(sd){ bx(G,sx+sd*0.056-0.002,sx+sd*0.056+0.002,sz,sz+0.12,yy+0.004,yy+0.008,fm,oc); }); });   // sunglasses, arms folded back
           for(let i=0;i<6;i++){ const e=new THREE.Mesh(new THREE.SphereGeometry(0.006,8,6),i%2?gold:lam(0xf3efe8,{roughness:0.2})); e.position.set(ix0+3*iw/4+0.03+(i%3)*0.04,yy+0.006,cz0+0.1+Math.floor(i/3)*0.08); G.add(e); }   // hair pins with pearls
-        } else { [0.15,0.45,0.75].forEach(function(fx,i){ const st=CL.fold(0.26,0.28,[[0xf2ebdd,0x9aab8f,0xb9bcbf],[0x2f3a52,0xd8c3a3,0xeee5d3],[0xd9a9a6,0xf2ebdd,0x55575b]][(i+k)%3].slice(0,r[1]-r[0]>0.15?3:2),0.04); st.position.set(ix0+fx*iw,ya+0.014,(cz0+cz1-0.04)/2); G.add(st); }); }
+        } else { [0.18,0.5,0.82].forEach(function(fx,i){ const st=CL.fold(0.26,0.28,[[0xf2ebdd,0x9aab8f,0xb9bcbf],[0x2f3a52,0xd8c3a3,0xeee5d3],[0xd9a9a6,0xf2ebdd,0x55575b]][(i+k)%3].slice(0,r[1]-r[0]>0.15?3:2),0.04); st.position.set(ix0+fx*iw,ya+0.014,(cz0+cz1-0.04)/2); G.add(st); }); }
         acts('抽屜櫃'+['最上層（飾品盤）','第二層','第三層','最下層'][k],null,[f],function(e){ G.position.z=-0.36*e; },[(cx0+cx1)/2,zf-0.5],function(){ return rD.cur()>0.95&&lD.cur()<0.05; },'拉開'); });
       addCol(2,cx0,cx1,cz0,cz1,b,b+0.9,'f'); })();
     /* top shelf: felt dividers with four bags standing, lidded linen boxes with small blank label frames */
@@ -2720,7 +2726,7 @@ modes:function(E){
   /* F. cedar cladding up the solid west bay of the south front; a cat house-sign on the gate pillar */
   (function(){ const z=WZ(1,850)+TE/2+0.02, x0=WX(1,0)-TE/2-0.02, x1=WX(1,240)-0.01, y0=b[1]-0.2, y1=b[2]+CH+0.15, n=Math.round((x1-x0+0.008)/0.128), pt=(x1-x0+0.008)/n;   // ends clear of the 3F balcony rail
     for(let i=0,x=x0;i<n;i++,x+=pt){ const t=0.85+rnd()*0.25; B(DG[1],x,x+pt-0.008,y0,y1,z,z+0.016,lam(new T.Color(0xa9743f).multiplyScalar(t).getHex(),{roughness:0.85}),true); } })();
-  (function(){ const LZ1=WZ(0,850)+1.5, x=-2.2+1.42+0.275, z=LZ1+0.181;   // on the parcel-box pillar west of the house front
+  (function(){ const LZ1=WZ(0,850)+1.5, x=-2.2+1.42+0.275, z=LZ1-0.21+0.181;   // on the parcel-box pillar west of the house front
     const tx=canvasTex(320,160,function(g,w,h){ g.fillStyle='#c9a77c'; g.fillRect(0,0,w,h); g.fillStyle='#2f2a25'; g.beginPath(); g.ellipse(70,98,34,26,0,0,7); g.fill(); g.beginPath(); g.arc(70,62,22,0,7); g.fill();
       g.beginPath(); g.moveTo(52,52); g.lineTo(56,28); g.lineTo(68,44); g.fill(); g.beginPath(); g.moveTo(88,52); g.lineTo(84,28); g.lineTo(72,44); g.fill(); g.font='bold 54px sans-serif'; g.textBaseline='middle'; g.fillText('BUBU',118,92); });
     const m=new T.Mesh(new T.BoxGeometry(0.3,0.15,0.012),[M2(0xb08d62),M2(0xb08d62),M2(0xb08d62),M2(0xb08d62),new T.MeshStandardMaterial({map:tx,roughness:0.6}),M2(0xb08d62)]); m.position.set(x,b[0]+0.95,z+0.006); DG[0].add(m); })();
@@ -3003,7 +3009,7 @@ const sunCtl=(function(){
 /* 日照熱力圖（lib/sunmap.js）：房間・牆來自 E.ROOMS 與 E.wallRects，遮擋物就是場景裡會投影的網格（鄰棟・雨遮・陽台・屋簷）。戶外面的地板高度寫死 */
 (function(){
   const rects=function(l,r){ return [E.WX(l,r.x0),E.WZ(l,r.y0),E.WX(l,r.x1),E.WZ(l,r.y1)]; };
-  const rooms=function(l,pred){ const map=new Map(); E.ROOMS.forEach(function(r){ if(r.l!==l||!pred(r)) return; let o=map.get(r.n); if(!o){ o={name:r.n,kind:r.w==='outside'?'outdoor':'room',rects:[]}; map.set(r.n,o); } o.rects.push(rects(l,r)); }); return Array.from(map.values()); };
+  const rooms=function(l,pred){ const map=new Map(); E.ROOMS.forEach(function(r){ if(r.l!==l||!pred(r)) return; let o=map.get(r.n); if(!o){ o={get name(){ return r.n; },kind:r.w==='outside'?'outdoor':'room',rects:[]}; map.set(r.n,o); } o.rects.push(rects(l,r)); }); return Array.from(map.values()); };
   const walls=function(l){ return E.wallRects.filter(function(w){ return w[0]===l; }).map(function(w){ return w.slice(1); }); };
   const outdoor=function(name,y){ return {label:'1F',grp:0,y:function(){ return y; },rooms:rooms(0,function(r){ return r.n===name; }),walls:[]}; };
   const BAY_TOP=0.49;   // 40 cm deck plus the 9 cm cushion
