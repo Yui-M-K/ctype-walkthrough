@@ -2114,7 +2114,6 @@ fixture(1,Catalog.heaterPanel('換氣暖房機',['換氣','暖房','涼風','停
     const cl=fab(c), tw=big?0.6:0.26;
     (big?[[0.036,0.6],[0.05,0.56],[0.064,0.5]]:[[0.038,0.34],[0.062,0.28]]).forEach(function(q){ const m=new THREE.Mesh(new THREE.BoxGeometry(tw,q[1],0.006),cl); m.position.set(0,-q[1]/2+0.008,q[0]); m.castShadow=true; G.add(m); });   // folded over the bar: back layer longer than the front
     const top=new THREE.Mesh(new THREE.CylinderGeometry(0.013,0.013,tw,12,1,false,0,Math.PI),cl); top.rotation.z=Math.PI/2; top.rotation.x=Math.PI/2; top.position.set(0,0.004,0.05); G.add(top); };
-  towel(0,WX(0,55),WZ(0,300)+TI/2,0,1.05,0xe8dcc6);                          // 1F powder room, north wall beside the basin
   towel(1,WX(1,180),WZ(1,0)+TE/2,0,1.25,0xf4f2ed,null,true);
   towel(1,WX(1,126),WZ(1,237)-TI/2,Math.PI,1.05,0xe8dcc6);                     // 2F toilet: hand towel on the south wall between the brush cabinet and the door                  // 2F changing room: a 60 x 120 cm bath towel folded in thirds on a 66 cm bar, centred on the north wall
   towel(2,WX(2,330)-TI/2,WZ(2,190),-Math.PI/2,1.05,0xe8dcc6);                // 3F washroom, on the east wall beside the bath door
@@ -2437,7 +2436,8 @@ fixture(1,Catalog.heaterPanel('換氣暖房機',['換氣','暖房','涼風','停
   /* a hand-towel ring on the north wall, a coat hook by the door */
   (function(){ const zn=C.z0, x=WX(0,45), y=1.0, br=lam(0xb9a585,{metalness:0.8,roughness:0.35});
     bx(LG[0],x-0.02,x+0.02,zn,zn+0.012,y+0.02,y+0.06,br); const ring=new THREE.Mesh(new THREE.TorusGeometry(0.085,0.006,8,32),br); ring.position.set(x,y-0.06,zn+0.03); LG[0].add(ring); bx(LG[0],x-0.004,x+0.004,zn+0.012,zn+0.03,y+0.01,y+0.035,br);
-    const tw=fab(0xd8cfc2); bx(LG[0],x-0.12,x+0.12,zn+0.018,zn+0.045,y-0.42,y-0.145,tw); bx(LG[0],x-0.115,x+0.115,zn+0.02,zn+0.043,y-0.44,y-0.42,fab(0xc9bfb0),oc);   // towel draped through the ring
+    const tw=fab(0xc4ae90), yb=y-0.139, zr=zn+0.03; [[0.014,0.38],[-0.014,0.33]].forEach(function(q){ bx(LG[0],x-0.075,x+0.075,zr+q[0]-0.004,zr+q[0]+0.004,yb-q[1],yb,tw); bx(LG[0],x-0.075,x+0.075,zr+q[0]-0.0045,zr+q[0]+0.0045,yb-q[1]+0.03,yb-q[1]+0.042,fab(0xefe6d6),oc); });
+    const fd=new THREE.Mesh(new THREE.CylinderGeometry(0.018,0.018,0.15,16,1,false,0,Math.PI),tw); fd.rotation.set(Math.PI/2,0,Math.PI/2); fd.position.set(x,yb,zr); fd.castShadow=true; LG[0].add(fd);   // a hand towel folded over the ring
     const hz=WZ(0,392), hy=1.58; bx(LG[0],xe-0.012,xe,hz-0.02,hz+0.02,hy-0.03,hy+0.03,oak); const pg=new THREE.Mesh(new THREE.CylinderGeometry(0.009,0.011,0.06,12),oak); pg.rotation.z=Math.PI/2; pg.position.set(xe-0.04,hy,hz); LG[0].add(pg); })();
   /* small things: a print over the counter, a bud vase, a reed diffuser, a little plant on the ledge */
   (function(){ const z=WZ(0,432), y=1.42, fr=lam(0x8a6e52,{roughness:0.5}), art=(function(){ const c=document.createElement('canvas'); c.width=96; c.height=128; const g=c.getContext('2d'); g.fillStyle='#efe9df'; g.fillRect(0,0,96,128); g.fillStyle='#c9b79c'; g.beginPath(); g.arc(40,70,26,0,Math.PI*2); g.fill(); g.fillStyle='#8f9a86'; g.fillRect(52,34,18,62); g.strokeStyle='#6b5a46'; g.lineWidth=2; g.beginPath(); g.moveTo(14,100); g.quadraticCurveTo(48,84,82,100); g.stroke(); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t; })();
