@@ -1420,7 +1420,7 @@
   {
    "check": "interact",
    "sev": "high",
-   "obj": "洗衣機/0.0.0.7.11.0 Torus 48×50×25cm × paperHolder@1.1,1.0/3 Cylinder 11×11×11cm",
+   "obj": "洗衣機/0.0.0.7.15.0 Torus 48×50×25cm × paperHolder@1.1,1.0/3 Cylinder 11×11×11cm",
    "state": "打開洗衣機門",
    "pos": [
     1.04,
@@ -1428,7 +1428,7 @@
     0.89
    ],
    "room": "廁所(3F)",
-   "desc": "互動後移動的零件「洗衣機/0.0.0.7.11.0 Torus 48×50×25cm」與固定的「paperHolder@1.1,1.0/3 Cylinder 11×11×11cm」互相穿插，最深約 11 cm（3 組，重疊約 3350 cm³）",
+   "desc": "互動後移動的零件「洗衣機/0.0.0.7.15.0 Torus 48×50×25cm」與固定的「paperHolder@1.1,1.0/3 Cylinder 11×11×11cm」互相穿插，最深約 11 cm（3 組，重疊約 3350 cm³）",
    "note": ""
   },
   {
@@ -1588,7 +1588,7 @@
   {
    "check": "interact",
    "sev": "high",
-   "obj": "洗衣機/0.0.0.7.11.0 Torus 48×50×25cm × paperHolder@1.1,1.0/3 Cylinder 11×11×11cm",
+   "obj": "洗衣機/0.0.0.7.15.0 Torus 48×50×25cm × paperHolder@1.1,1.0/3 Cylinder 11×11×11cm",
    "state": "打開洗衣機門＋拉出洗劑盒",
    "pos": [
     1.04,
@@ -1596,7 +1596,7 @@
     0.89
    ],
    "room": "廁所(3F)",
-   "desc": "互動後移動的零件「洗衣機/0.0.0.7.11.0 Torus 48×50×25cm」與固定的「paperHolder@1.1,1.0/3 Cylinder 11×11×11cm」互相穿插，最深約 11 cm（3 組，重疊約 3350 cm³）",
+   "desc": "互動後移動的零件「洗衣機/0.0.0.7.15.0 Torus 48×50×25cm」與固定的「paperHolder@1.1,1.0/3 Cylinder 11×11×11cm」互相穿插，最深約 11 cm（3 組，重疊約 3350 cm³）",
    "note": ""
   },
   {
