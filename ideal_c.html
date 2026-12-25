@@ -269,6 +269,13 @@ build:function(E){
     g.scale.set(k,ky,k); g.position.set(-(bb.min.x+bb.max.x)/2*k,-bb.min.y*ky,-(bb.min.z+bb.max.z)/2*k); W.add(g); W.position.set(o.x||0,o.y||0,o.z||0); W.rotation.y=o.ry||0; W.userData.keep=true; g.traverse(function(m){ if(m.isMesh){ m.castShadow=true; m.receiveShadow=true; } }); par.add(W); if(E.renderer) E.renderer.shadowMap.needsUpdate=true; return W; };
   E.foliage=function(sc){ sc.traverse(function(o){ const m=o.isMesh&&o.material; if(!m||m.userData.fol) return; m.userData.fol=true; m.transparent=false; m.alphaTest=0.5; m.depthWrite=true; m.side=THREE.DoubleSide; m.needsUpdate=true; }); return sc; };   // alpha-blended cards sort badly: cut them out instead
   E.oldPlants=/[?&]plants=old\b/.test(location.search);
+  const wicker=function(col){ const m=wicker.m||(wicker.m=(function(){ const c=document.createElement('canvas'); c.width=c.height=64; const g=c.getContext('2d'); g.fillStyle='#ddd6cb'; g.fillRect(0,0,64,64); for(let j=0;j<8;j++) for(let i=0;i<8;i++){ g.fillStyle=(i+j)%2?'#d6cdbf':'#fbf8f2'; g.fillRect(i*8+((i+j)%2?0:1),j*8+1,7,6); } const tx=new THREE.CanvasTexture(c); tx.colorSpace=THREE.SRGBColorSpace; tx.wrapS=tx.wrapT=THREE.RepeatWrapping; tx.repeat.set(9,7); return lam(0xffffff,{map:tx,roughness:0.95}); })()), k=m.clone(); k.color.setHex(col); return k; };
+  E.laundryHamper=function(G,x0,x1,z0,z1,y0,y1,col,cloths,seed){   // an open woven basket heaped with worn clothes; returns the front side
+    const m=wicker(col), t=0.012, W=x1-x0, D=z1-z0; bx(G,x0,x1,z0,z1,y0,y0+t,m); bx(G,x0,x1,z0,z0+t,y0,y1,m); bx(G,x0,x0+t,z0+t,z1-t,y0,y1,m); bx(G,x1-t,x1,z0+t,z1-t,y0,y1,m); const front=bx(G,x0,x1,z1-t,z1,y0,y1,m);
+    const rim=lam(new THREE.Color(col).multiplyScalar(0.82).getHex(),{roughness:0.9}), o=0.003, h=0.014; bx(G,x0-o,x1+o,z0-o,z0+t+o,y1-h,y1+o,rim); bx(G,x0-o,x1+o,z1-t-o,z1+o,y1-h,y1+o,rim); bx(G,x0-o,x0+t+o,z0+t+o,z1-t-o,y1-h,y1+o,rim); bx(G,x1-t-o,x1+o,z0+t+o,z1-t-o,y1-h,y1+o,rim);
+    const heap=function(c,cx,cy,cz,rx,ry,rz,ph){ const g=new THREE.SphereGeometry(1,24,16), p=g.attributes.position; for(let i=0;i<p.count;i++){ const x=p.getX(i), y=p.getY(i), z=p.getZ(i), n=0.86+0.08*Math.sin(x*5.1+z*3.7+ph)+0.06*Math.cos(y*6.3+x*4.4+ph*2); p.setXYZ(i,x*n*rx,y*n*ry,z*n*rz); } g.computeVertexNormals(); const e=new THREE.Mesh(g,E.fab(c)); e.position.set(cx,cy,cz); e.castShadow=true; e.receiveShadow=true; G.add(e); };
+    const cx=(x0+x1)/2, cz=(z0+z1)/2, rx=W/2-t, rz=D/2-t; heap(cloths[0],cx,y1-0.14,cz,rx,0.13,rz,seed); heap(cloths[1],cx-rx*0.38,y1-0.05,cz+rz*0.3,rx*0.58,0.07,rz*0.62,seed+1.7); heap(cloths[2],cx+rx*0.4,y1-0.055,cz-rz*0.05,rx*0.55,0.075,rz*0.7,seed+3.1); heap(cloths[3],cx-rx*0.1,y1-0.05,cz-rz*0.5,rx*0.6,0.06,rz*0.45,seed+4.6);
+    return front; };
   E.nicheDecor=function(G,y,yTop,xA,xB,zA,zB,alongZ){   // shelf decor: a ceramic bud vase with dried eucalyptus, a small potted succulent, a reed diffuser, an oak-framed photo
     const L=alongZ?zB-zA:xB-xA, at=function(f,d){ return alongZ?[ (xA+xB)/2, zA+f*L ]:[ xB-f*L, (zA+zB)/2+d ]; }, add=function(m,p,yy){ m.position.set(p[0],yy,p[1]); m.castShadow=true; G.add(m); return m; };
     const vp=at(0.14,0.02); add(new THREE.Mesh(new THREE.LatheGeometry([[0.001,0],[0.03,0.004],[0.04,0.05],[0.03,0.1],[0.012,0.13],[0.014,0.15],[0.001,0.15]].map(function(q){ return new THREE.Vector2(q[0],q[1]); }),20),lam(0xe8e2d6,{roughness:0.35})),vp,y);
@@ -1153,9 +1160,8 @@ fixtures:function(E){
     (function(){ const zn=WZ(2,175)+TI/2, z1=zn+0.6, x0=WX(2,330)+TI/2, x1=WX(2,505), H=0.88;
       bx(LG[2],x0,x1,zn,z1,b+H-0.03,b+H,oak); [[x0,x0+t],[x1-t,x1]].forEach(function(r){ bx(LG[2],r[0],r[1],zn,z1,b,b+H-0.03,W); }); bx(LG[2],x0,x1,zn,zn+0.01,b,b+H-0.03,inn,oc); bx(LG[2],x0,x1,zn,z1-0.04,b,b+0.08,kick,oc);
       const nb=3, bw=(x1-x0-2*t)/nb; ['爸爸','媽媽','寶寶'].forEach(function(nm,k){ const G=new THREE.Group(); G.userData.keep=true; LG[2].add(G); const xa=x0+t+k*bw+0.01, xb=xa+bw-0.02;
-        bx(G,xa,xb,zn+0.05,z1-0.02,b+0.1,b+0.112,lam(0x8a8e92,{metalness:0.5})); const bk=bx(G,xa+0.01,xb-0.01,zn+0.08,z1-0.03,b+0.112,b+0.52,lam([0xd9c6a5,0xc9b896,0xb9aa94][k],{roughness:0.9}));   // woven basket on runners
-        bx(G,(xa+xb)/2-0.03,(xa+xb)/2+0.03,z1-0.036,z1-0.03,b+0.43,b+0.46,lam(0x8a6a48,{roughness:0.6}),oc); E.cylm(G,(xa+xb)/2,z1-0.0375,0.008,0.008,b+0.4435,b+0.4465,lam([0x6f8fb0,0xd39c98,0x9fbf8f][k],{roughness:0.4})).rotation.x=Math.PI/2;   // a small leather tag with each person's colour dot
-        [0,1].forEach(function(i){ bx(G,xa+0.04+i*0.1,xa+0.12+i*0.1,zn+0.15,zn+0.4,b+0.45,b+0.5,fab([0xf4f1ea,0x9fb4c6,0xe9c3bd][(k+i)%3])); });
+        bx(G,xa,xb,zn+0.05,z1-0.02,b+0.1,b+0.112,lam(0x8a8e92,{metalness:0.5})); const wear=[0xf4f1ea,0x9fb4c6,0xe9c3bd,0x6f7f92,0xcfd6c4], bk=E.laundryHamper(G,xa+0.01,xb-0.01,zn+0.08,z1-0.03,b+0.112,b+0.5,[0xd9c6a5,0xc9b896,0xb9aa94][k],[0,1,2,3].map(function(i){ return wear[(k*2+i)%5]; }),k*2.3);   // woven basket on runners
+        bx(G,(xa+xb)/2-0.03,(xa+xb)/2+0.03,z1-0.03,z1-0.026,b+0.43,b+0.46,lam(0x8a6a48,{roughness:0.6}),oc); E.cylm(G,(xa+xb)/2,z1-0.0255,0.008,0.008,b+0.4435,b+0.4465,lam([0x6f8fb0,0xd39c98,0x9fbf8f][k],{roughness:0.4})).rotation.x=Math.PI/2;   // a small leather tag with each person's colour dot
         acts(nm+'的洗衣籃',null,[bk],function(e){ G.position.z=0.35*e; },[(xa+xb)/2,z1+0.5]); });
       /* over the washer: a washer-surround unit - slim side panels to the floor, a closed two-door detergent cupboard ending 35 cm under the ceiling, an open top with two oak boxes, towels and a small plant */
       (function(){ const wx0=x1, wx1=xe, pz=zn+0.62, cy0=b+1.42, cy1=b+2.15, cz=zn+0.56, et=0.012;
@@ -1482,7 +1488,7 @@ fixtures:function(E){
       mk(r[2],G,[dm],function(e){ G.rotation.y=1.6*e; },[(xm+xe)/2,zf+0.45]); });
     bx(LG[2],xm+t,xe-t,z0+t,zf-t,b+1.3,b+1.3+t,W); bx(LG[2],xm+t,xe-t,z0+t,zf-t,b+1.65,b+1.65+t,W);
     [[0xd9e4ec,1.31],[0xf2ede4,1.31],[0xe8d9c8,1.66]].forEach(function(q,k){ for(let i=0;i<2;i++){ const m=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.38,16),lam(q[0],{roughness:1})); m.rotation.x=Math.PI/2; m.position.set(xm+0.1+(k%2)*0.2,b+q[1]+t+0.045+i*0.09,(z0+zf)/2); m.castShadow=true; LG[2].add(m); } });   // rolled towels
-    bx(LG[2],xm+0.04,xe-0.04,z0+0.05,zf-0.06,b+K+t+0.01,b+0.5,lam(0xc9a87a,{roughness:0.9}),oc);   // woven laundry basket on the pull-out
+    E.laundryHamper(LG[2],xm+0.04,xe-0.04,z0+0.05,zf-0.06,b+K+t+0.01,b+0.5,0xc9a87a,[0xe9e4da,0x7f8fa3,0xd9b8a8,0xf4f1ea],0.9);   // woven laundry basket on the pull-out
     addCol(2,xs,xe,z0,zf,b,b+CT,'f'); addCol(2,xm,xe,z0,zf,b,b+TOP,'w');
   })();
   (function(){ const P=Catalog.soapDispenser(0.88); fixture(2,P,WX(2,265.5),WZ(2,22),3); P.anims.forEach(function(f){ furnAnims.push({live:function(){ return true; },f:f}); }); })();
