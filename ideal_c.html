@@ -1207,7 +1207,8 @@ fixtures:function(E){
       g.putImageData(im,0,0); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t; })();
     const wash=function(l,x,y,z,w,h,ry,tint){ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,Math.abs(h)),new THREE.MeshBasicMaterial({map:washTex,color:tint||0xffd0a0,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,opacity:0}));
       m.position.set(x,y,z); m.rotation.y=ry; if(h<0) m.scale.y=-1; m.renderOrder=2; LG[l].add(m); glows.push(m.material); return m; };
-    const sconce=function(l,xf,dir,z,yc){ const brass=lam(0xc9a96a,{metalness:0.8,roughness:0.3}), tube=new THREE.MeshBasicMaterial({color:0xe9dccb}); strips.push(tube);
+    const WALL_SCONCES=false;   // 壁灯の表示・点灯を切り替える。true に戻すと 7 灯すべてが復活する
+    const sconce=function(l,xf,dir,z,yc){ if(!WALL_SCONCES) return; const brass=lam(0xc9a96a,{metalness:0.8,roughness:0.3}), tube=new THREE.MeshBasicMaterial({color:0xe9dccb}); strips.push(tube);
       const cyl=function(r,h,mat,x,y){ const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,20),mat); o.position.set(x,y,z); LG[l].add(o); return o; }, xs=xf+dir*0.007, xt=xf+dir*0.13;
       const plate=cyl(0.045,0.014,brass,xs,yc); plate.rotation.z=Math.PI/2;
       bx(LG[l],Math.min(xf,xf+dir*0.12),Math.max(xf,xf+dir*0.12),z-0.01,z+0.01,yc-0.01,yc+0.01,brass,oc);   // arm
