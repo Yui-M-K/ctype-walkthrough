@@ -1339,12 +1339,12 @@ fixtures:function(E){
       for(let th=0;th<22;th+=0.12){ const r=1.5+th*2; g.lineTo(48+Math.cos(th)*r,48+Math.sin(th)*r); } g.stroke(); g.strokeStyle=hx(a); g.lineWidth=2; g.beginPath(); g.arc(48,48,46,0,Math.PI*2); g.stroke();
       const tt=new THREE.CanvasTexture(c2); tt.colorSpace=THREE.SRGBColorSpace;
       return mc[k]=[lam(0xffffff,{map:ts,roughness:1}),lam(0xffffff,{map:tt,roughness:1}),mt(c,{roughness:1})]; };
-    const towelRoll=function(r,h,c,a){ const m=new THREE.Mesh(sg('tr'+r+'_'+h,function(){ return new THREE.CylinderGeometry(r,r,h,22); }),towelMats(c,a)); m.position.y=h/2; m.receiveShadow=true; return m; };
+    const towelRoll=function(r,h,c,a){ const m=new THREE.Mesh(sg('tr'+r+'_'+h,function(){ return new THREE.CylinderGeometry(r,r,h,22).translate(0,h/2,0); }),towelMats(c,a)); m.receiveShadow=true; return m; };
     /* a stack of toilet rolls, each 10 cm, the top one showing its hollow core */
     const rollMats=sg('rm',function(){ const c2=document.createElement('canvas'); c2.width=c2.height=96; const g=c2.getContext('2d'); g.fillStyle='#f7f6f2'; g.fillRect(0,0,96,96); g.strokeStyle='rgba(0,0,0,0.08)'; g.lineWidth=1.5; for(let r=20;r<46;r+=4){ g.beginPath(); g.arc(48,48,r,0,Math.PI*2); g.stroke(); }
       g.fillStyle='#d9c7a4'; g.beginPath(); g.arc(48,48,19,0,Math.PI*2); g.fill(); g.fillStyle='#4a4238'; g.beginPath(); g.arc(48,48,15,0,Math.PI*2); g.fill(); const t=new THREE.CanvasTexture(c2); t.colorSpace=THREE.SRGBColorSpace;
       return [mt(0xf7f6f2,{roughness:0.95}),lam(0xffffff,{map:t,roughness:0.95}),mt(0xf7f6f2,{roughness:0.95})]; });
-    const paperRoll=function(){ const m=new THREE.Mesh(cy(0.052,0.052,0.1,20),rollMats); m.position.y=0.05; m.receiveShadow=true; return m; };
+    const paperRoll=function(){ const m=new THREE.Mesh(sg('roll',function(){ return new THREE.CylinderGeometry(0.052,0.052,0.1,20).translate(0,0.05,0); }),rollMats); m.receiveShadow=true; return m; };
     /* toothpaste or cream tube standing on its cap: flattened body, colour band, crimped end */
     const tube=function(c,a,L){ const P=new THREE.Group(), wh=mt(0xf4f3ef,{roughness:0.35}), cl=mt(c,{roughness:0.35}), cp=mt(a,{roughness:0.3}), bh=L-0.034;
       pt(P,cy(0.0085,0.0095,0.026,12),cp,0,0.013,0); pt(P,cy(0.0125,0.0085,0.012,14),wh,0,0.032,0,0,0,0,1,1,0.62); pt(P,cy(0.0125,0.0125,bh,14),wh,0,0.038+bh/2,0,0,0,0,1,1,0.62);
