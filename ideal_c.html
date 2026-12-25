@@ -113,7 +113,7 @@ function angledPiece(p,deg){   // turns a piece clockwise (seen from above) by a
     for(let i=0;i<NX;i++) for(let j=0;j<NZ;j++){ const q=[[i,j],[i+1,j],[i,j+1],[i+1,j+1]].map(function(k){ return rot(r.x0+k[0]*w,r.z0+k[1]*d); }), xs=q.map(function(v){ return v[0]; }), zs=q.map(function(v){ return v[1]; });
       out.push({x0:Math.min.apply(null,xs),x1:Math.max.apply(null,xs),z0:Math.min.apply(null,zs),z1:Math.max.apply(null,zs),kind:r.kind}); }
     return out; },[]);
-  p.actions.forEach(function(q){ const v=rot(q.x,q.z); q.x=v[0]; q.z=v[1]; });
+  (p.actions||[]).forEach(function(q){ const v=rot(q.x,q.z); q.x=v[0]; q.z=v[1]; });
   return p;
 }
 const massageAt=function(Catalog){ return function(){ return angledPiece(Catalog.massageChair(),10); }; };   // left of the sofa, its back in line with the sofa's, turned a little toward the TV
@@ -665,7 +665,7 @@ layout:function(E){
 return [
   /* 2F living: corridor along the stair wall from the stair top to flight B; TV and clock on the east wall, cat walkway on the south wall beside the lounging bay */
   ['tv','tv86',1,553,690,'W',function(){ const p=Catalog.tvBoard(85,0,true,{w:1.891,h:1.135,d:0.43,len:2.3,wall:true}), on=function(){ return document.getElementById('tTv').getAttribute('aria-pressed')==='true'; };   // standing back from the TV shows its size and switches it
-    p.actions.push({x:-1.5,z:0,part:p.tvParts,label:function(){ return '85 吋電視・'+(on()?'關掉':'打開'); },act:function(){ E.setTv(!on()); }}); return p; }],['sofa','reclinerSofa',1,302,678,'E'],['lift','liftDining',1,437.05,678,'E'],['rugL','rugRound',1,430,678,'E',function(){ return Catalog.roundRug(0.85,'plain',24,0.0,true); }],['purifL','airPurifier',1,138,384,'E'],['purifB','airPurifier',2,545,815,'W'],['dryer','dryerStandPink',1,267,600.5,'S',function(){ return Catalog.dryerStand({pink:true,plug:[-0.02,0.012,0.16],floor:true}); }],['massage','massageChair',1,336,562,'E',massageAt(Catalog)],
+    p.actions.push({x:-1.5,z:0,part:p.tvParts,label:function(){ return '85 吋電視・'+(on()?'關掉':'打開'); },act:function(){ E.setTv(!on()); }}); return p; }],['sofa','reclinerSofa',1,302,678,'E'],['lift','liftDining',1,437.05,678,'E'],['rugL','rugRound',1,430,678,'E',function(){ return Catalog.roundRug(0.85,'plain',24,0.0,true); }],['purifL','airPurifier',1,138,384,'E'],['purifB','airPurifier',2,545,815,'W'],['dryer','dryerStandPink',1,267,600.8,'E',function(){ return angledPiece(Catalog.dryerStand({pink:true,plug:[-0.18,0.012,0.03],floor:true}),35); }],['massage','massageChair',1,336,562,'E',massageAt(Catalog)],
   ['map','worldMap',1,119.5,560,'E'],
   ['clock','wallClock',1,119.5,400,'E',function(){ return Catalog.wallClock('oak'); }],
   ['catC','catStep',1,240,843.5,'N',function(){ return Catalog.catStep(0.42); }],['catA','catStep',1,198,843.5,'N',function(){ return Catalog.catStep(0.72); }],['catBed','catBed',1,156,843.5,'N',function(){ return Catalog.catBed(1.02); }],   // one even diagonal rising west: 42 cm across and about 30 cm up per hop
